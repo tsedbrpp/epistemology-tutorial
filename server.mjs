@@ -1081,7 +1081,9 @@ http.createServer(async (req, res) => {
   }
   const fp = path.resolve(root, decodedRel);
   const relToRoot = path.relative(root, fp);
+  const touchesDotfile = relToRoot.split(/[\\/]/).some(seg => seg.startsWith('.'));
   if (
+    touchesDotfile ||
     relToRoot.startsWith('..') ||
     path.isAbsolute(relToRoot) ||
     !fs.existsSync(fp) ||
