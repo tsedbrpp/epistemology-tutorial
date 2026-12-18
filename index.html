@@ -111,6 +111,27 @@
         transition: none !important;
       }
     }
+    /* Offline resilience fallback rules (guarantee usable layout & hidden modals even if Tailwind CDN is offline) */
+    body { background-color: var(--background); color: var(--foreground); margin: 0; }
+    .hidden { display: none !important; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    #stageCanvas { width: 100%; height: 100%; min-width: 560px; }
+    #stageView { display: grid; gap: 0.75rem; align-items: start; }
+    @media (min-width: 640px) {
+      .sm\:hidden { display: none !important; }
+      #chapterNav.hidden { display: flex !important; flex-wrap: wrap; gap: 0.25rem; }
+      #wideStageBtn.hidden { display: inline-flex !important; }
+    }
+    @media (min-width: 1024px) {
+      #stageView { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      #stageLeftCol { grid-column: span 8 / span 8; }
+      #stageSidePanel { grid-column: span 4 / span 4; }
+    }
+    @media (min-width: 1280px) {
+      #stageLeftCol.xl\:col-span-9 { grid-column: span 9 / span 9; }
+      #stageSidePanel.xl\:col-span-3 { grid-column: span 3 / span 3; }
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 selection:bg-[var(--primary)] selection:text-[var(--primary-foreground)]">
@@ -155,7 +176,7 @@
             <span aria-hidden="true">&#9881;</span>
             <span>Options</span>
           </button>
-          <div id="headerOptionsMenu" role="menu" aria-label="Tutorial utilities and preferences" class="hidden absolute right-0 mt-1.5 z-30 w-60 p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-xl space-y-2 popup-animate text-xs">
+          <div id="headerOptionsMenu" aria-label="Tutorial utilities and preferences" class="hidden absolute right-0 mt-1.5 z-30 w-60 p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-xl space-y-2 popup-animate text-xs">
             <div class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)] px-1">Seminar Preferences</div>
             <button id="trackToggleHeaderBtn" type="button" title="Toggle learning track or show orientation banner" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] text-[var(--foreground)] font-medium transition">
               Track: Full (13)
@@ -1417,7 +1438,7 @@
       ],
       4: [
         ['empiricism', 'tabula-rasa', 'a-posteriori'],
-        ['induction', 'empiricism', 'fallibilism'],
+        ['induction', 'grue-paradox', 'empiricism', 'fallibilism'],
         ['rationalism', 'a-priori'],
         ['kantian-synthesis', 'a-priori', 'a-posteriori']
       ],
@@ -1429,9 +1450,9 @@
       ],
       6: [
         ['skepticism', 'acquaintance'],
-        ['brain-in-a-vat', 'skepticism'],
-        ['cogito', 'moorean-shift', 'skepticism'],
-        ['fallibilism', 'bayesian-epistemology', 'skepticism']
+        ['brain-in-a-vat', 'epistemic-closure', 'skepticism'],
+        ['cogito', 'moorean-shift', 'epistemic-closure', 'skepticism'],
+        ['fallibilism', 'epistemic-closure', 'bayesian-epistemology', 'skepticism']
       ],
       7: [
         ['bayesian-epistemology', 'credence', 'prior-posterior'],
@@ -1531,16 +1552,30 @@
       }
     }
 
-    function captureModalReturnFocus() {
-      if (conceptModal.classList.contains('hidden') && dictionaryModal.classList.contains('hidden')) {
-        if (document.activeElement && document.activeElement !== document.body) {
-          modalReturnFocusEl = document.activeElement;
-        }
+    function isAnyBlockingModalOpen() {
+      const compEl = document.getElementById('comparisonModal');
+      const shortEl = document.getElementById('shortcutsModal');
+      return (
+        !dictionaryModal.classList.contains('hidden') ||
+        Boolean(compEl && !compEl.classList.contains('hidden')) ||
+        Boolean(shortEl && !shortEl.classList.contains('hidden'))
+      );
+    }
+
+    function captureModalReturnFocus(allowWhenDrawerOpen = false) {
+      if (isAnyBlockingModalOpen()) return;
+      if (!allowWhenDrawerOpen && !conceptModal.classList.contains('hidden')) return;
+      const act = document.activeElement;
+      if (act && act !== document.body) {
+        const optWrap = document.getElementById('optionsMenuWrap');
+        const optBtn = document.getElementById('optionsMenuBtn');
+        modalReturnFocusEl = (optWrap && optBtn && optWrap.contains(act) && act !== optBtn) ? optBtn : act;
       }
     }
 
-    function restoreModalReturnFocus() {
-      if (!conceptModal.classList.contains('hidden') || !dictionaryModal.classList.contains('hidden')) return;
+    function restoreModalReturnFocus(ignoreDrawer = false) {
+      if (isAnyBlockingModalOpen()) return;
+      if (!ignoreDrawer && !conceptModal.classList.contains('hidden')) return;
       const target = modalReturnFocusEl;
       modalReturnFocusEl = null;
       if (target && typeof target.focus === 'function' && document.contains(target)) {
@@ -1807,6 +1842,7 @@
       : null;
 
     const STORAGE_KEY = 'epistemology_tutorial_v2_state';
+    const UI_PREFS_KEY = 'epistemology_tutorial_ui_prefs';
     const CORE_TRACK_INDICES = [0, 1, 2, 3, 7, 12]; // Ch 1 -> 2 -> 3 -> 4 -> 8 -> 13
 
     const state = {
@@ -3771,12 +3807,14 @@
     if (aiModeClarifyBtn) {
       aiModeClarifyBtn.addEventListener('click', () => {
         state.socratic.mode = 'clarify';
+        savePersistedState();
         refreshSocraticContextUI();
       });
     }
     if (aiModeGadflyBtn) {
       aiModeGadflyBtn.addEventListener('click', () => {
         state.socratic.mode = 'gadfly';
+        savePersistedState();
         refreshSocraticContextUI();
       });
     }
@@ -3814,6 +3852,25 @@
     const comparisonModal = document.getElementById('comparisonModal');
     const shortcutsModal = document.getElementById('shortcutsModal');
 
+    function saveUiPrefs() {
+      try {
+        window.localStorage.setItem(UI_PREFS_KEY, JSON.stringify({
+          theme: state.theme,
+          wideStage: Boolean(state.wideStage)
+        }));
+      } catch (_) {}
+    }
+
+    function loadUiPrefs() {
+      try {
+        const raw = window.localStorage.getItem(UI_PREFS_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (p && (p.theme === 'light' || p.theme === 'dark')) state.theme = p.theme;
+        if (p && typeof p.wideStage === 'boolean') state.wideStage = p.wideStage;
+      } catch (_) {}
+    }
+
     function applyTheme(themeName) {
       state.theme = themeName === 'light' ? 'light' : 'dark';
       const isLight = state.theme === 'light';
@@ -3831,6 +3888,7 @@
     if (themeToggleBtn) {
       themeToggleBtn.addEventListener('click', () => {
         applyTheme(state.theme === 'light' ? 'dark' : 'light');
+        saveUiPrefs();
         savePersistedState();
       });
     }
@@ -3841,6 +3899,7 @@
       const sideCol = document.getElementById('stageSidePanel');
       const cWrap = document.getElementById('canvasWrap');
       const wBtn = document.getElementById('wideStageBtn');
+      const labTabBtn = document.getElementById('asideTabLabBtn');
       if (leftCol) {
         leftCol.className = state.wideStage
           ? 'lg:col-span-8 xl:col-span-9 space-y-2.5'
@@ -3850,6 +3909,9 @@
         sideCol.className = state.wideStage
           ? 'lg:col-span-4 xl:col-span-3'
           : 'lg:col-span-4';
+      }
+      if (labTabBtn) {
+        labTabBtn.textContent = state.wideStage ? 'Lab' : 'Interactive Lab';
       }
       if (cWrap) {
         cWrap.style.height = state.wideStage
@@ -3876,6 +3938,7 @@
     if (wideStageBtn) {
       wideStageBtn.addEventListener('click', () => {
         applyWideStageUI(!state.wideStage);
+        saveUiPrefs();
         savePersistedState();
       });
     }
@@ -3905,7 +3968,7 @@
 
     function openComparisonModal({ badge = 'Side-by-Side Inspection', title = 'Expanded Comparison', html = '' }) {
       if (!comparisonModal) return;
-      captureModalReturnFocus();
+      captureModalReturnFocus(true);
       hideHoverTooltip();
       hideCanvasConceptCard(true);
       setOptionsMenuOpen(false);
@@ -3919,12 +3982,12 @@
     function closeComparisonModal() {
       if (!comparisonModal || comparisonModal.classList.contains('hidden')) return;
       comparisonModal.classList.add('hidden');
-      restoreModalReturnFocus();
+      restoreModalReturnFocus(true);
     }
 
     function openShortcutsModal() {
       if (!shortcutsModal) return;
-      captureModalReturnFocus();
+      captureModalReturnFocus(true);
       setOptionsMenuOpen(false);
       shortcutsModal.classList.remove('hidden');
       requestAnimationFrame(() => document.getElementById('closeShortcutsModalBtn')?.focus());
@@ -3933,7 +3996,7 @@
     function closeShortcutsModal() {
       if (!shortcutsModal || shortcutsModal.classList.contains('hidden')) return;
       shortcutsModal.classList.add('hidden');
-      restoreModalReturnFocus();
+      restoreModalReturnFocus(true);
     }
 
     document.getElementById('closeComparisonModalBtn')?.addEventListener('click', closeComparisonModal);
@@ -3983,12 +4046,16 @@
         };
       }
       if (idx === 2) {
+        const cafeRevealed = Boolean(state.predictions.ch3Cafe) || state.gettierXray || state.cafeBasis === 'walk-in';
+        const clockRevealed = Boolean(state.predictions.ch3Clock) || state.gettierXray;
         const map = {
           cafe: {
-            heading: `Sandbox Lens · 8:15 Café Case (${state.cafeBasis === 'walk-in' ? 'Direct Live Observation' : 'Outdated Maya Calendar'})`,
+            heading: `Sandbox Lens · 8:15 Café Case (${state.cafeBasis === 'walk-in' ? 'Direct Live Observation' : (cafeRevealed ? 'Outdated Maya Calendar' : '8:15 Listing Check — Predict First')})`,
             text: state.cafeBasis === 'walk-in'
               ? 'Walking inside to watch Leon perform directly connects your perceptual basis to the fact making "Someone is performing live music now" true—yielding genuine knowledge.'
-              : 'Relying on Maya\'s outdated listing ("Maya 8–9 p.m.") yields a true, justified belief when Leon plays independently, yet double luck severs why you believe P from what makes P true.',
+              : (cafeRevealed
+                ? 'Relying on Maya\'s outdated listing ("Maya 8–9 p.m.") yields a true, justified belief when Leon plays independently, yet double luck severs why you believe P from what makes P true.'
+                : 'At 8:15 p.m., you check a dependable café\'s official calendar listing live acoustic music from 8–9 p.m. Commit your intuition check on the right before toggling X-Ray reality!'),
             concepts: ['gettier-problem', 'epistemic-luck', 'proposition']
           },
           original: {
@@ -3999,16 +4066,19 @@
             concepts: ['gettier-problem', 'justification', 'necessary-sufficient']
           },
           clock: {
-            heading: `Sandbox Lens · ${state.luckVariant === 'drawer-keys' ? 'Drawer Keys (Benign Opportunity Luck)' : `Stopped Clock (${state.clockReadTime})`}`,
+            heading: `Sandbox Lens · ${state.luckVariant === 'drawer-keys' ? 'Drawer Keys (Benign Opportunity Luck)' : (clockRevealed ? `Stopped Clock (${state.clockReadTime})` : 'Wall Clock (11:20) — Predict First')}`,
             text: state.luckVariant === 'drawer-keys'
               ? 'Not all luck defeats knowledge! Opening a drawer for a pen and unexpectedly spotting your missing keys is benign opportunity luck—once seen in clear light, your perceptual belief is non-accidentally true.'
-              : `Reading a clock frozen at 11:20 when actual time is ${state.clockReadTime}: at 11:20 it yields accidental truth, whereas testing 11:23 exposes that the frozen display fails to track nearby times.`,
+              : (clockRevealed
+                ? `Reading a clock frozen at 11:20 when actual time is ${state.clockReadTime}: at 11:20 it yields accidental truth, whereas testing 11:23 exposes that the frozen display fails to track nearby times.`
+                : 'You glance at a wall clock reading 11:20 right when the actual time really is 11:20. Commit your prediction in the Intuition Check on the right before revealing X-Ray!'),
             concepts: ['opportunity-luck', 'epistemic-luck', 'epistemic-safety']
           }
         };
         return map[state.gettierCase];
       }
       if (idx === 3) {
+        const thermoRevealed = Boolean(state.predictions.ch4Thermo) || state.roomTemp !== 20 || state.backupThermometer;
         const map = {
           lemmas: {
             heading: 'Sandbox Lens · "No False Lemmas" Repair & Its Limits',
@@ -4033,7 +4103,9 @@
             heading: `Sandbox Lens · 99.9% Digital Thermometer (Room: ${state.roomTemp}°C${state.backupThermometer ? ' + Working Backup' : ''})`,
             text: state.backupThermometer
               ? 'Adding an independent working thermometer restores modal tracking across 18°C–24°C, reconnecting true belief to a functioning reliable method.'
-              : `Thermometer #1 has a 999/1,000 historical track record yet its display is frozen at 20°C! At ${state.roomTemp}°C, ${state.roomTemp === 20 ? 'outcome and past record look fine, yet nearby temperatures expose a broken method.' : 'the stuck 20°C readout diverges from actual room temperature!'}`,
+              : (!thermoRevealed
+                ? 'Thermometer #1 was accurate on 999 of 1,000 past checks and currently reads 20°C in a 20°C room. Commit your prediction on the right or drag Actual Room Temp to test nearby worlds!'
+                : `Thermometer #1 has a 999/1,000 historical track record yet its display is frozen at 20°C! At ${state.roomTemp}°C, ${state.roomTemp === 20 ? 'outcome and past record look fine, yet nearby temperatures expose a broken method.' : 'the stuck 20°C readout diverges from actual room temperature!'}`),
             concepts: ['epistemic-safety', 'reliabilism', 'epistemic-luck']
           }
         };
@@ -4091,27 +4163,27 @@
       if (idx === 6) {
         const map = {
           none: {
-            heading: `Sandbox Lens · Skeptical Closure Paradox (${state.vatLevel}% Vat Dial)`,
+            heading: `Sandbox Lens · Skeptical Closure Paradox (${state.vatLevel}% Vat)`,
             text: 'By Epistemic Closure (P1: K(Hands) ⇒ K(¬Vat)) and Vat Insensitivity (P2: ¬K(¬Vat)), the skeptic deduces ∴ ¬K(Hands). Test which logical joint Moore, Nozick, or Fallibilists attack!',
             concepts: ['epistemic-closure', 'brain-in-a-vat', 'skepticism']
           },
           cogito: {
-            heading: 'Sandbox Lens · Descartes\' Cogito ("I Think, Therefore I Am")',
+            heading: `Sandbox Lens · Descartes' Cogito (${state.vatLevel}% Vat)`,
             text: 'Even at 100% Brain-in-a-Vat simulation, conscious doubting itself proves a thinking subject exists—securing first-person mental knowledge while leaving external hands contested.',
             concepts: ['cogito', 'brain-in-a-vat', 'rationalism']
           },
           moore: {
-            heading: 'Sandbox Lens · G.E. Moore\'s Modus Tollens Shift (Attacking P2)',
+            heading: `Sandbox Lens · G.E. Moore's Modus Tollens Shift (${state.vatLevel}% Vat)`,
             text: 'Moore keeps Closure (P1) intact and flips the syllogism: "Here is one hand" (K(Hands)) is far more rationally certain than skeptical metaphysics, therefore ¬P2 — we DO know ¬Vat!',
             concepts: ['moorean-shift', 'epistemic-closure', 'skepticism']
           },
           nozick: {
-            heading: 'Sandbox Lens · Nozick & Dretske Sensitivity (Severing Closure P1)',
+            heading: `Sandbox Lens · Nozick & Dretske Sensitivity (${state.vatLevel}% Vat)`,
             text: 'Sensitivity grants K(Hands) in ordinary nearby worlds AND grants ¬K(¬Vat) in distant vat worlds—escaping skepticism by denying Epistemic Closure (severing P1)!',
             concepts: ['epistemic-closure', 'epistemic-safety', 'skepticism']
           },
           fallibilism: {
-            heading: 'Sandbox Lens · Fallibilist Safety & Best Explanation (Defusing P2)',
+            heading: `Sandbox Lens · Fallibilist Safety & Best Explanation (${state.vatLevel}% Vat)`,
             text: 'Fallibilism rejects the skeptic\'s assumption that knowing requires 100% logical infallibility: strong perceptual warrant + abductive explanatory fit justify ordinary claims defeasibly.',
             concepts: ['fallibilism', 'epistemic-closure', 'bayesian-epistemology']
           }
@@ -4152,9 +4224,18 @@
             concepts: ['ad-hoc-hypothesis', 'demarcation-problem', 'falsificationism']
           };
         }
+        if (state.popperMode === 'ambiguous') {
+          const pMet = computePopperMetrics(state.popperToleranceArcsec);
+          return {
+            heading: `Sandbox Lens · Vague / Over-Broad Gate (1.75" ± ${state.popperToleranceArcsec.toFixed(2)}" · ${pMet.contentPct}% Content)`,
+            text: `Wide tolerance (±${state.popperToleranceArcsec.toFixed(2)}") makes refutation unlikely only by draining Popperian Empirical Content (${pMet.contentPct}%)—swallowing both 1.75" and rival 0.87" observations!`,
+            concepts: ['demarcation-problem', 'falsificationism', 'corroboration']
+          };
+        }
+        const pMet = computePopperMetrics(state.popperToleranceArcsec);
         return {
-          heading: `Sandbox Lens · Popperian Risk Gate (1.75" ± ${state.popperToleranceArcsec.toFixed(2)}")`,
-          text: `Narrow tolerance (±${state.popperToleranceArcsec.toFixed(2)}") forbids most conceivable outcomes—maximizing Empirical Content and potential Corroboration while risking clear refutation if ${state.popperTestNewtonian ? 'Newtonian 0.87" is observed!' : 'rival data arrives.'}`,
+          heading: `Sandbox Lens · Popperian Risk Gate (1.75" ± ${state.popperToleranceArcsec.toFixed(2)}" · ${pMet.contentPct}% Content)`,
+          text: `Narrow tolerance (±${state.popperToleranceArcsec.toFixed(2)}") forbids ${pMet.contentPct}% of conceivable outcomes—maximizing Empirical Content and Corroboration while risking clear refutation if ${state.popperTestNewtonian ? 'Newtonian 0.87" is observed!' : 'rival data arrives.'}`,
           concepts: ['falsificationism', 'corroboration', 'demarcation-problem']
         };
       }
@@ -4487,7 +4568,7 @@
         copyDeepLinkBtn.textContent = copied ? 'Link Copied ✓' : 'Link Ready in URL';
         if (copyLinkTimer) clearTimeout(copyLinkTimer);
         copyLinkTimer = setTimeout(() => {
-          copyDeepLinkBtn.textContent = 'Copy Link';
+          copyDeepLinkBtn.textContent = 'Copy Deep Link';
         }, 1800);
       });
     }
@@ -4559,10 +4640,12 @@
         state.pondLaw = 'classic-black8';
         state.pondBet = null;
         state.pondRevealed = false;
+        state.bayesVisualMode = 'square';
         state.bayesIsolatePositives = false;
         state.popperToleranceArcsec = 0.20;
         state.popperTestNewtonian = false;
-        state.outsiderTrustPct = 85;
+        state.kuhnAnomalies = 2;
+        state.outsiderTrustPct = 94;
         state.witnessCredibilityPct = 95;
         state.roomTemp = 20;
         state.backupThermometer = false;
@@ -4771,7 +4854,8 @@
       }
       if (idx === 8) {
         const map = {
-          falsifiable: 'Falsifiable Science: fire the starlight probe through Einstein\'s narrow 1.75" gate.',
+          falsifiable: `Falsifiable Science: ±${state.popperToleranceArcsec.toFixed(2)}" gate — fire eclipse probe or test 0.87" rival ray.`,
+          ambiguous: `Vague / Broad Gate (±${state.popperToleranceArcsec.toFixed(2)}"): tighten Prediction Tolerance slider to restore empirical content!`,
           adhoc: 'Pseudo-Science: watch ad hoc excuses bend the target to dodge refutation.',
           kuhn: 'Kuhn\'s Paradigms: accumulate stubborn anomalies until 5/5 triggers revolution!'
         };
@@ -5148,9 +5232,14 @@
           if (state.resetEpoch !== originEpoch) return;
           lab.popperResult = out.data;
           if (state.chapterIndex === originCh) {
-            pauseForSandbox();
             state.popperMode = out.data.classification;
+            if (out.data.classification === 'ambiguous') {
+              state.popperToleranceArcsec = 2.65;
+            } else if (out.data.classification === 'falsifiable') {
+              state.popperToleranceArcsec = 0.20;
+            }
             state.popperProbePulse = 0.01;
+            pauseForSandbox();
           }
           savePersistedState();
         } catch (err) {
@@ -5267,7 +5356,7 @@
       } else if (res) {
         const uAudit = res.ungrounded?.audit || { verifiedAnchors: [], unanchoredYears: [], authorYearMismatches: [], unverifiedDoiCount: 0 };
         const gAudit = res.grounded?.audit || { verifiedAnchors: [], invalidAnchors: [], unverifiedDoiCount: 0, outsideCorpusFlagged: false, cleanedDisplayAnswer: '' };
-        const corpusCount = res.corpusSize || 18;
+        const corpusCount = res.corpusSize || 22;
 
         const uWarnings = [];
         if (uAudit.unverifiedDoiCount > 0) uWarnings.push(`${uAudit.unverifiedDoiCount} unverified DOI`);
@@ -5840,8 +5929,8 @@
             }</div>
           `;
           tBox.querySelector('#roomTempSlider').addEventListener('input', (e) => {
-            pauseForSandbox();
             state.roomTemp = Number(e.target.value);
+            pauseForSandbox();
             tBox.querySelector('#roomTempVal').textContent = `${state.roomTemp}°C`;
             const dynNote = document.getElementById('thermoPredDynamicNote');
             if (dynNote) {
@@ -5897,6 +5986,12 @@
           });
           interactiveControls.appendChild(btn);
         });
+
+        if (canvasHint) {
+          canvasHint.textContent = (state.sourceMode === 'empiricism' && state.pondMysteryActive)
+            ? 'Mystery Pond: observe up to 6 pre-T₀ swans, then bet on the hidden law on the right'
+            : chapters[4].hint;
+        }
 
         if (state.sourceMode === 'empiricism') {
           const lab = document.createElement('div');
@@ -6176,7 +6271,7 @@
           nb.setAttribute('aria-pressed', String(isDef));
           nb.className = `px-1.5 py-0.5 rounded font-mono text-[10px] border transition ${
             isDef
-              ? 'bg-[var(--card)] text-[var(--error)] border-[var(--error)]/70 line-through'
+              ? 'bg-[var(--secondary)] text-[var(--error)] border-[var(--error)] font-semibold line-through'
               : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'
           }`;
           nb.textContent = `${pos.label.replace('Basic ', '').replace('Inferred ', '')}: ${wInfo.scores[nIdx]}%`;
@@ -6322,8 +6417,8 @@
         `;
         interactiveControls.appendChild(dialBox);
         dialBox.querySelector('#vatSlider').addEventListener('input', (e) => {
-          pauseForSandbox();
           state.vatLevel = Number(e.target.value);
+          pauseForSandbox();
           dialBox.querySelector('#vatReadout').textContent = `${state.vatLevel}% Vat`;
         });
 
@@ -6506,9 +6601,9 @@
             <input type="range" min="${sl.min}" max="${sl.max}" value="${sl.val}" class="w-full accent-[var(--primary)]" />
           `;
           box.querySelector('input').addEventListener('input', (e) => {
-            pauseForSandbox();
             state.bayesConvergence = false;
             state[sl.prop] = Number(e.target.value);
+            pauseForSandbox();
             box.querySelector('.val-span').textContent = `${state[sl.prop]}%`;
             const newPost = (computeBayesPosterior(state.bayesPrior, state.bayesSens, state.bayesFpr) * 100).toFixed(1);
             const pv = document.getElementById('bayesPostValue');
@@ -6674,7 +6769,7 @@
           kBox.appendChild(kBtn);
           interactiveControls.appendChild(kBox);
         } else if (state.popperMode === 'falsifiable' || state.popperMode === 'ambiguous') {
-          const effTol = state.popperMode === 'ambiguous' && !state.userInteracted ? 2.80 : state.popperToleranceArcsec;
+          const effTol = state.popperToleranceArcsec;
           const pMet = computePopperMetrics(effTol);
           const tolBox = document.createElement('div');
           tolBox.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2 text-xs';
@@ -6690,10 +6785,10 @@
             </div>
           `;
           tolBox.querySelector('#popperTolSlider').addEventListener('input', (e) => {
-            pauseForSandbox();
             const val = Number(e.target.value);
             state.popperToleranceArcsec = val;
             state.popperMode = val >= 1.65 ? 'ambiguous' : 'falsifiable';
+            pauseForSandbox();
             const mNow = computePopperMetrics(val);
             tolBox.querySelector('#popperTolVal').textContent = `±${val.toFixed(2)}"`;
             const cEl = tolBox.querySelector('#popperContentVal');
@@ -6877,18 +6972,18 @@
           }
         };
         matrixBox.querySelector('#socialTrustSlider').addEventListener('input', (e) => {
-          pauseForSandbox();
           state.outsiderTrustPct = Number(e.target.value);
           if (state.outsiderTrustPct < 42) state.socialMode = 'echo';
           matrixBox.querySelector('#socialTrustVal').textContent = `${state.outsiderTrustPct}%`;
           refreshSocialReadoutLive();
+          pauseForSandbox();
         });
         matrixBox.querySelector('#socialCredSlider').addEventListener('input', (e) => {
-          pauseForSandbox();
           state.witnessCredibilityPct = Number(e.target.value);
           if (state.witnessCredibilityPct < 45) state.socialMode = 'injustice';
           matrixBox.querySelector('#socialCredVal').textContent = `${state.witnessCredibilityPct}%`;
           refreshSocialReadoutLive();
+          pauseForSandbox();
         });
         interactiveControls.appendChild(matrixBox);
 
@@ -7408,6 +7503,15 @@
       });
     }
 
+    function pointInZone(px, py, z) {
+      if (z.w && z.h) {
+        return Math.abs(px - z.x) <= z.w / 2 && Math.abs(py - z.y) <= z.h / 2;
+      }
+      const dx = px - z.x;
+      const dy = py - z.y;
+      return dx * dx + dy * dy <= z.r * z.r;
+    }
+
     canvas.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'touch') return;
       const rect = canvas.getBoundingClientRect();
@@ -7415,9 +7519,7 @@
       const ty = e.clientY - rect.top;
       for (let i = hoverZones.length - 1; i >= 0; i--) {
         const z = hoverZones[i];
-        const dx = tx - z.x;
-        const dy = ty - z.y;
-        if (dx * dx + dy * dy <= z.r * z.r) {
+        if (pointInZone(tx, ty, z)) {
           showCanvasConceptCard(z);
           return;
         }
@@ -7445,9 +7547,7 @@
       const my = e.clientY - rect.top;
       for (let i = hitTargets.length - 1; i >= 0; i--) {
         const t = hitTargets[i];
-        const dx = mx - t.x;
-        const dy = my - t.y;
-        if (dx * dx + dy * dy <= t.r * t.r) {
+        if (pointInZone(mx, my, t)) {
           t.onClick();
           return;
         }
@@ -7535,20 +7635,24 @@
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(label, cx, cy + 0.5, pw - 12);
+      ctx.textBaseline = 'alphabetic';
 
       if (conceptId && CONCEPTS[conceptId]) {
-        hoverZones.push({ x: cx, y: cy, r: Math.max(28, pw * 0.35), conceptId });
+        hoverZones.push({ x: cx, y: cy, w: pw, h: ph, r: 16, conceptId });
         hitTargets.push({
           x: cx,
           y: cy,
-          r: Math.max(24, pw * 0.32),
+          w: pw,
+          h: ph,
+          r: 16,
+          isConceptLink: true,
           onClick: () => openConceptPopup(conceptId)
         });
       }
     }
 
     function drawSubtleGrid() {
-      ctx.strokeStyle = rgbStr(palette.border, 0.25);
+      ctx.strokeStyle = rgbStr(palette.border, palette.isLight ? 0.44 : 0.25);
       ctx.lineWidth = 1;
       const step = 36;
       for (let x = step; x < cw; x += step) {
@@ -7872,7 +7976,7 @@
       ctx.fillStyle = rgbStr(palette.fg, state.jtb.belief ? 0.95 : 0.5);
       ctx.fillText('Belief', cBelief.x + 10, cBelief.y - r - 10);
       ctx.fillStyle = rgbStr(palette.fg, state.jtb.justification ? 0.95 : 0.5);
-      ctx.fillText('Justification', cJust.x, cJust.y + r + 14);
+      ctx.fillText('Justification', cJust.x, Math.min(ch - 8, cJust.y + r + 14));
 
       const allThree = state.jtb.truth && state.jtb.belief && state.jtb.justification;
       if (allThree) {
@@ -8137,27 +8241,28 @@
           ctx.stroke();
         }
 
-        // Bottom Two-Proposition Split Strip
+        // Bottom Two-Proposition Split Strip (stacked 2 rows so narrow 560px stage never collides horizontally!)
         const stripY = ch * 0.80;
-        roundRectPath(cw * 0.08, stripY - 22, cw * 0.84, 44, 10);
+        const stripW = cw * 0.86;
+        roundRectPath(cw * 0.07, stripY - 23, stripW, 46, 10);
         ctx.fillStyle = rgbStr(palette.content, 0.94);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.border, 0.8);
         ctx.lineWidth = 1.3;
         ctx.stroke();
 
-        ctx.font = '600 12px system-ui, sans-serif';
+        ctx.font = '600 11.5px system-ui, sans-serif';
         ctx.textAlign = 'center';
         if (showHidden || directView) {
           ctx.fillStyle = rgbStr(palette.error, 0.95);
-          ctx.fillText('P₁: "Maya is performing now" = FALSE', cw * 0.29, stripY + 1);
+          ctx.fillText('P₁: "Maya is performing now" = FALSE', cw * 0.5, stripY - 5, stripW - 18);
           ctx.fillStyle = rgbStr(palette.c2, 0.98);
-          ctx.fillText('P₂: "Live acoustic music is happening now" = TRUE', cw * 0.71, stripY + 1);
+          ctx.fillText('P₂: "Live acoustic music is happening now" = TRUE', cw * 0.5, stripY + 13, stripW - 18);
         } else {
           ctx.fillStyle = rgbStr(palette.muted, 0.95);
-          ctx.fillText('P₁: "Maya is performing now" = ? (X-Ray Hidden)', cw * 0.29, stripY + 1);
+          ctx.fillText('P₁: "Maya is performing now" = ? (X-Ray Hidden)', cw * 0.5, stripY - 5, stripW - 18);
           ctx.fillStyle = rgbStr(palette.primary, 0.95);
-          ctx.fillText('P₂: "Live music is happening now" = ? (Predict First)', cw * 0.71, stripY + 1);
+          ctx.fillText('P₂: "Live music is happening now" = ? (Predict First)', cw * 0.5, stripY + 13, stripW - 18);
         }
 
         drawBadge(
@@ -8772,9 +8877,9 @@
         registerConceptZone(pondX, pondY, 85, 'induction', false);
         ctx.beginPath();
         ctx.ellipse(pondX, pondY, Math.min(130, cw * 0.2), 82, 0, 0, Math.PI * 2);
-        ctx.fillStyle = rgbStr(palette.c6, 0.14);
+        ctx.fillStyle = rgbStr(palette.c6, palette.isLight ? 0.22 : 0.14);
         ctx.fill();
-        ctx.strokeStyle = rgbStr(palette.c6, 0.7);
+        ctx.strokeStyle = rgbStr(palette.c6, palette.isLight ? 0.82 : 0.7);
         ctx.lineWidth = 2;
         ctx.stroke();
 
@@ -8793,17 +8898,24 @@
           if (kind === 'grue-emerald') hasGrueNow = true;
 
           ctx.beginPath();
-          ctx.arc(sx, sy, kind === 'white' ? 8.5 : 11, 0, Math.PI * 2);
+          ctx.arc(sx, sy, kind === 'white' ? 9 : 11, 0, Math.PI * 2);
           ctx.fillStyle = kind === 'black'
             ? 'rgba(15, 23, 42, 0.96)'
-            : (kind === 'grue-emerald' ? rgbStr(palette.c2, 0.95) : 'rgba(255, 255, 255, 0.96)');
+            : (kind === 'grue-emerald' ? rgbStr(palette.c2, 0.95) : 'rgba(255, 255, 255, 0.98)');
           ctx.fill();
           ctx.strokeStyle = rgbStr(
             kind === 'black' ? palette.error : (kind === 'grue-emerald' ? palette.warning : palette.c6),
-            0.95
+            0.96
           );
-          ctx.lineWidth = kind === 'white' ? 1.6 : 2.5;
+          ctx.lineWidth = kind === 'white' ? (palette.isLight ? 2.1 : 1.6) : 2.5;
           ctx.stroke();
+
+          ctx.font = '700 8.5px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = kind === 'white' ? 'rgba(15, 23, 42, 0.88)' : 'rgba(255, 255, 255, 0.96)';
+          ctx.fillText(kind === 'black' ? 'B' : (kind === 'grue-emerald' ? 'G' : 'W'), sx, sy + 0.5);
+          ctx.textBaseline = 'alphabetic';
         }
         hitTargets.push({
           x: pondX,
@@ -8961,7 +9073,7 @@
           ctx.fillStyle = rgbStr(palette.c6, 0.85);
           ctx.fill();
         }
-        drawBadge(leftX + 30, midY - 76, 'Sensory Intuitions (Raw)', palette.c6, 0.16, 'a-posteriori');
+        drawBadge(leftX + 18, midY - 76, 'Sensory Intuitions (Raw)', palette.c6, 0.16, 'a-posteriori');
 
         // Kantian Prism of Categories
         registerConceptZone(prismX, midY + 4, 58, 'kantian-synthesis', true);
@@ -8980,7 +9092,7 @@
         ctx.fillStyle = rgbStr(palette.fg, 0.95);
         ctx.fillText('Space · Time', prismX, midY + 14);
         ctx.fillText('Causality', prismX, midY + 30);
-        drawBadge(prismX, midY - 84, 'A Priori Categories (Mind)', palette.c4, 0.16, 'kantian-synthesis');
+        drawBadge(prismX, 26, 'A Priori Categories (Mind)', palette.c4, 0.16, 'kantian-synthesis');
 
         // Ordered waves emerging on the right
         const colors = [palette.c1, palette.c2, palette.c3];
@@ -8997,7 +9109,7 @@
           ctx.lineWidth = 2.4;
           ctx.stroke();
         });
-        drawBadge(rightX - 24, midY - 76, 'Structured Knowledge', palette.c2, 0.16, 'epistemology');
+        drawBadge(rightX - 18, midY - 76, 'Structured Knowledge', palette.c2, 0.16, 'epistemology');
       }
     }
 
@@ -9053,11 +9165,13 @@
 
       if (mode === 'infinitism') {
         const positions = [];
+        const chainSpanX = Math.min(440, cw - 116);
+        const chainSpanY = Math.min(118, ch * 0.34);
         for (let i = 0; i < 7; i++) {
           const frac = i / 6;
           positions.push({
-            x: cx - spanX * 0.75 + frac * spanX * 1.5,
-            y: cy - 64 + frac * 128,
+            x: cx - chainSpanX / 2 + frac * chainSpanX,
+            y: cy - chainSpanY / 2 + frac * chainSpanY,
             label: i === 0 ? 'Claim P' : i === 6 ? 'R6 ← ... ∞' : `Reason R${i}`,
             basic: false
           });
@@ -9136,7 +9250,7 @@
             if (def.has(i)) return 0;
             const nbrs = adj[i];
             const avg = nbrs.reduce((acc, nb) => acc + cur[nb], 0) / Math.max(1, nbrs.length);
-            return Math.pow(avg, 0.72);
+            return Math.pow(avg, 0.48);
           });
         }
         const tetherMult = state.coherentismWorldTether ? 1 : 0.15;
@@ -9206,11 +9320,11 @@
         const tx = Math.max(88, cw * 0.14);
         const ty = ch - 26;
         const tOn = state.coherentismWorldTether;
-        [4, 5].forEach((targetNodeIdx) => {
+        [5, 6].forEach((targetNodeIdx) => {
           const nb = graphNodes[targetNodeIdx];
           ctx.beginPath();
-          ctx.moveTo(tx + 34, ty - 10);
-          ctx.lineTo(nb.x, nb.y + 18);
+          ctx.moveTo(tx + 24, ty - 13);
+          ctx.lineTo(nb.x - 12, nb.y + 14);
           ctx.strokeStyle = rgbStr(tOn ? palette.c2 : palette.warning, tOn ? 0.68 : 0.35);
           ctx.lineWidth = tOn ? 2 : 1.5;
           ctx.setLineDash(tOn ? [4, 3] : [2, 5]);
@@ -9218,7 +9332,7 @@
           ctx.setLineDash([]);
         });
 
-        roundRectPath(tx - 74, ty - 14, 148, 26, 8);
+        roundRectPath(tx - 74, ty - 13, 148, 26, 8);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(tOn ? palette.c2 : palette.warning, 0.92);
@@ -9228,13 +9342,15 @@
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = rgbStr(tOn ? palette.c2 : palette.warning, 0.98);
-        ctx.fillText(tOn ? 'Sensory Tether: ON ✓' : 'Sensory Tether: CUT ✗', tx, ty - 0.5);
+        ctx.fillText(tOn ? 'Sensory Tether: ON ✓' : 'Sensory Tether: CUT ✗', tx, ty);
         ctx.textBaseline = 'alphabetic';
 
         hitTargets.push({
           x: tx,
           y: ty,
-          r: 44,
+          w: 148,
+          h: 26,
+          r: 24,
           onClick: () => {
             pauseForSandbox();
             state.coherentismWorldTether = !state.coherentismWorldTether;
@@ -9332,8 +9448,10 @@
 
         ctx.font = '600 11px system-ui, sans-serif';
         ctx.fillStyle = rgbStr(palette.fg, explicitlyDefeated ? 0.6 : 0.94);
-        const labelBelow = n.basic || (state.structureMode !== 'foundationalism' && n.y > ch * 0.70);
-        ctx.fillText(n.label, n.x, n.y + (labelBelow ? 29 : -27));
+        const labelBelow = state.structureMode === 'infinitism'
+          ? (idx % 2 === 1)
+          : (n.basic || (state.structureMode !== 'foundationalism' && n.y > ch * 0.62));
+        ctx.fillText(n.label, n.x, n.y + (labelBelow ? 31 : -26));
       });
 
       const bannerMap = {
@@ -9444,11 +9562,11 @@
       }
       drawBadge(rightCx, midY - boxH / 2 - 15, 'Experience (Identical)', palette.primary, 0.16, 'acquaintance');
 
-      // Background sensory signal stream behind central syllogism
+      // Background sensory signal stream routed cleanly above P1 card
       for (let s = 0; s < 4; s++) {
         const u = (t * 0.45 + s / 4) % 1;
         const sx = (leftCx + boxW / 2 + 6) + u * ((rightCx - boxW / 2 - 6) - (leftCx + boxW / 2 + 6));
-        const sy = midY - boxH / 2 + 12;
+        const sy = Math.min(midY - 82, midY - boxH / 2 + 4);
         ctx.beginPath();
         ctx.arc(sx, sy, 2.5, 0, Math.PI * 2);
         ctx.fillStyle = rgbStr(palette.primary, 0.45);
@@ -9511,20 +9629,21 @@
 
         ctx.font = '700 11px ui-monospace, monospace';
         ctx.fillStyle = rgbStr(palette.fg, crossed ? 0.52 : 0.96);
-        ctx.fillText(formula, midCx, cyCard + 11, cardW - 14);
+        ctx.fillText(formula, midCx, cyCard + 10.5, cardW - 14);
 
         if (crossed) {
           ctx.beginPath();
-          ctx.moveTo(midCx - cardW * 0.38, cyCard + 8);
-          ctx.lineTo(midCx + cardW * 0.38, cyCard + 8);
+          ctx.moveTo(midCx - cardW * 0.36, cyCard + 7);
+          ctx.lineTo(midCx + cardW * 0.36, cyCard + 7);
           ctx.strokeStyle = rgbStr(palette.error, 0.85);
           ctx.lineWidth = 1.8;
           ctx.stroke();
         }
 
-        registerConceptZone(midCx, cyCard, 28, conceptId, false);
         if (onClickFn) {
-          hitTargets.push({ x: midCx, y: cyCard, r: 28, onClick: onClickFn });
+          hitTargets.push({ x: midCx, y: cyCard, w: cardW, h: cardH, r: 22, onClick: onClickFn });
+        } else {
+          registerConceptZone(midCx, cyCard, 26, conceptId, false);
         }
       };
 
@@ -9799,7 +9918,7 @@
             ctx.lineWidth = 1;
             ctx.stroke();
           } else {
-            ctx.fillStyle = rgbStr(palette.border, 0.26 * fadeNeg);
+            ctx.fillStyle = rgbStr(palette.border, (palette.isLight ? 0.55 : 0.26) * fadeNeg);
             ctx.fill();
           }
 
@@ -9807,7 +9926,7 @@
             ctx.font = '700 8.5px ui-monospace, monospace';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillStyle = 'rgba(255,255,255,0.95)';
+            ctx.fillStyle = ic.kind === 'tp' ? 'rgba(255,255,255,0.96)' : 'rgba(15,23,42,0.92)';
             ctx.fillText(ic.kind === 'tp' ? '+' : '!', ix + tile / 2, iy + tile / 2 + 0.5);
             ctx.textBaseline = 'alphabetic';
           }
@@ -9834,9 +9953,9 @@
         ctx.font = '600 11.5px system-ui, sans-serif';
         ctx.textAlign = 'left';
         ctx.fillStyle = rgbStr(palette.c2, 0.96);
-        ctx.fillText(`True Hits (+): ${nTP} / 100`, sqX, sqY + sqSize + 15);
+        ctx.fillText(`True Hits (+): ${nTP} / 100`, sqX, sqY + sqSize + 15, sqSize + 14);
         ctx.fillStyle = rgbStr(palette.warning, 0.96);
-        ctx.fillText(`False Alarms (!): ${nFP} / 100 (Ratio ${nTP}/${totPos})`, sqX, sqY + sqSize + 31);
+        ctx.fillText(`False Alarms (!): ${nFP}/100 (${nTP}/${totPos} pos)`, sqX, sqY + sqSize + 31, sqSize + 14);
       } else {
         // Continuous Unit Probability Square
         const trueW = Math.max(6, Math.min(sqSize - 6, p * sqSize));
@@ -9851,7 +9970,7 @@
 
         ctx.fillStyle = rgbStr(palette.warning, pulse * 0.92);
         ctx.fillRect(sqX + trueW, sqY, falseW, fpH);
-        ctx.fillStyle = rgbStr(palette.border, 0.12);
+        ctx.fillStyle = rgbStr(palette.border, palette.isLight ? 0.28 : 0.12);
         ctx.fillRect(sqX + trueW, sqY + fpH, falseW, sqSize - fpH);
 
         ctx.strokeStyle = rgbStr(palette.fg, 0.6);
@@ -9869,24 +9988,26 @@
         ctx.font = '600 12px system-ui, sans-serif';
         ctx.textAlign = 'left';
         ctx.fillStyle = rgbStr(palette.c2, 0.96);
-        ctx.fillText(`True Hit: ${(targetPrior * sens * 100).toFixed(1)}%`, sqX, sqY + sqSize + 16);
+        ctx.fillText(`True Hit: ${(targetPrior * sens * 100).toFixed(1)}%`, sqX, sqY + sqSize + 16, sqSize + 14);
         ctx.fillStyle = rgbStr(palette.warning, 0.96);
-        ctx.fillText(`False Alarm: ${((1 - targetPrior) * fpr * 100).toFixed(1)}%`, sqX, sqY + sqSize + 33);
+        ctx.fillText(`False Alarm: ${((1 - targetPrior) * fpr * 100).toFixed(1)}%`, sqX, sqY + sqSize + 33, sqSize + 14);
       }
 
-      // Clickable Top Representation Badge (toggles Unit Square <-> 10x10 Grid directly on canvas!)
+      // Clickable Top Representation Badge (toggles Unit Square <-> 10x10 Grid without double-firing Concept Drawer!)
       drawBadge(
         sqX + sqSize / 2,
         sqY - 20,
         state.bayesVisualMode === 'grid' ? '10×10 Cases (Click: Square ⇄)' : 'Unit Square (Click: 10×10 ⇄)',
         palette.c1,
         0.18,
-        'bayesian-epistemology'
+        null
       );
       hitTargets.push({
         x: sqX + sqSize / 2,
         y: sqY - 20,
-        r: 72,
+        w: Math.max(158, sqSize),
+        h: 24,
+        r: 20,
         onClick: () => {
           pauseForSandbox();
           state.bayesVisualMode = state.bayesVisualMode === 'grid' ? 'square' : 'grid';
@@ -10039,7 +10160,7 @@
 
       if (state.popperMode === 'falsifiable' || state.popperMode === 'ambiguous') {
         // Karl Popper: Interactive Tolerance (±Δ) Slit, Empirical Content Meter & Rival 0.87" Refutation Test
-        const effTol = (state.popperMode === 'ambiguous' && !state.userInteracted) ? 2.80 : state.popperToleranceArcsec;
+        const effTol = state.popperToleranceArcsec;
         const pMet = computePopperMetrics(effTol);
         const isVague = pMet.contentPct < 45 || state.popperMode === 'ambiguous';
         const sx = cw * 0.13;
@@ -10135,6 +10256,19 @@
           ctx.fillText('Refuted!', Math.min(cw - 80, gateX + 11), midY - 72);
           ctx.fillText('Refuted!', Math.min(cw - 80, gateX + 11), midY + 76);
         }
+
+        // Rival Newtonian 0.87" Reference Benchmark Tick on Detector Screen
+        const newtonY = gateY - 34;
+        ctx.beginPath();
+        ctx.moveTo(gateX - 10, newtonY);
+        ctx.lineTo(gateX - 3, newtonY);
+        ctx.strokeStyle = rgbStr(state.popperTestNewtonian ? palette.fg : palette.muted, 0.85);
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.font = '600 9.5px ui-monospace, monospace';
+        ctx.textAlign = 'right';
+        ctx.fillStyle = rgbStr(state.popperTestNewtonian ? palette.fg : palette.muted, 0.88);
+        ctx.fillText('0.87" Newton', gateX - 13, newtonY + 3);
 
         // Curved Trajectory: Einstein 1.75" (gateY) vs. Rival Newtonian 0.87" (gateY - 34)
         const offsetY = state.popperTestNewtonian ? -34 : 0;
@@ -10391,17 +10525,17 @@
       // 1. Objective World Fact Beacon (Left)
       registerConceptZone(factX, midY, 36, 'truth', true);
       ctx.beginPath();
-      ctx.arc(factX, midY, 20 + Math.sin(t * 2.8) * 2, 0, Math.PI * 2);
+      ctx.arc(factX, midY, 24 + Math.sin(t * 2.8) * 1.5, 0, Math.PI * 2);
       ctx.fillStyle = rgbStr(palette.c2, 0.22);
       ctx.fill();
       ctx.strokeStyle = rgbStr(palette.c2, 0.95);
       ctx.lineWidth = 2.4;
       ctx.stroke();
-      ctx.font = '600 12px system-ui, sans-serif';
+      ctx.font = '600 11px system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = rgbStr(palette.fg, 0.95);
-      ctx.fillText('World', factX, midY - 4);
-      ctx.fillText('Fact P', factX, midY + 11);
+      ctx.fillText('World', factX, midY - 3);
+      ctx.fillText('Fact P', factX, midY + 10);
 
       // 2. Three Witness Nodes
       const witnesses = [
@@ -10509,7 +10643,7 @@
         const chMuted = idx === 1 && mutedInjustice;
 
         if (activeObserver) {
-          const stopX = blockedEcho ? barrierX + 4 : chMuted ? cw * 0.52 : targetNode.x;
+          const stopX = blockedEcho ? barrierX + 4 : chMuted ? cw * 0.48 : targetNode.x;
           const stopY = blockedEcho || chMuted ? w.y + (targetNode.y - w.y) * 0.48 : targetNode.y;
 
           ctx.beginPath();
@@ -10556,7 +10690,7 @@
 
       // Credibility Weight Gate on Key Witness B (shown in Injustice mode or whenever credibility < 85%)
       if (state.socialMode === 'injustice' || state.witnessCredibilityPct < 85) {
-        const gx = cw * 0.52;
+        const gx = cw * 0.48;
         const gy = midY;
         const gateFair = !mutedInjustice;
         registerConceptZone(gx, gy, 34, 'epistemic-injustice', true);
@@ -10632,11 +10766,11 @@
         const spanX = Math.min(150, cw * 0.23);
         coords[0] = { x: cx - spanX, y: midY - 46 };
         coords[1] = { x: cx + spanX, y: midY - 46 };
-        coords[2] = { x: cx, y: midY + 68 };
+        coords[2] = { x: cx, y: midY + Math.min(58, ch * 0.168) };
       } else {
         // 4-world clean 2x2 grid: w₁ top-left, w₃ top-right (Alice horizontal), w₂ bottom-left, w₄ bottom-right (Bob vertical)
         const spanX = Math.min(152, cw * 0.23);
-        const spanY = Math.min(68, ch * 0.19);
+        const spanY = Math.min(62, ch * 0.172);
         coords[0] = { x: cx - spanX, y: midY - spanY };
         coords[2] = { x: cx + spanX, y: midY - spanY };
         coords[1] = { x: cx - spanX, y: midY + spanY };
@@ -10971,15 +11105,16 @@
           ctx.lineWidth = 2.2;
           ctx.stroke();
 
-          ctx.font = '700 13px system-ui, sans-serif';
+          ctx.font = '700 12.5px system-ui, sans-serif';
           ctx.textAlign = 'center';
           ctx.fillStyle = rgbStr(palette.fg, 0.96);
-          ctx.fillText('BLACK-BOX LATENT LAYERS', boxX + boxW / 2, midY - 12);
-          ctx.font = '500 12px ui-monospace, monospace';
+          ctx.fillText('BLACK-BOX', boxX + boxW / 2, midY - 22, boxW - 14);
+          ctx.fillText('LATENT LAYERS', boxX + boxW / 2, midY - 6, boxW - 14);
+          ctx.font = '500 11.5px ui-monospace, monospace';
           ctx.fillStyle = rgbStr(palette.muted, 0.95);
-          ctx.fillText('10⁹ Non-Linear Weights', boxX + boxW / 2, midY + 10);
+          ctx.fillText('10⁹ Non-Linear Weights', boxX + boxW / 2, midY + 14, boxW - 14);
           ctx.fillStyle = rgbStr(palette.c4, 0.95);
-          ctx.fillText('(Click to X-Ray)', boxX + boxW / 2, midY + 30);
+          ctx.fillText('(Click to X-Ray)', boxX + boxW / 2, midY + 32, boxW - 14);
         }
 
         // Right Output + Reliabilist Calibration Card
@@ -11343,9 +11478,7 @@
           let matchedHit = null;
           for (let i = hitTargets.length - 1; i >= 0; i--) {
             const ht = hitTargets[i];
-            const dx = lastMouseCanvas.x - ht.x;
-            const dy = lastMouseCanvas.y - ht.y;
-            if (dx * dx + dy * dy <= ht.r * ht.r) {
+            if (pointInZone(lastMouseCanvas.x, lastMouseCanvas.y, ht)) {
               matchedHit = ht;
               break;
             }
@@ -11354,9 +11487,7 @@
           let matchedZone = null;
           for (let i = hoverZones.length - 1; i >= 0; i--) {
             const z = hoverZones[i];
-            const dx = lastMouseCanvas.x - z.x;
-            const dy = lastMouseCanvas.y - z.y;
-            if (dx * dx + dy * dy <= z.r * z.r) {
+            if (pointInZone(lastMouseCanvas.x, lastMouseCanvas.y, z)) {
               matchedZone = z;
               break;
             }
@@ -11364,10 +11495,14 @@
 
           if (matchedHit) {
             canvas.style.cursor = 'pointer';
-            const haloR = Math.max(15, Math.min(72, matchedHit.r + 3));
             ctx.save();
-            ctx.beginPath();
-            ctx.arc(matchedHit.x, matchedHit.y, haloR, 0, Math.PI * 2);
+            if (matchedHit.w && matchedHit.h) {
+              roundRectPath(matchedHit.x - matchedHit.w / 2 - 3, matchedHit.y - matchedHit.h / 2 - 3, matchedHit.w + 6, matchedHit.h + 6, 12);
+            } else {
+              const haloR = Math.max(15, Math.min(72, (matchedHit.r || 22) + 3));
+              ctx.beginPath();
+              ctx.arc(matchedHit.x, matchedHit.y, haloR, 0, Math.PI * 2);
+            }
             ctx.strokeStyle = rgbStr(palette.primary, 0.52);
             ctx.lineWidth = 2;
             ctx.setLineDash([4, 3]);
@@ -11382,25 +11517,29 @@
 
           if (matchedZone) {
             showCanvasConceptCard(matchedZone);
-            // Draw clickable '?' pin at upper-right rim of hovered zone
-            const qx = Math.min(cw - 16, Math.max(16, matchedZone.x + Math.min(36, matchedZone.r * 0.68)));
-            const qy = Math.min(ch - 16, Math.max(16, matchedZone.y - Math.min(36, matchedZone.r * 0.68)));
+            // Place '?' pin at upper-right rim (offset outside interactive node hitbox so clicking the node itself never hits '?'!)
+            const offX = matchedZone.w ? matchedZone.w / 2 + 8 : Math.min(38, (matchedZone.r || 26) * 0.85);
+            const offY = matchedZone.h ? matchedZone.h / 2 + 4 : Math.min(38, (matchedZone.r || 26) * 0.85);
+            const qx = Math.min(cw - 14, Math.max(14, matchedZone.x + offX));
+            const qy = Math.min(ch - 14, Math.max(14, matchedZone.y - offY));
             ctx.beginPath();
-            ctx.arc(qx, qy, 11, 0, Math.PI * 2);
+            ctx.arc(qx, qy, 10, 0, Math.PI * 2);
             ctx.fillStyle = rgbStr(palette.primary, 0.95);
             ctx.fill();
             ctx.strokeStyle = rgbStr(palette.card, 0.95);
             ctx.lineWidth = 2;
             ctx.stroke();
-            ctx.font = '700 12px ui-monospace, monospace';
+            ctx.font = '700 11.5px ui-monospace, monospace';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillStyle = rgbStr(palette.primaryFg, 1);
             ctx.fillText('?', qx, qy + 0.5);
+            ctx.textBaseline = 'alphabetic';
             hitTargets.push({
               x: qx,
               y: qy,
-              r: 15,
+              r: 12,
+              isConceptLink: true,
               onClick: () => openConceptPopup(matchedZone.conceptId)
             });
           } else if (!pointerInCanvasCard) {
@@ -12484,19 +12623,20 @@
         }
       }
 
-      if (dictOpen && e.key === 'Tab') {
+      const activeBlockingModal = dictOpen ? dictionaryModal : (compOpen ? comparisonModal : (shortOpen ? shortcutsModal : null));
+      if (activeBlockingModal && e.key === 'Tab') {
         const focusables = Array.from(
-          dictionaryModal.querySelectorAll(
+          activeBlockingModal.querySelectorAll(
             'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
           )
         ).filter(el => el.offsetParent !== null);
         if (focusables.length > 0) {
           const first = focusables[0];
           const last = focusables[focusables.length - 1];
-          if (e.shiftKey && (document.activeElement === first || !dictionaryModal.contains(document.activeElement))) {
+          if (e.shiftKey && (document.activeElement === first || !activeBlockingModal.contains(document.activeElement))) {
             e.preventDefault();
             last.focus();
-          } else if (!e.shiftKey && (document.activeElement === last || !dictionaryModal.contains(document.activeElement))) {
+          } else if (!e.shiftKey && (document.activeElement === last || !activeBlockingModal.contains(document.activeElement))) {
             e.preventDefault();
             first.focus();
           }
@@ -12534,10 +12674,12 @@
       } else if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'l' || e.key === 'L')) {
         e.preventDefault();
         applyTheme(state.theme === 'light' ? 'dark' : 'light');
+        saveUiPrefs();
         savePersistedState();
       } else if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'w' || e.key === 'W')) {
         e.preventDefault();
         applyWideStageUI(!state.wideStage);
+        saveUiPrefs();
         savePersistedState();
       }
     });
@@ -12556,6 +12698,7 @@
 
     // Boot Tutorial
     const restoredSession = loadPersistedState();
+    loadUiPrefs();
     applyTheme(state.theme);
     applyWideStageUI(state.wideStage);
     const initialRoute = parseUrlRoute();

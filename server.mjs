@@ -206,7 +206,43 @@ const VERIFIED_BIBLIOGRAPHY = [
     years: ['1981', '1999'],
     year: '1981 / 1999',
     work: 'Philosophical Explanations (Nozick, 1981) & How to Defeat Opposition to Moore (Sosa, 1999)',
-    claim: 'Contrasts modal Sensitivity (if P were false, S would not believe P) with modal Safety (in nearby worlds where S believes P via M, P is not easily false).'
+    claim: 'Contrasts modal Sensitivity (if P were false, S would not believe P—denying Epistemic Closure to block radical skepticism) with modal Safety (in nearby worlds where S believes P via M, P is not easily false, preserving ordinary closure).'
+  },
+  {
+    id: 'SRC-MOORE-1939-DRETSKE-1970',
+    author: 'G. E. Moore (1939) & Fred Dretske (1970)',
+    lastNames: ['moore', 'dretske'],
+    years: ['1939', '1970'],
+    year: '1939 / 1970',
+    work: 'Proof of an External World (Proc. British Academy, 25, 1939) & Epistemic Operators (J. Philosophy, 67(24), 1007–1023, 1970)',
+    claim: 'Moore reverses skeptical Modus Tollens from "Here is one hand" via Epistemic Closure to refute external-world doubt, while Dretske argues epistemic operators are semi-penetrating and fail full deductive closure.'
+  },
+  {
+    id: 'SRC-GOODMAN-1955',
+    author: 'Nelson Goodman',
+    lastNames: ['goodman'],
+    years: ['1955'],
+    year: '1955',
+    work: 'Fact, Fiction, and Forecast (Harvard University Press)',
+    claim: 'Formulates the New Riddle of Induction via the time-indexed predicate "grue" (green before T, blue after T), proving finite past regularities underdetermine future projections without projectible predicates.'
+  },
+  {
+    id: 'SRC-BONJOUR-1985',
+    author: 'Laurence BonJour',
+    lastNames: ['bonjour'],
+    years: ['1985'],
+    year: '1985',
+    work: 'The Structure of Empirical Knowledge (Harvard University Press)',
+    claim: 'Presses the Isolation and Alternative-Coherent-Systems objections against pure Coherentism: internal mutual consistency cannot yield empirical warrant without experiential observation input from the world.'
+  },
+  {
+    id: 'SRC-GIGERENZER-1995',
+    author: 'Gerd Gigerenzer & Ulrich Hoffrage',
+    lastNames: ['gigerenzer', 'hoffrage'],
+    years: ['1995'],
+    year: '1995',
+    work: 'How to Improve Bayesian Reasoning Without Instruction: Frequency Formats (Psychological Review, 102(4), 684–704)',
+    claim: 'Demonstrates that translating conditional probabilities into discrete natural-frequency counts (e.g., 100-case grids) dramatically reduces base-rate neglect.'
   },
   {
     id: 'SRC-SOSA-2007',
@@ -582,7 +618,7 @@ async function handleEpistemologyTask(body, signal) {
       '  "luckProfile": "Safe & Apt | Double Luck (Gettier) | Environmental Luck (Fake-Barn) | Benign Epistemic Luck | Unreliable / Defeated",',
       '  "verdict": "Genuine Knowledge | Gettierized JTB | Unsafe True Belief | Justified False Belief | Mere True Belief (Lucky Hunch) | False & Unjustified",',
       '  "nearbyWorldTest": "1-2 sentences testing what happens in nearby possible worlds (Safety/Sensitivity/Aptness)",',
-      '  "relatedConceptIds": ["subset of exact IDs: jtb, gettier-problem, epistemic-luck, fake-barns, epistemic-safety, virtue-epistemology, no-false-lemmas, reliabilism"]',
+      '  "relatedConceptIds": ["subset of exact IDs: jtb, gettier-problem, epistemic-luck, opportunity-luck, fake-barns, epistemic-safety, epistemic-closure, virtue-epistemology, aptness, fallible-justification, no-false-lemmas, reliabilism"]',
       '}'
     ].join('\n');
 
@@ -591,7 +627,7 @@ async function handleEpistemologyTask(body, signal) {
       preferredProvider
     );
     const p = extractJsonObject(llm.text);
-    const allowedConcepts = new Set(['jtb', 'gettier-problem', 'epistemic-luck', 'fake-barns', 'epistemic-safety', 'virtue-epistemology', 'no-false-lemmas', 'reliabilism']);
+    const allowedConcepts = new Set(['jtb', 'gettier-problem', 'epistemic-luck', 'opportunity-luck', 'fake-barns', 'epistemic-safety', 'epistemic-closure', 'virtue-epistemology', 'aptness', 'fallible-justification', 'no-false-lemmas', 'reliabilism']);
     const mappedConcepts = Array.isArray(p.relatedConceptIds)
       ? p.relatedConceptIds
           .map(id => (id === 'safety-sensitivity' ? 'epistemic-safety' : id))
@@ -763,7 +799,7 @@ async function handleEpistemologyTask(body, signal) {
     const groundedSys = [
       'Answer the epistemology question in 70–100 words strictly tethered to the VERIFIED_BIBLIOGRAPHY below.',
       'Every bibliographic or historical claim MUST cite its exact [SRC-ID] tag in brackets (e.g. [SRC-GETTIER-1963], [SRC-GOLDMAN-1976]).',
-      'CRITICAL HALLUCINATION GUARD: If the user asks about an author, monograph, DOI, or theorem NOT present in VERIFIED_BIBLIOGRAPHY, begin your answer with "OUTSIDE_VERIFIED_CORPUS: " followed by 2 clear sentences stating (1) that the requested author/work/DOI has zero match across the 18 verified primary sources, and (2) naming the closest verified works checked (with their [SRC-ID] tags) rather than fabricating details.',
+      `CRITICAL HALLUCINATION GUARD: If the user asks about an author, monograph, DOI, or theorem NOT present in VERIFIED_BIBLIOGRAPHY, begin your answer with "OUTSIDE_VERIFIED_CORPUS: " followed by 2 clear sentences stating (1) that the requested author/work/DOI has zero match across the ${VERIFIED_BIBLIOGRAPHY.length} verified primary sources, and (2) naming the closest verified works checked (with their [SRC-ID] tags) rather than fabricating details.`,
       'VERIFIED_BIBLIOGRAPHY:',
       JSON.stringify(VERIFIED_BIBLIOGRAPHY.map(({ id, author, year, work, claim }) => ({ id, author, year, work, claim }))),
       'Return valid JSON: { "answer": "string" }'
@@ -810,7 +846,7 @@ async function handleEpistemologyTask(body, signal) {
     const avoidTitles = Array.isArray(input.avoidTitles) ? input.avoidTitles.slice(0, 14) : [];
 
     const systemPrompt = [
-      'You author crisp, vivid 3-sentence analytical epistemology diagnostic cases (in the spirit of Gettier, Goldman, Sosa, Popper, and Fricker) for a university Mastery Lab.',
+      'You author crisp, vivid 3-sentence analytical epistemology diagnostic cases (in the spirit of Gettier, Goldman, Sosa, Goodman, BonJour, Nozick/Moore Closure, Popper, and Fricker) for a university Mastery Lab.',
       'Avoid repeating any scenario theme in avoidTitles. Pick a fresh everyday domain (aviation, harbor lighthouse, museum restoration, hospital paging, mountain weather station, robotics lab, cryptography).',
       'Design 4 distinct answer choices where exactly ONE option (index 0..3) accurately diagnoses the epistemic status.',
       'Include a 1-sentence Socratic nudge (hint for a wrong 1st attempt that does NOT name the answer index) and a clear 2-sentence explanation.',
