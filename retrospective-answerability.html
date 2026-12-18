@@ -1,0 +1,3518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hype & Retrospective Answerability: Interactive Manuscript Tutorial</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+    <style id="standalone-theme-tokens">
+    :root {
+      color-scheme: dark;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      --background: #0b0f19;
+      --content: #0f172a;
+      --card: #111827;
+      --card-border: #1e293b;
+      --border: #26334d;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --code-foreground: #e2e8f0;
+      --primary: #6366f1;
+      --primary-foreground: #ffffff;
+      --secondary: #1e293b;
+      --secondary-foreground: #e2e8f0;
+      --link: #818cf8;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #6366f1;
+      --chart-2: #14b8a6;
+      --chart-3: #f59e0b;
+      --chart-4: #ec4899;
+      --chart-5: #38bdf8;
+      --chart-6: #a855f7;
+    }
+    html.light {
+      color-scheme: light;
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --code-foreground: #1e293b;
+      --primary: #4f46e5;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --link: #4f46e5;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #4f46e5;
+      --chart-2: #0d9488;
+      --chart-3: #d97706;
+      --chart-4: #db2777;
+      --chart-5: #0284c7;
+      --chart-6: #9333ea;
+    }
+  </style>
+  <style>
+    * { box-sizing: border-box; }
+    canvas { display: block; touch-action: manipulation; }
+    .chapter-btn { transition: all 0.18s ease; }
+    .beat-seg { transition: width 0.08s linear; }
+    input[type="range"] { cursor: pointer; }
+    .concept-inline {
+      display: inline;
+      padding: 0 2px;
+      margin: 0;
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px dotted var(--primary);
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .concept-inline:hover {
+      background-color: var(--secondary);
+      color: var(--link);
+    }
+    @keyframes popupFadeIn {
+      from { opacity: 0; transform: translateY(4px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .popup-animate {
+      animation: popupFadeIn 0.16s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 selection:bg-[var(--primary)] selection:text-[var(--primary-foreground)]">
+  <div class="max-w-7xl mx-auto px-4 py-4 md:px-6 md:py-5 space-y-4">
+
+    <!-- Top Header -->
+    <header class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+            Interactive Manuscript Lab
+          </span>
+          <span id="headerProgressText" class="text-xs text-[var(--muted-foreground)] font-mono tabular-nums">
+            1 / 8 Modules Visited
+          </span>
+        </div>
+        <h1 class="text-xl md:text-2xl font-bold tracking-tight mt-1">
+          Hype and the Organization of Retrospective Answerability
+        </h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 self-start md:self-center">
+        <button id="openDictionaryBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 border border-[var(--border)] transition">
+          <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-bold text-xs">?</span>
+          <span>Concept Guide</span>
+        </button>
+        <label class="inline-flex items-center gap-2 text-xs text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--border)] px-3 py-1.5 rounded-lg cursor-pointer select-none">
+          <input id="autoAdvanceChapters" type="checkbox" class="accent-[var(--primary)]" />
+          <span>Auto-advance modules</span>
+        </label>
+        <button id="restartTourBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] transition">
+          Replay Module
+        </button>
+      </div>
+    </header>
+
+    <!-- Module Navigation Tabs -->
+    <nav id="chapterNav" class="flex flex-wrap gap-1.5" aria-label="Manuscript Modules"></nav>
+
+    <!-- Main Animated Stage (Modules 1 - 7) -->
+    <main id="stageView" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- Left 8 Cols: Animated Canvas + Playback Controls + Narrated Caption -->
+      <section class="lg:col-span-8 space-y-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-sm">
+          <!-- Canvas Top Overlay Strip -->
+          <div class="flex items-center justify-between px-4 py-2.5 border-b border-[var(--card-border)] bg-[var(--content)]">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="chapterBadge" class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">
+                MOD 1
+              </span>
+              <h2 id="chapterTitle" class="text-sm md:text-base font-semibold truncate">
+                From Hype Scrutiny to Retrospective Answerability
+              </h2>
+            </div>
+            <span id="canvasHint" class="text-xs text-[var(--muted-foreground)] hidden sm:inline shrink-0">
+              Interactive Stage
+            </span>
+          </div>
+
+          <!-- Responsive High-DPI Canvas Container -->
+          <div id="canvasWrap" class="relative w-full h-[370px] md:h-[400px] bg-[var(--background)] select-none overflow-hidden">
+            <canvas id="stageCanvas" class="w-full h-full cursor-pointer"></canvas>
+            <!-- Floating Canvas Hover Concept Card -->
+            <div id="canvasConceptCard" class="hidden absolute z-20 w-64 p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg space-y-1.5 popup-animate">
+              <div class="flex items-center justify-between gap-2">
+                <span id="canvasCardCat" class="text-xs font-medium px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Construct</span>
+                <span class="text-xs text-[var(--muted-foreground)] font-mono">Canvas Info</span>
+              </div>
+              <div id="canvasCardTitle" class="text-xs font-bold text-[var(--foreground)]"></div>
+              <p id="canvasCardSummary" class="text-xs text-[var(--muted-foreground)] leading-snug"></p>
+              <button id="canvasCardMoreBtn" type="button" class="w-full mt-1 py-1 px-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">
+                Open Full Explanation &#8599;
+              </button>
+            </div>
+          </div>
+
+          <!-- Guided Animation Transport & Segmented Timeline -->
+          <div class="px-4 py-3 border-t border-[var(--card-border)] bg-[var(--card)] space-y-2.5">
+            <div id="beatSegments" class="grid gap-1.5 w-full" style="grid-template-columns: repeat(4, minmax(0, 1fr));"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button id="playPauseBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+                  <svg id="playIcon" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <svg id="pauseIcon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+                  <span id="playPauseLabel">Pause Tour</span>
+                </button>
+
+                <button id="prevBeatBtn" type="button" title="Previous Step" class="px-2.5 py-1.5 rounded-lg text-xs bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] transition">
+                  &#8592; Prev
+                </button>
+                <button id="nextBeatBtn" type="button" title="Next Step" class="px-2.5 py-1.5 rounded-lg text-xs bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] transition">
+                  Next &#8594;
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span id="beatCounter" class="text-xs text-[var(--muted-foreground)] font-mono tabular-nums">
+                  Step 1 / 4
+                </span>
+                <button id="speedBtn" type="button" class="px-2.5 py-1 rounded text-xs font-mono bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)]">
+                  1.0x
+                </button>
+                <button id="nextChapterQuickBtn" type="button" class="px-2.5 py-1 rounded text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 border border-[var(--border)]">
+                  Next Module &#8594;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Synchronized Narrated Beat Explanation -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="beatHeading" class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">
+              Guided Analysis
+            </span>
+            <span id="modeIndicator" class="text-xs px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">
+              Auto-Tour Active
+            </span>
+          </div>
+          <p id="beatNarration" class="text-sm leading-relaxed text-[var(--foreground)]"></p>
+          <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center gap-1.5">
+            <span class="text-xs text-[var(--muted-foreground)] mr-1">Step constructs (click for popup):</span>
+            <div id="sceneConceptPills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right 4 Cols: Interactive Mechanism Sandbox & Theoretical Anchor -->
+      <aside class="lg:col-span-4 space-y-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-2">
+            <h3 class="text-sm font-semibold">Interactive Mechanism Lab</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">Hands-on Sandbox</span>
+          </div>
+          <div id="interactiveControls" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+            Manuscript & Epistemic Anchor
+          </h3>
+          <div id="philosophicalAnchor" class="space-y-2 text-xs leading-relaxed"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Module 8: Episode Diagnostic Practice, Quiz & Study Reference -->
+    <section id="quizView" class="hidden space-y-5">
+      <!-- Interactive 4-Episode Classification Lab -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Documentary Episode Lab</span>
+            <h2 class="text-lg font-bold mt-0.5">Apply the Framework: Four Documentary Episodes (A–D)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">For each case, distinguish the target representation, the interaction setting (Arena, Channel, or Forum), the custody/exposure state, and what the evidence actually establishes.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="episodeScoreBadge" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              Episodes Diagnosed: 0 / 4
+            </span>
+            <button id="resetEpisodeBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+              Reset Episodes
+            </button>
+          </div>
+        </div>
+        <div id="episodePracticeContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Scenario Diagnostic Quiz (7 Cols) -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Proposition & Method Diagnostic</span>
+              <h2 class="text-lg font-bold mt-0.5">Test Your Command of the Manuscript</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="quizScoreBadge" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                Score: 0 / 10
+              </span>
+              <button id="resetQuizBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+                Reset Quiz
+              </button>
+            </div>
+          </div>
+          <div id="quizContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- Study Cheat-Sheet & Core Glossary (5 Cols) -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div class="border-b border-[var(--card-border)] pb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Quick Study Reference</span>
+            <h2 class="text-lg font-bold mt-0.5">Core Constructs & Propositions</h2>
+          </div>
+          <div id="glossaryContainer" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Quick Inline Hover Tooltip -->
+  <div id="hoverTooltip" class="hidden fixed z-40 w-72 p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-xl pointer-events-none space-y-1 popup-animate">
+    <div class="flex items-center justify-between gap-2">
+      <span id="hoverTipCat" class="text-xs font-medium px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]"></span>
+      <span class="text-xs text-[var(--link)] font-medium">Click for popup</span>
+    </div>
+    <div id="hoverTipTitle" class="text-xs font-bold text-[var(--foreground)] pt-0.5"></div>
+    <p id="hoverTipShort" class="text-xs text-[var(--muted-foreground)] leading-snug"></p>
+  </div>
+
+  <!-- Rich Concept Explanation Popup Modal -->
+  <div id="conceptModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="conceptModalTitle">
+    <div class="w-full max-w-lg rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl overflow-hidden popup-animate">
+      <div class="flex items-start justify-between gap-3 px-5 py-4 bg-[var(--content)] border-b border-[var(--card-border)]">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="conceptModalCat" class="text-xs font-semibold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]"></span>
+            <span id="conceptModalEtym" class="text-xs text-[var(--muted-foreground)] italic"></span>
+          </div>
+          <h3 id="conceptModalTitle" class="text-lg font-bold text-[var(--foreground)]"></h3>
+        </div>
+        <button id="closeConceptModalBtn" type="button" aria-label="Close popup" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] shrink-0">
+          &#10005; Esc
+        </button>
+      </div>
+
+      <div class="p-5 space-y-3.5 max-h-[75vh] overflow-y-auto">
+        <div class="space-y-1">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Theoretical Definition & Role</div>
+          <p id="conceptModalDef" class="text-sm leading-relaxed text-[var(--foreground)]"></p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+          <div class="text-xs font-semibold text-[var(--link)]">Manuscript & Epistemic Illustration</div>
+          <p id="conceptModalExample" class="text-xs leading-relaxed text-[var(--foreground)]"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pt-1">
+          <div><strong class="text-[var(--foreground)]">Key Anchor Citations:</strong> <span id="conceptModalThinkers"></span></div>
+        </div>
+
+        <div class="pt-2 border-t border-[var(--card-border)] space-y-1.5">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Connected Constructs</div>
+          <div id="conceptModalRelated" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 px-5 py-3 bg-[var(--content)] border-t border-[var(--card-border)]">
+        <button id="conceptBrowseAllBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)]">
+          All Constructs
+        </button>
+        <button id="conceptJumpSceneBtn" type="button" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+          Watch in Module &#8594;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Searchable Concept Dictionary Modal -->
+  <div id="dictionaryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="dictModalTitle">
+    <div class="w-full max-w-3xl rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl overflow-hidden popup-animate flex flex-col max-h-[82vh]">
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 bg-[var(--content)] border-b border-[var(--card-border)]">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Manuscript Reference</span>
+          <h3 id="dictModalTitle" class="text-lg font-bold text-[var(--foreground)]">Constructs, Propositions & Epistemic Distinctions</h3>
+        </div>
+        <button id="closeDictionaryBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)]">
+          &#10005; Close
+        </button>
+      </div>
+
+      <div class="px-5 py-3 border-b border-[var(--card-border)] bg-[var(--card)]">
+        <input id="dictSearchInput" type="text" placeholder="Search constructs, propositions, cases, or scholars (e.g., custody, P2b, Bovens, LoSavio, Navier-Stokes)..." class="w-full px-3.5 py-2 rounded-lg text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" />
+      </div>
+
+      <div id="dictGrid" class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 0. MANUSCRIPT CONSTRUCT ENCYCLOPEDIA & AUTO-ANNOTATION ENGINE
+    // =========================================================================
+    const CONCEPTS = {
+      'retrospective-answerability': {
+        title: 'Retrospective Answerability',
+        category: 'Core Construct (§1, §3.1)',
+        etymology: 'Following Bovens (2007) & Schedler (1999)',
+        short: 'An organized relationship in which an audience can ask an identifiable issuer to account for a dated representation before a forum sustaining questioning.',
+        definition: 'Retrospective answerability is claim-specific and backward-looking: it connects a specified audience to an identifiable issuer regarding a dated representation ("claim") before a forum with recognized rules for continuing questioning. Following Bovens (2007) and Schedler (1999), the duty to inform and explain is separated from downstream sanctions or liabilities, and substantiated defenses or explanations of legitimate uncertainty count as valid accounts.',
+        example: 'Separating four distinct steps: seeking an explanation, gaining forum admission, receiving an issuer account, and judging that account.',
+        thinkers: 'Bovens (2007), Schedler (1999), Pollock & Williams (2026), Messner (2009)',
+        chapter: 0, beat: 0,
+        related: ['sustained-forum', 'evaluative-arena', 'account-channel', 'substantive-account'],
+        aliases: ['retrospective answerability', 'historical answerability']
+      },
+      'organizing-visions': {
+        title: 'Organizing Visions & Promissory Organizations',
+        category: 'Prior Literature (§1, §2.2)',
+        etymology: 'Swanson & Ramiller (1997) · Pollock & Williams (2010)',
+        short: 'Forward-looking community sensemaking and intermediary market formatting — contrasted with backward-looking, claim-specific questioning.',
+        definition: 'Organizing visions help interorganizational communities interpret, legitimate, and mobilize around an innovation across its career, while promissory organizations (such as industry analysts) package and rank structured expectations for procurement markets. Neither explains how a specific affected audience can later question a specific vendor about an earlier dated assurance when events diverge.',
+        example: 'Analysts ranking autonomous-driving or AI-math maturity prospectively vs. a purchaser class questioning a 2016 hardware sufficiency statement.',
+        thinkers: 'Swanson & Ramiller (1997), Davidson et al. (2015), Pollock & Williams (2010, 2026)',
+        chapter: 0, beat: 0,
+        related: ['retrospective-answerability', 'hype', 'intermediary-uptake'],
+        aliases: ['organizing visions', 'organizing vision', 'promissory organizations']
+      },
+      'evaluative-arena': {
+        title: 'Evaluative Arena (Table 2)',
+        category: 'Interaction Setting (§2.2)',
+        etymology: 'Table 2 Row 1 · Discussion Without Entitlement',
+        short: 'A setting where a technological claim is discussed, audited, or contested — without conferring any right to require an issuer account.',
+        definition: 'Blogs, arXiv preprints, MathOverflow threads, and news articles operate as evaluative arenas. Public scrutiny there can broaden collective literacy or prompt voluntary repair, yet authority to assess a technical proof is NOT sufficient to establish a forum relationship requiring the issuer to answer.',
+        example: 'Bastounis et al. (2026) publishing a preprint auditing OpenAI\'s Lean-to-prose correspondence, or news outlets discussing Navier–Stokes.',
+        thinkers: 'Hamadi & Brattström (2026), Pollock & Williams (2026)',
+        chapter: 0, beat: 2,
+        related: ['account-channel', 'sustained-forum', 'amplification-asymmetry'],
+        aliases: ['evaluative arena', 'evaluative arenas']
+      },
+      'account-channel': {
+        title: 'Account-Demand Channel (Table 2)',
+        category: 'Interaction Setting (§2.2)',
+        etymology: 'Table 2 Row 2 · Directed Request Without Continuing Right',
+        short: 'A specific request directed to the issuer about a representation, without guaranteed continuing follow-up authority.',
+        definition: 'Classification in Table 2 tracks the interaction, not the publishing platform! A customer support ticket, press inquiry, or researcher\'s direct email carries a specific request to the issuer. Even if the issuer replies voluntarily (and a journalist publishes that reply in an evaluative arena), a one-off reply does not establish continuing forum questioning.',
+        example: 'Buckmaster\'s 3 September email and 6 September call with OpenAI, or science journalists obtaining scope/provenance responses reported on 8, 13, and 22 October.',
+        thinkers: 'Bovens (2007), Vicsek et al. (2026)',
+        chapter: 0, beat: 2,
+        related: ['evaluative-arena', 'sustained-forum', 'substantive-account'],
+        aliases: ['account-demand channel', 'account-demand channels', 'channel interaction']
+      },
+      'sustained-forum': {
+        title: 'Sustained Answerability Forum (Table 2)',
+        category: 'Interaction Setting (§2.2)',
+        etymology: 'Table 2 Row 3 · Entitlement + Recorded Follow-Up Route',
+        short: 'Recognized procedural, contractual, or professional rules under which an issuer owes an account, with a recorded route for continuing questioning.',
+        definition: 'A forum need not be public or governmental: courts, regulatory dockets, bilateral enterprise audit reviews, and professional disciplinary bodies all qualify when an account is owed under recognized authority and follow-up questioning is sustained. Note that forum capacity (e.g., Clay\'s prize rules) must be distinguished from an invoked demand and forum admission!',
+        example: 'N.D. Cal. & Ninth Circuit purchaser litigation (for admitted claims), California DMV administrative proceedings, or contractual enterprise audit clauses.',
+        thinkers: 'Bovens (2007), Schedler (1999)',
+        chapter: 0, beat: 2,
+        related: ['retrospective-answerability', 'evaluative-arena', 'account-channel', 'forum-admission'],
+        aliases: ['sustained answerability forum', 'answerability forum', 'sustained questioning']
+      },
+      'amplification-asymmetry': {
+        title: 'Amplification Asymmetry',
+        category: 'Core Configuration (§1, §2.3)',
+        etymology: 'Heightened Arena Scrutiny + Constrained Historical Questioning',
+        short: 'An organizational configuration where intensified evaluative attention co-occurs with documentary, representational, or procedural obstacles blocking an affected audience\'s historical demand.',
+        definition: 'Amplification asymmetry does NOT simply mean public commentary outnumbers lawsuits — commentators often hold no transactional stake, and affected audiences may prefer shared learning or voluntary repair. Rather, it names configurations where anticipated commitments intensify public scrutiny while concrete obstacles (missing exposure logs, locked routing, or missing standing) restrict an affected audience\'s grounded demand.',
+        example: 'Intense public/expert scrutiny alongside unproved class-wide page exposure in Tesla or locked pull-request routing in OpenAI\'s October repository.',
+        thinkers: 'Pollock & Williams (2026), Kornberger et al. (2017)',
+        chapter: 0, beat: 3,
+        related: ['evaluative-arena', 'sustained-forum', 'digital-custody', 'contested-revision'],
+        aliases: ['amplification asymmetry']
+      },
+      'contested-revision': {
+        title: 'Contested Revision & Epistemic Limits (§3.2, §6.2)',
+        category: 'Boundary Condition',
+        etymology: 'Mouritsen & Kreiner (2016) · Messner (2009)',
+        short: 'Uncertain promises often invite legitimate renegotiation or forgiveness, and opaque AI processes carry real limits on line-by-line explanation.',
+        definition: 'Disappointment under accepted technological uncertainty is not sufficient for a historical obligation: contracts often authorize adaptation, switching costs may deter demands, and substantiated defenses count as valid accounts. Moreover, following Messner (2009), demanding transparent line-by-line human explanations from opaque machine-mediated proofs faces genuine epistemic limits.',
+        example: 'Separating an unchanged standing rule, a legitimate revision, or missing archive records from an active "immunization" barrier.',
+        thinkers: 'Mouritsen & Kreiner (2016), Messner (2009), Wedlin & Weinryb (2025), Nagato (2026)',
+        chapter: 0, beat: 3,
+        related: ['retrospective-answerability', 'substantive-account', 'capability-scope-conduct'],
+        aliases: ['contested revision', 'epistemic limits']
+      },
+      'hype': {
+        title: 'Technological Hype & Designation Rules (Table 1)',
+        category: 'Core Construct (§2.1)',
+        etymology: 'Bareis et al. (2023) · Kriechbaum et al. (2021) · Kotliar (2026)',
+        short: 'A self-reinforcing escalation of attention, excitement, and positive expectations around an unsettled technological future — requiring neither falsity nor exaggeration.',
+        definition: 'Unlike exaggeration-based definitions, a factually valid bounded result can participate in hype when linked to a broader unsettled future! Under Table 1, confirming a hype episode requires three joint conditions: (1) a linked unsettled technological future, (2) documented cross-actor reinforcement, and (3) an escalating trajectory. Because neither the Tesla nor OpenAI archive documents responsive third-party endorsement chains, hype designation remains UNCONFIRMED in both cases.',
+        example: 'Wikimedia page-view spikes around Navier–Stokes show attention volume, yet attention alone is insufficient to confirm cross-actor reinforcement!',
+        thinkers: 'Bareis et al. (2023), Konrad (2006), Logue & Grimes (2022), Kotliar (2026)',
+        chapter: 1, beat: 0,
+        related: ['collective-amplification', 'anticipated-commitments', 'sufficiency-vs-necessity'],
+        aliases: ['technological hype', 'hype designation', 'hype episode']
+      },
+      'collective-amplification': {
+        title: 'Collective Amplification (Cross-Actor Reinforcement)',
+        category: 'Independent Construct (§2.1, P1)',
+        etymology: 'Responsive Endorsement Chains ≠ Mere Syndication',
+        short: 'Later third-party endorsements demonstrably building on, extending, or strengthening earlier endorsements — measured independently of subsequent criticism.',
+        definition: 'Table 1 draws a strict evidentiary boundary: mere repetition, press syndication, or coordinated launch coverage increases visibility without proving collective amplification. Confirming cross-actor reinforcement requires tracing responsive links among endorsements prior to focal evaluation.',
+        example: 'Six company communication channels (Tesla) or widespread news coverage (OpenAI) show circulation, not third-party endorsement feedback chains.',
+        thinkers: 'Kriechbaum et al. (2021), Akiyama et al. (2026), Vicsek et al. (2026)',
+        chapter: 1, beat: 1,
+        related: ['hype', 'anticipated-commitments', 'prop-1'],
+        aliases: ['collective amplification', 'cross-actor reinforcement', 'endorsement feedback']
+      },
+      'anticipated-commitments': {
+        title: 'Anticipated Commitments (Proposed Mediator)',
+        category: 'Mediating Mechanism (§2.1, §3.3)',
+        etymology: 'Expected Adoption, Funding, or Reliance by Others',
+        short: 'Actors\' expectations that others will adopt, fund, or rely on a promised capability — measured separately from amplification and actual purchases.',
+        definition: 'Anticipated commitments are the manuscript\'s proposed mediator connecting collective amplification to evaluative purpose (P1) and discretionary intermediary uptake (P4). Crucially, Table 1 separates anticipated commitments (expectations about others\' consequential choices) both from cross-actor reinforcement and from actual commitments (documented purchases or investments).',
+        example: 'Avigad et al. (2026) citing expected research funding shifts toward autoformalization, or Bastounis et al. (2026) citing expected reliance on Lean verification.',
+        thinkers: 'van Lente & Rip (1998), Borup et al. (2006), Bakker & Budde (2012)',
+        chapter: 1, beat: 2,
+        related: ['collective-amplification', 'prop-1', 'intermediary-uptake'],
+        aliases: ['anticipated commitments', 'anticipated reliance', 'expected commitments']
+      },
+      'sufficiency-vs-necessity': {
+        title: 'Sufficiency vs. Necessity in Manuscript Inference',
+        category: 'Epistemic Lens (Applied Tutorial)',
+        etymology: 'Necessary Evidence vs. Sufficient Proof across Tables 1–3 & P3',
+        short: 'Applies our tutorial\'s core logical distinction: attention spikes or recovered wording may be necessary ingredients, yet remain insufficient without missing links!',
+        definition: 'Just as Gettier (1963) showed JTB is insufficient for knowledge when the evidential link to truth is missing, the manuscript repeatedly guards against conflating necessary and sufficient conditions: (1) Attention peaks & stated rationales do NOT suffice to confirm hype without endorsement feedback (Table 1); (2) Arena scrutiny does NOT suffice for forum access (Table 2); (3) Valid bounded capability (Lean code / forcing) does NOT suffice to settle broader scope or conduct disputes (P2b); and (4) Archived wording recoverability does NOT suffice for class admission when audience exposure is unproved under Rule 23(b)(3) [P3(iii)]!',
+        example: 'Recovering Tesla\'s 2016 web wording was necessary to frame the discrepancy, yet insufficient for class certification without class-wide exposure proof.',
+        thinkers: 'Gettier (1963), Bovens (2007), LoSavio v. Tesla, Inc. (2026)',
+        chapter: 1, beat: 3,
+        related: ['hype', 'digital-custody', 'audience-exposure', 'capability-scope-conduct'],
+        aliases: ['insufficient', 'sufficiency', 'necessary and sufficient']
+      },
+      'prop-1': {
+        title: 'Proposition 1: Evaluative Orientation',
+        category: 'Proposition 1 (§3.3, Fig. 1A)',
+        etymology: 'Purpose of Inquiry, Not Evaluator Headcount',
+        short: 'At comparable visibility, significance, and access, stronger amplification increases inquiry into whether bounded evidence warrants a broader promise, via anticipated commitments.',
+        definition: 'P1 predicts a shift in evaluative PURPOSE — asking what a bounded theorem or benchmark warrants for consequential adoption, funding, or reliance alongside checking its internal technical validity — rather than predicting a larger headcount of evaluators. Confounders to hold constant include technical curiosity, career incentives, direct invitations, and resource dependence.',
+        example: 'Checking not just whether Lean compiles, but whether the Lean file warrants trusting unreadable AI-generated natural-language proofs (Bastounis et al., 2026).',
+        thinkers: 'Pinch (1993), Downer (2007), Marres & Stark (2020)',
+        chapter: 2, beat: 0,
+        related: ['anticipated-commitments', 'collective-amplification', 'evaluative-translation'],
+        aliases: ['Proposition 1', 'evaluative orientation', 'evaluative purpose']
+      },
+      'intermediary-uptake': {
+        title: 'Proposition 4: Intermediary Uptake vs. Representation',
+        category: 'Proposition 4 (§3.6, Fig. 1A)',
+        etymology: 'Discretionary Resource Allocation Inside an Existing Mandate',
+        short: 'Heightened expectations of consequential constituency decisions increase discretionary concern uptake within an intermediary\'s mandate (distinct from representation & admission).',
+        definition: 'The manuscript separates three steps: (1) Intermediary uptake — allocating scarce attention/resources to a concern; (2) Representation — legal or institutional authority to act for an audience; and (3) Forum admission — acceptance of a demand for continuing questioning. Science journalists and analysts act as arena intermediaries (uptake without forum representation), whereas class counsel or regulators hold procedural mandates.',
+        example: 'Distinguishing discretionary selection by an intermediary from mandatory statutory action (CA DMV) or commissioned work.',
+        thinkers: 'Pollock & Williams (2010, 2026), Pollock & D\'Adderio (2012), Bovens (2007)',
+        chapter: 2, beat: 1,
+        related: ['anticipated-commitments', 'sustained-forum', 'forum-admission'],
+        aliases: ['Proposition 4', 'intermediary uptake', 'arena intermediaries']
+      },
+      'evaluative-translation': {
+        title: 'Proposition 2a: Evaluative Translation',
+        category: 'Proposition 2a (§3.4, Fig. 1B)',
+        etymology: 'Finding + Dated Representation + Qualifications + Independent Obligation',
+        short: 'Explicitly joining a technical finding, a dated claim, its qualifications, and an independently identifiable obligation prior to demand formation.',
+        definition: 'A raw technical audit does not state who owes whom an account! Evaluative translation fixes the relevant time window, measurement basis, scope, and obligation holder (from a contract, statute, or specified professional norm). P2a predicts that presenting an explicit comparison linking these four elements before demand formation increases the likelihood of a historical demand when a possible unmet obligation is indicated, relative to presenting the materials separately.',
+        example: 'Class counsel joining hardware-expert architectural limits + archived 2016 Autopilot wording + 2025 upgrade admission + CA consumer-protection duties.',
+        thinkers: 'Callon (1984), Pinch (1993), Gieryn (1983), Epstein (1995)',
+        chapter: 2, beat: 2,
+        related: ['qualification-placement', 'capability-scope-conduct', 'digital-custody'],
+        aliases: ['evaluative translation', 'Proposition 2a']
+      },
+      'qualification-placement': {
+        title: 'Co-Located, Displaced & Unflagged In-Place Qualifications',
+        category: 'Documentary Form (§3.4, §5.2, §5.6)',
+        etymology: 'Three Ways Caveats Relate to a Dated Promise',
+        short: 'Contrasts co-located launch caveats, displaced caveats in separate channels, and unannounced in-place live page edits.',
+        definition: 'The manuscript distinguishes three documentary patterns: (1) Co-located qualifications sitting visibly alongside the initial claim (e.g., DeepMind\'s AlphaProof blog or Yang–Mills committee assessment); (2) Displaced qualifications narrowing an unchanged promise via a separate channel (e.g., press-reported caveats while OpenAI\'s Sept 8 post stayed unchanged); and (3) Unannounced in-place revisions altering live text without notice to earlier viewers (e.g., Tesla\'s March 2019 Autopilot edit). None automatically proves bad faith, yet each reshapes interpretive and provenance work!',
+        example: 'Tesla\'s 6 March 2019 in-place supervision edit vs. OpenAI\'s displaced October press clarifications vs. AlphaProof\'s July 2024 co-located caveats.',
+        thinkers: 'Zini et al. (2026), Zuzul & Mohliver (2026), Bareis (2026)',
+        chapter: 2, beat: 2,
+        related: ['evaluative-translation', 'version-recoverability', 'alphaproof-yangmills'],
+        aliases: ['displaced', 'in-place revision', 'co-located qualification', 'unflagged in-place edit']
+      },
+      'capability-scope-conduct': {
+        title: 'Proposition 2b: Capability, Scope & Conduct Judgments',
+        category: 'Proposition 2b (§3.4, §6.2)',
+        etymology: 'Three Distinct Objects of Judgment Tracked Within the Same Audience',
+        short: 'Separates what a technology can do (capability), what a statement warranted (scope), and disclosure/attribution/custody practices (conduct).',
+        definition: 'Echoing our tutorial\'s rule to keep distinct propositions separate, the manuscript separates Capability, Scope, and Conduct judgments. Under P2b, if new evidence favorably reassesses capability without addressing the stated basis of the SAME audience\'s prior adverse scope or conduct judgment, that historical demand is more likely to persist than one grounded solely in disappointing performance. Methodological rule: P2b requires longitudinal within-audience tracking — combining praise from Actor A with conduct criticism from Actor B is invalid!',
+        example: 'Accepting that OpenAI\'s forced Navier–Stokes breakdown proof compiles validly (capability) while still contesting physical framing (scope) or Codex session provenance (conduct).',
+        thinkers: 'Kotliar (2026), Zuzul & Mohliver (2026), Scott & Lyman (1968), Elsbach (1994)',
+        chapter: 2, beat: 3,
+        related: ['evaluative-translation', 'substantive-account', 'openai-trace'],
+        aliases: ['Proposition 2b', 'objects of judgment', 'capability, scope, and conduct']
+      },
+      'digital-custody': {
+        title: 'Proposition 3: Digital Custody (P3i–iii)',
+        category: 'Proposition 3 (§3.5, §6.3)',
+        etymology: 'Version Control, Challenge Routing & Audience-Encounter Logs',
+        short: 'Organizational control over version preservation, access, challenge attachment/routing, and records of who encountered which version.',
+        definition: 'Digital persistence is an organizational achievement (Kallinikos et al., 2013). Proposition 3 links custody to three testable predictions: P3(i) preservation beyond unilateral issuer control improves version recoverability; P3(ii) recoverability + translation improves demand specificity and responsive accounts before forums lacking independent records; and P3(iii) where forum rules make exposure material to collective admission, recoverability contributes less when audience-exposure linkage is missing!',
+        example: 'Platform checkout flows (Tesla) and GitHub repository PR/Issue settings (OpenAI) shape future answerability long before disputes arise.',
+        thinkers: 'Kallinikos et al. (2013), Orlikowski & Scott (2014), Kornberger et al. (2017), Gibbons (2026)',
+        chapter: 3, beat: 0,
+        related: ['version-recoverability', 'audience-exposure', 'forum-admission'],
+        aliases: ['digital custody', 'Proposition 3', 'custody arrangements']
+      },
+      'version-recoverability': {
+        title: 'Version Recoverability [P3(i)–(ii)]',
+        category: 'Evidentiary Property 1 (§3.5)',
+        etymology: 'Reconstructing What a Dated Representation Displayed',
+        short: 'An audience\'s ability to reconstruct earlier wording and qualifications accurately at manageable cost across subsequent edits.',
+        definition: 'Independent web archives (Wayback Machine) and forked Git repositories reduce dependence on an issuer\'s unilateral revision control [P3(i)]. Yet even independent captures face provenance limits when capture frequency is sparse or pages render dynamically — as seen in both OpenAI\'s 8–10 September gap and Tesla\'s competing 2019 vs. 2024 page chronologies.',
+        example: 'Wayback captures recovering Tesla\'s 2016 Autopilot headline and OpenAI\'s 11 Sept–31 Oct announcement body; GitHub forks preserving math audits.',
+        thinkers: 'Mayer-Schönberger (2009), Bareis (2026), Gibbons (2026)',
+        chapter: 3, beat: 1,
+        related: ['digital-custody', 'audience-exposure', 'qualification-placement'],
+        aliases: ['recoverability', 'version recoverability']
+      },
+      'audience-exposure': {
+        title: 'Audience-Exposure Linkage [P3(iii)]',
+        category: 'Evidentiary Property 2 (§3.5, §5.3)',
+        etymology: 'Preserving a Claim ≠ Documenting Its Audience!',
+        short: 'Records proving which members of an affected audience actually encountered a specific version of a representation.',
+        definition: 'One of the manuscript\'s sharpest contributions: preserving WHAT a page displayed (version recoverability) and documenting WHO saw it (audience-exposure linkage) are separate organizational accomplishments! A purchase log can record that buyers bought an option package without recording whether they ever visited the promotional subpage carrying the disputed hardware promise.',
+        example: 'In LoSavio v. Tesla (16 Oct 2026), the Ninth Circuit vacated class certification because buyers could purchase FSD without visiting /autopilot, leaving class-wide exposure unproved under Rule 23(b)(3).',
+        thinkers: 'LoSavio v. Tesla, Inc. (2026), Orlikowski & Scott (2014)',
+        chapter: 3, beat: 2,
+        related: ['digital-custody', 'version-recoverability', 'tesla-trace', 'forum-admission'],
+        aliases: ['audience exposure', 'audience-exposure linkage', 'audience linkage', 'class-wide exposure']
+      },
+      'forum-admission': {
+        title: 'Forum Admission & Procedural Thresholds',
+        category: 'Institutional Gate (§3.6, §5.3)',
+        etymology: 'Acceptance of a Demand for Continuing Questioning',
+        short: 'Institutional acceptance of a historical demand under governing standing, predominance, or mandate rules — distinct from merits liability!',
+        definition: 'Gaining forum admission (or surviving a motion to dismiss / certifying a class) is a procedural threshold enabling sustained questioning, NOT a merits verdict of falsity or bad faith. Conversely, vacating class certification defeats collective aggregation without deciding whether the underlying hardware claim was false or extinguishing individual suits.',
+        example: 'Separating May 2024 survival of dismissal, August 2025 procedural class certification, and October 2026 Ninth Circuit Rule 23(b)(3) vacatur in Tesla.',
+        thinkers: 'Bovens (2007), LoSavio v. Tesla, Inc. (2026)',
+        chapter: 3, beat: 3,
+        related: ['sustained-forum', 'audience-exposure', 'substantive-account'],
+        aliases: ['forum admission', 'collective admission', 'class certification']
+      },
+      'substantive-account': {
+        title: 'Substantive Account (Explanation, Defense or Correction)',
+        category: 'Outcome Construct (§3.1, §6.2)',
+        etymology: 'Scott & Lyman (1968) · Elsbach (1994) · Bovens (2007)',
+        short: 'An issuer\'s response addressing a dated representation by explaining, defending, qualifying, or correcting it.',
+        definition: 'Retrospective answerability does not presuppose issuer guilt: a substantiated defense or explanation of legitimate scientific uncertainty is a genuine substantive account. However, because issuers also offer voluntary explanations in press arenas, observing an account does NOT by itself prove a sustained forum existed — and an account satisfying one audience may leave another\'s concern unresolved.',
+        example: 'Musk\'s 29 Jan 2025 HW3 upgrade acknowledgment on an earnings call; OpenAI\'s press-reported Lean–prose and provenance explanations.',
+        thinkers: 'Scott & Lyman (1968), Elsbach (1994), Bovens (2007)',
+        chapter: 0, beat: 1,
+        related: ['retrospective-answerability', 'account-channel', 'sustantive-forum'],
+        aliases: ['substantive account', 'substantive accounts', 'issuer account']
+      },
+      'tesla-trace': {
+        title: 'Tesla Hardware vs. DMV Documentary Trace (§5.2–5.3)',
+        category: 'Case Illustration 1',
+        etymology: '19 Oct 2016 Assurance → 18 Aug 2025 Cert → 16 Oct 2026 Vacatur',
+        short: 'Contrasts retrospective purchaser litigation over 2016 factory hardware sufficiency with California DMV enforcement over ongoing marketing names.',
+        definition: 'Tesla\'s trace disentangles two institutional tracks: (1) Federal purchaser litigation joining 2016 factory hardware assurances ($3k–$15k packages), hardware-expert testimony, Wayback captures (with an unresolved March 2019 vs. August 2024 chronology discrepancy), and Jan 2025 HW3 upgrade admissions — where class certification was vacated by the Ninth Circuit on 16 Oct 2026 for unproved class-wide exposure; and (2) CA DMV administrative enforcement under statutory authority over misleading marketing labels ("Full Self-Driving Capability", "Autopilot"), yielding prospective rebranding without buyer restitution or hardware merits adjudication.',
+        example: 'Shows why prospective regulatory name changes ("FSD Supervised", dropping "Autopilot" in Feb 2026) do not settle buyers\' retrospective hardware claims.',
+        thinkers: 'In re Tesla ADAS Litigation (2025), LoSavio v. Tesla (2026), CA DMV (2025a, 2026)',
+        chapter: 4, beat: 0,
+        related: ['audience-exposure', 'version-recoverability', 'qualification-placement', 'forum-admission'],
+        aliases: ['Tesla trace', 'LoSavio', 'Hardware 3']
+      },
+      'openai-trace': {
+        title: 'OpenAI Navier–Stokes & Math Trace (§5.4–5.5)',
+        category: 'Case Illustration 2',
+        etymology: '8 Sept – 12 Nov 2026 Nine-Week Documentary Window',
+        short: 'Traces anticipated-reliance audits, Lean-to-prose & forcing scope translations, journalist channels, and shifting GitHub vs. community custody.',
+        definition: 'Across nine weeks following OpenAI\'s 8 September 2026 Navier–Stokes breakdown announcement, mathematicians audited Lean–prose fidelity (Bastounis et al., 2026), library maintainability (Avigad et al., 2026), and smooth external forcing scope under Clay\'s rules (Fefferman, 2006), while journalists carried Lean–prose and Codex provenance responses (Aron, 2026; Howlett, 2026b, 2026c; Buckmaster, 2026). In the 6 October 722-paper release, locking PR threads on 12 October shifted error tracking to independent community custody (Lattice24, 2026; oai-math-revised hub) alongside subsequent repository repairs.',
+        example: 'Clay\'s two-year publication clock had not started and OpenAI disclaimed prize intent — illustrating institutional timing vs. newly erected barriers.',
+        thinkers: 'Bastounis et al. (2026), Avigad et al. (2026), Buckmaster (2026), Howlett (2026a–c)',
+        chapter: 5, beat: 0,
+        related: ['prop-1', 'capability-scope-conduct', 'digital-custody', 'alphaproof-yangmills'],
+        aliases: ['Navier–Stokes', 'Navier-Stokes', 'oai-math-revised']
+      },
+      'alphaproof-yangmills': {
+        title: 'Release Custody Contrasts: Yang–Mills & AlphaProof (§5.5–5.6)',
+        category: 'Comparative Design',
+        etymology: 'Pre-Release Committee Shepherding & Co-Located Caveats',
+        short: 'Contrasts unchanged launch bodies with independent pre-release shepherding (Yang–Mills) and prominent co-located caveats (AlphaProof).',
+        definition: 'Two release designs contrast with post-hoc press qualifications: (1) For Quantum Yang–Mills, an independent committee of mathematical physicists (Douglas et al., 2026; Yang–Mills Group, 10 Nov 2026) shepherded the release and embedded explicit scope boundaries (validated continuum construction vs. unproved infinite-volume uniqueness & mass gap) inside the package; (2) DeepMind\'s July 2024 AlphaProof blog co-located disclosures of manual formal translation, multi-day compute, and expert grading directly beside its Olympiad silver-medal claim.',
+        example: 'Observable custody and qualification design choices whose downstream impact on comprehension and disputes can be tested prospectively.',
+        thinkers: 'Douglas et al. (2026), Yang–Mills Group (2026), AlphaProof Team (2024)',
+        chapter: 5, beat: 3,
+        related: ['qualification-placement', 'evaluative-translation', 'digital-custody'],
+        aliases: ['Yang–Mills', 'AlphaProof', 'shepherding committee']
+      },
+      'prospective-design': {
+        title: 'Prospective Research Agenda & Enterprise AI (§6.4)',
+        category: 'Research Design',
+        etymology: 'Pre-Registered Claims, Matched Windows & Bilateral SLAs',
+        short: 'Outlines how to causally test Propositions 1–4 across matched release windows and consumer vs. enterprise AI procurement tiers.',
+        definition: 'Because retrospective archives lacked pre-evaluation endorsement chains, Section 6.4 specifies a prospective design: register claims at launch across matched windows; measure cross-actor endorsement chains BEFORE evaluation and track longitudinal actor agendas (testing P1 & P4); run controlled translation comparisons (P2a) and within-audience panels across capability updates (P2b); and record pre-dispute custody, routing, and exposure logs (P3i–iii) — ideally comparing consumer vs. enterprise AI tiers (public blog assurances vs. bilateral SLAs, zero-data-retention & contractual audit clauses).',
+        example: 'Comparing how consumer Codex users vs. enterprise buyers with audit & zero-retention clauses pursue historical demands for the same model family.',
+        thinkers: 'Section 6.4 Research Agenda · Buckmaster (2026) · Pollock & Williams (2026)',
+        chapter: 6, beat: 1,
+        related: ['prop-1', 'evaluative-translation', 'capability-scope-conduct', 'digital-custody', 'intermediary-uptake'],
+        aliases: ['prospective research design', 'enterprise AI procurement', 'zero-data-retention']
+      }
+    };
+
+    // Fix typo in related array of substantive-account if any -> ensure exact key 'sustained-forum'
+    CONCEPTS['substantive-account'].related = ['retrospective-answerability', 'account-channel', 'sustained-forum'];
+
+    const STEP_CONCEPT_MAP = {
+      0: [
+        ['retrospective-answerability', 'organizing-visions'],
+        ['retrospective-answerability', 'substantive-account', 'sustained-forum'],
+        ['evaluative-arena', 'account-channel', 'sustained-forum'],
+        ['amplification-asymmetry', 'contested-revision']
+      ],
+      1: [
+        ['hype', 'organizing-visions'],
+        ['collective-amplification', 'hype'],
+        ['anticipated-commitments', 'collective-amplification'],
+        ['sufficiency-vs-necessity', 'hype', 'collective-amplification']
+      ],
+      2: [
+        ['prop-1', 'anticipated-commitments'],
+        ['intermediary-uptake', 'anticipated-commitments', 'sustained-forum'],
+        ['evaluative-translation', 'qualification-placement'],
+        ['capability-scope-conduct', 'evaluative-translation']
+      ],
+      3: [
+        ['digital-custody', 'version-recoverability'],
+        ['version-recoverability', 'evaluative-translation'],
+        ['audience-exposure', 'version-recoverability', 'sufficiency-vs-necessity'],
+        ['forum-admission', 'audience-exposure', 'digital-custody']
+      ],
+      4: [
+        ['tesla-trace', 'evaluative-translation', 'substantive-account'],
+        ['version-recoverability', 'qualification-placement', 'tesla-trace'],
+        ['audience-exposure', 'forum-admission', 'sufficiency-vs-necessity'],
+        ['tesla-trace', 'sustained-forum', 'capability-scope-conduct']
+      ],
+      5: [
+        ['openai-trace', 'sustained-forum'],
+        ['prop-1', 'capability-scope-conduct', 'openai-trace'],
+        ['account-channel', 'evaluative-arena', 'capability-scope-conduct'],
+        ['alphaproof-yangmills', 'digital-custody', 'qualification-placement']
+      ],
+      6: [
+        ['prospective-design', 'contested-revision'],
+        ['prospective-design', 'digital-custody', 'sustained-forum'],
+        ['prop-1', 'intermediary-uptake', 'collective-amplification'],
+        ['evaluative-translation', 'capability-scope-conduct', 'audience-exposure']
+      ]
+    };
+
+    // Single-pass inline term annotator
+    const aliasToConceptId = new Map();
+    Object.entries(CONCEPTS).forEach(([id, entry]) => {
+      (entry.aliases || [entry.title]).forEach(a => {
+        aliasToConceptId.set(a.toLowerCase(), id);
+      });
+    });
+    const sortedAliases = Array.from(aliasToConceptId.keys()).sort((a, b) => b.length - a.length);
+    const escapedAliasPattern = sortedAliases
+      .map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .join('|');
+    const CONCEPT_REGEX = new RegExp(`(?<![A-Za-z0-9])(${escapedAliasPattern})(?![A-Za-z0-9])`, 'gi');
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function annotateConceptsHTML(plainText) {
+      const seen = new Set();
+      let result = '';
+      let lastIndex = 0;
+      for (const match of plainText.matchAll(CONCEPT_REGEX)) {
+        const matchedText = match[0];
+        const idx = match.index;
+        const cId = aliasToConceptId.get(matchedText.toLowerCase());
+        result += escapeHtml(plainText.slice(lastIndex, idx));
+        if (cId && !seen.has(cId)) {
+          seen.add(cId);
+          result += `<button type="button" class="concept-inline" data-concept="${cId}">${escapeHtml(matchedText)}</button>`;
+        } else {
+          result += escapeHtml(matchedText);
+        }
+        lastIndex = idx + matchedText.length;
+      }
+      result += escapeHtml(plainText.slice(lastIndex));
+      return result;
+    }
+
+    // Popup Modal & Hover Tooltip Controller
+    const hoverTooltip = document.getElementById('hoverTooltip');
+    const conceptModal = document.getElementById('conceptModal');
+    const dictionaryModal = document.getElementById('dictionaryModal');
+    let activeModalConceptId = null;
+    let wasPlayingBeforeModal = false;
+
+    function openConceptPopup(conceptId) {
+      const c = CONCEPTS[conceptId];
+      if (!c) return;
+      hideHoverTooltip();
+      hideCanvasConceptCard(true);
+      dictionaryModal.classList.add('hidden');
+
+      if (conceptModal.classList.contains('hidden')) {
+        wasPlayingBeforeModal = state.playing;
+        if (state.playing) {
+          state.playing = false;
+          updatePlayPauseUI();
+        }
+      }
+      activeModalConceptId = conceptId;
+
+      document.getElementById('conceptModalCat').textContent = c.category;
+      document.getElementById('conceptModalEtym').textContent = c.etymology;
+      document.getElementById('conceptModalTitle').textContent = c.title;
+      document.getElementById('conceptModalDef').textContent = c.definition;
+      document.getElementById('conceptModalExample').textContent = c.example;
+      document.getElementById('conceptModalThinkers').textContent = c.thinkers;
+
+      const relWrap = document.getElementById('conceptModalRelated');
+      relWrap.innerHTML = '';
+      (c.related || []).forEach(relId => {
+        const rc = CONCEPTS[relId];
+        if (!rc) return;
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'text-xs px-2.5 py-1 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] transition';
+        chip.textContent = `${rc.title} →`;
+        chip.addEventListener('click', () => openConceptPopup(relId));
+        relWrap.appendChild(chip);
+      });
+
+      const jumpBtn = document.getElementById('conceptJumpSceneBtn');
+      jumpBtn.textContent = `Watch in Mod ${c.chapter + 1}, Step ${c.beat + 1} →`;
+      jumpBtn.onclick = () => {
+        closeConceptPopup(false);
+        selectChapter(c.chapter, c.beat);
+      };
+
+      conceptModal.classList.remove('hidden');
+    }
+
+    function closeConceptPopup(restorePlay = true) {
+      if (conceptModal.classList.contains('hidden')) return;
+      conceptModal.classList.add('hidden');
+      activeModalConceptId = null;
+      if (restorePlay && wasPlayingBeforeModal) {
+        state.playing = true;
+        updatePlayPauseUI();
+      }
+      wasPlayingBeforeModal = false;
+    }
+
+    function openDictionaryModal() {
+      hideHoverTooltip();
+      hideCanvasConceptCard(true);
+      if (conceptModal.classList.contains('hidden') && dictionaryModal.classList.contains('hidden')) {
+        wasPlayingBeforeModal = state.playing;
+        if (state.playing) {
+          state.playing = false;
+          updatePlayPauseUI();
+        }
+      }
+      conceptModal.classList.add('hidden');
+      dictionaryModal.classList.remove('hidden');
+      const searchInput = document.getElementById('dictSearchInput');
+      searchInput.value = '';
+      renderDictionaryGrid('');
+      setTimeout(() => searchInput.focus(), 40);
+    }
+
+    function closeDictionaryModal(restorePlay = true) {
+      if (dictionaryModal.classList.contains('hidden')) return;
+      dictionaryModal.classList.add('hidden');
+      if (restorePlay && wasPlayingBeforeModal) {
+        state.playing = true;
+        updatePlayPauseUI();
+      }
+      wasPlayingBeforeModal = false;
+    }
+
+    function renderDictionaryGrid(query) {
+      const grid = document.getElementById('dictGrid');
+      grid.innerHTML = '';
+      const q = query.trim().toLowerCase();
+      const entries = Object.entries(CONCEPTS).filter(([, c]) => {
+        if (!q) return true;
+        return (
+          c.title.toLowerCase().includes(q) ||
+          c.category.toLowerCase().includes(q) ||
+          c.short.toLowerCase().includes(q) ||
+          c.thinkers.toLowerCase().includes(q) ||
+          c.etymology.toLowerCase().includes(q)
+        );
+      });
+
+      if (entries.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-xs text-[var(--muted-foreground)] py-6 text-center">No matching constructs found for "${escapeHtml(query)}".</div>`;
+        return;
+      }
+
+      entries.forEach(([id, c]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'text-left p-3.5 rounded-xl bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] hover:border-[var(--primary)] transition space-y-1';
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[var(--foreground)]">${escapeHtml(c.title)}</span>
+            <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">Mod ${c.chapter + 1}</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-snug">${escapeHtml(c.short)}</p>
+        `;
+        btn.addEventListener('click', () => openConceptPopup(id));
+        grid.appendChild(btn);
+      });
+    }
+
+    function showHoverTooltip(targetEl, conceptId) {
+      const c = CONCEPTS[conceptId];
+      if (!c || !conceptModal.classList.contains('hidden')) return;
+      document.getElementById('hoverTipCat').textContent = c.category;
+      document.getElementById('hoverTipTitle').textContent = c.title;
+      document.getElementById('hoverTipShort').textContent = c.short;
+      hoverTooltip.classList.remove('hidden');
+
+      const rect = targetEl.getBoundingClientRect();
+      const tipW = 288;
+      const tipH = hoverTooltip.offsetHeight || 96;
+      const left = Math.max(10, Math.min(window.innerWidth - tipW - 10, rect.left + rect.width / 2 - tipW / 2));
+      const placeAbove = rect.top > tipH + 16;
+      const top = placeAbove ? rect.top - tipH - 8 : rect.bottom + 8;
+      hoverTooltip.style.left = `${left}px`;
+      hoverTooltip.style.top = `${Math.max(8, top)}px`;
+    }
+
+    function hideHoverTooltip() {
+      hoverTooltip.classList.add('hidden');
+    }
+
+    document.addEventListener('mouseover', (e) => {
+      const btn = e.target.closest && e.target.closest('[data-concept]');
+      if (btn && btn.classList.contains('concept-inline')) {
+        showHoverTooltip(btn, btn.getAttribute('data-concept'));
+      }
+    });
+    document.addEventListener('mouseout', (e) => {
+      const btn = e.target.closest && e.target.closest('[data-concept]');
+      if (btn && btn.classList.contains('concept-inline')) {
+        hideHoverTooltip();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest && e.target.closest('[data-concept]');
+      if (btn) {
+        e.stopPropagation();
+        openConceptPopup(btn.getAttribute('data-concept'));
+      }
+    });
+
+    document.getElementById('closeConceptModalBtn').addEventListener('click', () => closeConceptPopup(true));
+    conceptModal.addEventListener('click', (e) => {
+      if (e.target === conceptModal) closeConceptPopup(true);
+    });
+    document.getElementById('conceptBrowseAllBtn').addEventListener('click', () => openDictionaryModal());
+    document.getElementById('openDictionaryBtn').addEventListener('click', () => openDictionaryModal());
+    document.getElementById('closeDictionaryBtn').addEventListener('click', () => closeDictionaryModal(true));
+    dictionaryModal.addEventListener('click', (e) => {
+      if (e.target === dictionaryModal) closeDictionaryModal(true);
+    });
+    document.getElementById('dictSearchInput').addEventListener('input', (e) => {
+      renderDictionaryGrid(e.target.value);
+    });
+
+    // =========================================================================
+    // 1. THEME-AWARE COLOR PALETTE RESOLVER (1x1 Canvas Probe)
+    // =========================================================================
+    const probeCanvas = document.createElement('canvas');
+    probeCanvas.width = 1;
+    probeCanvas.height = 1;
+    const probeCtx = probeCanvas.getContext('2d', { willReadFrequently: true });
+
+    function resolveVarRgb(varName, fallback) {
+      const raw = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+      if (!raw) return fallback;
+      probeCtx.clearRect(0, 0, 1, 1);
+      probeCtx.fillStyle = 'rgba(0,0,0,0)';
+      probeCtx.fillStyle = raw;
+      probeCtx.fillRect(0, 0, 1, 1);
+      const d = probeCtx.getImageData(0, 0, 1, 1).data;
+      if (d[3] === 0) return fallback;
+      return [d[0], d[1], d[2]];
+    }
+
+    function rgbStr(rgb, alpha = 1) {
+      return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha})`;
+    }
+
+    let palette = {};
+    function refreshPalette() {
+      const isLight = document.documentElement.classList.contains('light');
+      palette = {
+        isLight,
+        bg: resolveVarRgb('--background', isLight ? [248, 250, 252] : [15, 23, 42]),
+        card: resolveVarRgb('--card', isLight ? [255, 255, 255] : [30, 41, 59]),
+        content: resolveVarRgb('--content', isLight ? [241, 245, 249] : [22, 32, 48]),
+        fg: resolveVarRgb('--foreground', isLight ? [15, 23, 42] : [241, 245, 249]),
+        muted: resolveVarRgb('--muted-foreground', isLight ? [100, 116, 139] : [148, 163, 184]),
+        border: resolveVarRgb('--border', isLight ? [203, 213, 225] : [51, 65, 85]),
+        primary: resolveVarRgb('--primary', [99, 102, 241]),
+        primaryFg: resolveVarRgb('--primary-foreground', [255, 255, 255]),
+        success: resolveVarRgb('--success', [34, 197, 94]),
+        warning: resolveVarRgb('--warning', [245, 158, 11]),
+        error: resolveVarRgb('--error', [239, 68, 68]),
+        c1: resolveVarRgb('--chart-1', [59, 130, 246]),
+        c2: resolveVarRgb('--chart-2', [16, 185, 129]),
+        c3: resolveVarRgb('--chart-3', [245, 158, 11]),
+        c4: resolveVarRgb('--chart-4', [168, 85, 247]),
+        c5: resolveVarRgb('--chart-5', [236, 72, 153]),
+        c6: resolveVarRgb('--chart-6', [6, 182, 212])
+      };
+    }
+    refreshPalette();
+    window.addEventListener('themechange', refreshPalette);
+    new MutationObserver(refreshPalette).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class', 'style']
+    });
+
+    // =========================================================================
+    // 2. MANUSCRIPT TUTORIAL STATE & 8 INTERACTIVE MODULES
+    // =========================================================================
+    const state = {
+      chapterIndex: 0,
+      visited: new Set([0]),
+      beatIndex: 0,
+      beatProgress: 0,
+      beatDurationSec: 8.0,
+      playing: true,
+      speed: 1.0,
+      userInteracted: false,
+      time: 0,
+
+      // Mod 1: Core Puzzle & Table 2 Settings
+      settingMode: 'arena', // 'arena' | 'channel' | 'forum' | 'asymmetry'
+
+      // Mod 2: Table 1 Hype Designation & Sufficiency Check
+      hypeChecks: {
+        linkedFuture: true,
+        reinforcement: false,
+        trajectory: true,
+        mediator: true
+      },
+      hypePreset: 'unconfirmed', // 'confirmed' | 'syndication' | 'unconfirmed'
+
+      // Mod 3: Propositions 1, 2a, 2b & 4 (Figure 1)
+      p2Translated: false, // false = Separate fragments, true = Explicit 4-part translation
+      qualMode: 'colocated', // 'colocated' | 'displaced' | 'inplace'
+      p2bBasis: 'performance', // 'performance' | 'scope' | 'conduct'
+      p2bCapImproved: false,
+
+      // Mod 4: Digital Custody [P3(i)-(iii)]
+      custodyIndependent: true, // false = Issuer-only editable, true = Independent archive/fork
+      exposureLinked: false, // false = Purchase receipt only (unlinked), true = Page-encounter log
+      collectiveRule: true, // true = Rule 23(b)(3) exposure required, false = Individual / DMV mandate
+
+      // Mod 5: Tesla Documentary Trace (Table 5)
+      teslaView: 'purchaser', // 'purchaser' | 'chronology' | 'dmv'
+
+      // Mod 6: OpenAI Navier-Stokes & Math Custody Contrasts (Table 6)
+      openaiView: 'navier', // 'navier' | 'octmath' | 'yangmills' | 'alphaproof'
+
+      // Mod 7: Prospective Research Design (§6.4)
+      designTier: 'enterprise', // 'enterprise' | 'consumer'
+      designPropFocus: 'P1-P4', // 'P1-P4' | 'P2a-P2b' | 'P3'
+
+      // Mod 8: Mastery Lab
+      episodeAnswers: {},
+      quizAnswers: {}
+    };
+
+    const chapters = [
+      {
+        id: 'puzzle',
+        shortTitle: '1. Arenas vs. Forums',
+        title: 'From Forward-Looking Hype to Retrospective Answerability (Table 2)',
+        hint: 'Click setting cards on the canvas or switch regimes on the right',
+        anchor: {
+          thinkers: 'Bovens (2007) · Schedler (1999) · Swanson & Ramiller (1997) · Pollock & Williams (2010, 2026)',
+          summary: 'Unlike forward-looking organizing visions or promissory organizations, retrospective answerability asks how an audience can hold an identifiable issuer to account for an earlier dated representation before a forum sustaining questioning.',
+          formula: 'Arena (Debate) ≠ Channel (Directed Request) ≠ Forum (Owed Account + Follow-Up)'
+        },
+        beats: [
+          {
+            heading: 'Step 1 · Forward-Looking Visions vs. Backward-Looking Questioning',
+            text: 'Prior hype research studies how expectations mobilize markets and build shared technology literacy. This manuscript asks a backward-looking, claim-specific question: how does future-oriented scrutiny become usable for an affected audience questioning an identifiable issuer about a dated representation?',
+            apply: () => { state.settingMode = 'arena'; }
+          },
+          {
+            heading: 'Step 2 · Table 2: Evaluative Arenas vs. Account-Demand Channels',
+            text: 'In an evaluative arena (blogs, preprints, news stories), experts contest a claim — yet technical authority confers no right to require an issuer reply! An account-demand channel (email, support ticket, press inquiry) directs a specific request to the issuer, yet even a voluntary reply carries no continuing right to follow-up questioning.',
+            apply: () => { state.settingMode = 'channel'; }
+          },
+          {
+            heading: 'Step 3 · Sustained Answerability Forums (Bovens, 2007)',
+            text: 'A sustained answerability forum combines recognized procedural, contractual, or professional entitlement (or institutional authority) with a recorded route for continuing questioning — separating the duty to inform and explain from downstream sanctions, and counting substantiated defenses as valid substantive accounts.',
+            apply: () => { state.settingMode = 'forum'; }
+          },
+          {
+            heading: 'Step 4 · Amplification Asymmetry & Contested Revision Boundaries',
+            text: 'Amplification asymmetry arises when heightened arena scrutiny co-occurs with documentary or procedural obstacles blocking an affected audience\'s grounded historical demand. Yet contested revision bounds this: uncertain promises often invite legitimate renegotiation, and absence of litigation alone is NOT proof of governance failure!',
+            apply: () => { state.settingMode = 'asymmetry'; }
+          }
+        ]
+      },
+      {
+        id: 'hype',
+        shortTitle: '2. Designating Hype',
+        title: 'Table 1: Collective Amplification, Mediators & Sufficiency Guardrails',
+        hint: 'Toggle Table 1 evidentiary ingredients on the right',
+        anchor: {
+          thinkers: 'Bareis et al. (2023) · Kriechbaum et al. (2021) · Kotliar (2026) · Akiyama et al. (2026)',
+          summary: 'Hype is a self-reinforcing escalation around an unsettled technological future — requiring neither falsity nor exaggeration. Applying necessary-vs-sufficient rigor: attention peaks and press syndication are INSUFFICIENT without documented cross-actor reinforcement!',
+          formula: 'Confirmed Hype ⇔ Linked Future ∧ Cross-Actor Reinforcement ∧ Escalating Trajectory'
+        },
+        beats: [
+          {
+            heading: 'Step 1 · Valid Results Can Participate in Hype',
+            text: 'Technological hype does not presuppose falsity or deception: a factually valid bounded theorem or prototype can participate in hype when linked to a broader unsettled technological future.',
+            apply: () => { state.hypePreset = 'confirmed'; state.hypeChecks = { linkedFuture: true, reinforcement: true, trajectory: true, mediator: true }; }
+          },
+          {
+            heading: 'Step 2 · Collective Amplification ≠ Repetition or Syndication',
+            text: 'Watch the network links: collective amplification requires cross-actor reinforcement where later third-party endorsements build on earlier endorsements. Coordinated launch press or syndicated repetition raises visibility, yet is insufficient to establish reinforcement!',
+            apply: () => { state.hypePreset = 'syndication'; state.hypeChecks = { linkedFuture: true, reinforcement: false, trajectory: false, mediator: false }; }
+          },
+          {
+            heading: 'Step 3 · Anticipated Commitments (Proposed Mediator)',
+            text: 'Anticipated commitments — actors\' expectations that others will adopt, fund, or rely on the promised capability — are the proposed mediator (measured separately from reinforcement and from actual purchases or investments).',
+            apply: () => { state.hypePreset = 'confirmed'; state.hypeChecks = { linkedFuture: true, reinforcement: true, trajectory: true, mediator: true }; }
+          },
+          {
+            heading: 'Step 4 · Why Both Manuscript Traces Leave Hype Unconfirmed (§4.2)',
+            text: 'Epistemic precision in action: both Tesla and OpenAI Navier–Stokes show linked futures and Wikimedia attention peaks, yet NEITHER archive documents responsive third-party endorsement chains! Thus hype designation remains unconfirmed in both cases.',
+            apply: () => { state.hypePreset = 'unconfirmed'; state.hypeChecks = { linkedFuture: true, reinforcement: false, trajectory: true, mediator: true }; }
+          }
+        ]
+      },
+      {
+        id: 'model',
+        shortTitle: '3. Propositions 1, 2 & 4',
+        title: 'Figure 1 Pathway: Orientation, Translation & Objects of Judgment',
+        hint: 'Test Evaluative Translation (P2a) and Capability vs. Scope/Conduct (P2b) on the right',
+        anchor: {
+          thinkers: 'Pinch (1993) · Callon (1984) · Kotliar (2026) · Zuzul & Mohliver (2026)',
+          summary: 'Anticipated commitments shift evaluative purpose (P1) and discretionary intermediary uptake (P4). Downstream, evaluative translation (P2a) links bounded findings to dated promises and obligations, while P2b separates Capability, Scope, and Conduct judgments within the same audience.',
+          formula: 'P2a: Explicit 4-Part Link → Demand  |  P2b: Capability Fix ⇏ Conduct/Scope Settled'
+        },
+        beats: [
+          {
+            heading: 'Step 1 · Proposition 1 & 4: Evaluative Purpose & Intermediary Uptake',
+            text: 'In Panel A of Figure 1, anticipated commitments direct Proposition 1 toward result–promise correspondence (changing evaluative PURPOSE, not headcount!) and increase discretionary intermediary uptake within an existing mandate (Proposition 4).',
+            apply: () => { state.p2Translated = false; state.qualMode = 'colocated'; state.p2bBasis = 'performance'; state.p2bCapImproved = false; }
+          },
+          {
+            heading: 'Step 2 · Proposition 2a: Evaluative Translation',
+            text: 'A technical finding alone does not name who owes whom an account! Evaluative translation explicitly joins four elements before demand formation: (1) technical finding, (2) dated representation, (3) qualifications, and (4) an independently identifiable obligation.',
+            apply: () => { state.p2Translated = true; state.qualMode = 'colocated'; state.p2bCapImproved = false; }
+          },
+          {
+            heading: 'Step 3 · Qualification Placement: Co-Located, Displaced & In-Place Edits',
+            text: 'Caveats take three documentary forms: co-located beside the launch claim, displaced into a separate press channel while the launch page stays unchanged, or unflagged in-place edits that narrow live wording without notifying earlier readers.',
+            apply: () => { state.p2Translated = true; state.qualMode = 'inplace'; state.p2bCapImproved = false; }
+          },
+          {
+            heading: 'Step 4 · Proposition 2b: Capability vs. Scope vs. Conduct',
+            text: 'Just like separating distinct propositions in epistemology, Proposition 2b separates capability, scope, and conduct judgments! When later evidence confirms technical capability without addressing the SAME audience\'s prior adverse scope or conduct basis, the historical demand persists.',
+            apply: () => { state.p2Translated = true; state.p2bBasis = 'conduct'; state.p2bCapImproved = true; }
+          }
+        ]
+      },
+      {
+        id: 'custody',
+        shortTitle: '4. Digital Custody (P3)',
+        title: 'Proposition 3: Version Recoverability vs. Audience-Exposure Linkage',
+        hint: 'Toggle Independent Custody & Exposure Logs on the right to test Rule 23(b)(3)',
+        anchor: {
+          thinkers: 'Kallinikos et al. (2013) · Orlikowski & Scott (2014) · Kornberger et al. (2017) · Gibbons (2026)',
+          summary: 'Crucial IS distinction: preserving WHAT a digital representation displayed (version recoverability) and documenting WHO encountered it (audience-exposure linkage) are separate organizational accomplishments!',
+          formula: 'P3(i) Independent Custody → Recoverability  |  P3(iii) Missing Exposure Blocks Class Admission'
+        },
+        beats: [
+          {
+            heading: 'Step 1 · Issuer-Only Control vs. Independent Preservation [P3(i)]',
+            text: 'When an issuer unilaterally controls the sole live page or repository, silent edits erode historical scrutiny. Preservation beyond unilateral control (Wayback captures, Git forks) improves version recoverability after changes [P3(i)].',
+            apply: () => { state.custodyIndependent = false; state.exposureLinked = false; state.collectiveRule = true; }
+          },
+          {
+            heading: 'Step 2 · Recoverability + Translation Sharpens Demands [P3(ii)]',
+            text: 'When independent archives recover prior wording and evaluative translation links it to an obligation, demands gain specificity and elicit more responsive substantive accounts before forums lacking equivalent records [P3(ii)].',
+            apply: () => { state.custodyIndependent = true; state.exposureLinked = true; state.collectiveRule = false; }
+          },
+          {
+            heading: 'Step 3 · Preserving a Claim ≠ Documenting Its Audience!',
+            text: 'Look at the split pipeline: web archives can recover what a promotional subpage said, while checkout logs record payment WITHOUT recording whether buyers ever visited that subpage! Recoverability and audience exposure are separate accomplishments.',
+            apply: () => { state.custodyIndependent = true; state.exposureLinked = false; state.collectiveRule = true; }
+          },
+          {
+            heading: 'Step 4 · Proposition 3(iii): The Collective Admission Gate',
+            text: 'Where forum rules make exposure material to collective admission (such as federal Rule 23(b)(3) predominance), strong version recoverability is INSUFFICIENT for class certification when audience-exposure linkage is missing!',
+            apply: () => { state.custodyIndependent = true; state.exposureLinked = false; state.collectiveRule = true; }
+          }
+        ]
+      },
+      {
+        id: 'tesla',
+        shortTitle: '5. Tesla Case Trace',
+        title: 'Tesla Hardware Litigation vs. California DMV Context (§5.2–5.3)',
+        hint: 'Switch between Purchaser Class Track, Wayback Chronology & DMV Track on the right',
+        anchor: {
+          thinkers: 'In re Tesla ADAS Litigation (2025) · LoSavio v. Tesla, Inc. (2026) · CA DMV (2025a, 2026)',
+          summary: 'Disentangles retrospective purchaser litigation over 19 Oct 2016 factory hardware sufficiency (vacated on class-wide exposure in Oct 2026 without deciding falsity) from prospective DMV enforcement over marketing names ("Autopilot", "FSD Capability").',
+          formula: 'Recovered 2016 Wording + 2025 HW3 Admission − Class Exposure Proof = Cert Vacated'
+        },
+        beats: [
+          {
+            heading: 'Step 1 · 2016 Hardware Assurance & 2025 Upgrade Admission',
+            text: 'Tesla\'s October 2016 statements paired factory hardware assurances with $3,000–$15,000 packages (LoSavio paid $8,000 in early 2017). Counsel later joined hardware-expert testimony and Musk\'s 29 January 2025 earnings-call acknowledgment that Hardware 3 needed upgrading back to the 2016 assurance.',
+            apply: () => { state.teslaView = 'purchaser'; }
+          },
+          {
+            heading: 'Step 2 · Competing Archive Chronologies (2019 Edit vs. 2024 Window)',
+            text: 'Even with Wayback captures, provenance proved nontrivial: the August 2025 certification order treated the 2016 assurance as live until August 2024, whereas inspected US Autopilot captures show an unflagged in-place edit by 6 March 2019 adding an active-supervision caveat through December 2024!',
+            apply: () => { state.teslaView = 'chronology'; }
+          },
+          {
+            heading: 'Step 3 · 16 October 2026 Ninth Circuit Vacatur (LoSavio v. Tesla)',
+            text: 'Because buyers could purchase FSD without visiting the Autopilot subpage, aggregate web traffic and public talks did not prove class-wide audience exposure! The Ninth Circuit vacated all three classes under Rule 23(b)(3) — a procedural ruling that neither decided hardware falsity nor ended individual claims.',
+            apply: () => { state.teslaView = 'purchaser'; }
+          },
+          {
+            heading: 'Step 4 · Separate Regulatory Track: CA DMV Marketing Labels',
+            text: 'Operating under standing statutory authority over vehicle advertising, the CA DMV targeted marketing names rather than 2016 hardware capability. Tesla renamed the package "Full Self-Driving (Supervised)" and dropped "Autopilot" in California in Feb 2026 — prospective compliance that left retrospective buyer hardware claims separate!',
+            apply: () => { state.teslaView = 'dmv'; }
+          }
+        ]
+      },
+      {
+        id: 'openai',
+        shortTitle: '6. OpenAI Math Trace',
+        title: 'Navier–Stokes, Lean–Prose Audits & Custody Contrasts (§5.4–5.6)',
+        hint: 'Compare all 4 AI-Math custody & release architectures on the right',
+        anchor: {
+          thinkers: 'Bastounis et al. (2026) · Avigad et al. (2026) · Buckmaster (2026) · Douglas et al. (2026)',
+          summary: 'Across nine weeks (8 Sept – 12 Nov 2026), evaluators tied Lean-to-prose and forcing-scope audits to anticipated reliance and funding, journalists carried displaced qualifications, and PR locks shifted October math error-tracking into community custody.',
+          formula: '4 Release Contrasts: Sept 8 Post | Oct 6 Repo + Hub | Yang–Mills Committee | AlphaProof'
+        },
+        beats: [
+          {
+            heading: 'Step 1 · 8 September 2026 Navier–Stokes Post & Prize Timing',
+            text: 'OpenAI announced a 166-page paper and Lean proof for Clay\'s breakdown formulation of Navier–Stokes, linking it to upcoming models while disclaiming prize intent. Clay reiterated its two-year journal publication rule — operating as a prize forum rather than a forum for promotional framing.',
+            apply: () => { state.openaiView = 'navier'; }
+          },
+          {
+            heading: 'Step 2 · Anticipated-Reliance Audits & Scope vs. Capability',
+            text: 'Bastounis et al. (2026) audited Lean–prose mismatches because researchers increasingly rely on Lean to certify unreadable AI proofs (noting mismatches didn\'t prove the prose theorem false). Scope reviewers showed smooth external forcing met Clay\'s formal breakdown rules while narrowing physical interpretations!',
+            apply: () => { state.openaiView = 'navier'; }
+          },
+          {
+            heading: 'Step 3 · Press Channels, Codex Custody & Locked Repository Routing',
+            text: 'Journalists carried Lean–prose and provenance denials (Buckmaster\'s 3–7 Sept Codex input dispute and call for enterprise zero-data-retention). In the 6 October 722-paper release, locking PR threads on 12 October shifted audits to community custody (Lattice24; oai-math-revised hub) before Oct 26 file restorations!',
+            apply: () => { state.openaiView = 'octmath'; }
+          },
+          {
+            heading: 'Step 4 · Release Design Contrasts: Yang–Mills & DeepMind AlphaProof',
+            text: 'Compare two upstream alternatives: for Quantum Yang–Mills, an independent physicist shepherding committee embedded scope boundaries (validated continuum construction vs. unproved infinite-volume mass gap) inside the release; DeepMind\'s AlphaProof post co-located manual-translation and compute caveats at launch!',
+            apply: () => { state.openaiView = 'yangmills'; }
+          }
+        ]
+      },
+      {
+        id: 'agenda',
+        shortTitle: '7. Research Design',
+        title: 'Section 6.4: Prospective Causal Tests & Enterprise AI Procurement',
+        hint: 'Toggle Enterprise vs. Consumer AI Tiers and inspect Proposition Falsifiers on the right',
+        anchor: {
+          thinkers: 'Section 6.4 Prospective Agenda · Enterprise SLAs vs. Consumer Launches',
+          summary: 'Because retrospective archives lacked pre-evaluation endorsement chains, causally testing P1–P4 requires pre-registering claims at launch across matched windows and comparing consumer vs. enterprise AI procurement custody.',
+          formula: 'Matched Windows + Pre-Audit Endorsement Chains + Longitudinal Audience Panels'
+        },
+        beats: [
+          {
+            heading: 'Step 1 · Scope Conditions: Identifiable Issuer & Dated Claim',
+            text: 'The framework applies where an identifiable issuer makes a dated representation to a specifiable audience — strongest in bilateral contracts, filings, and named undertakings, and weaker under diffuse industry imaginaries or sector-wide "technologies of patience."',
+            apply: () => { state.designTier = 'enterprise'; state.designPropFocus = 'P1-P4'; }
+          },
+          {
+            heading: 'Step 2 · Natural Custody Contrast: Enterprise vs. Consumer AI Tiers',
+            text: 'Vendors pair broad public launch promises with scoped SLAs, zero-data-retention clauses, and audit rights in enterprise contracts! Comparing enterprise vs. consumer users of the SAME model family isolates how translation and custody organize historical questioning.',
+            apply: () => { state.designTier = 'consumer'; state.designPropFocus = 'P3'; }
+          },
+          {
+            heading: 'Step 3 · Prospective Identification of P1 & P4',
+            text: 'Register claims at launch, record cross-actor endorsement chains BEFORE focal evaluation (separating reinforcement from syndication), and track actor-level expectations of adoption/funding against baseline agendas and discretionary intermediary mandates.',
+            apply: () => { state.designTier = 'enterprise'; state.designPropFocus = 'P1-P4'; }
+          },
+          {
+            heading: 'Step 4 · Clean Longitudinal & Controlled Tests of P2a, P2b & P3',
+            text: 'Hold substantive materials constant while varying explicit 4-part translation before uptake (P2a); track the SAME audience longitudinally across capability updates (P2b, avoiding cross-actor mixing!); and log custody, routing, and exposure rules prior to disputes (P3i–iii).',
+            apply: () => { state.designTier = 'enterprise'; state.designPropFocus = 'P2a-P2b'; }
+          }
+        ]
+      },
+      {
+        id: 'quiz',
+        shortTitle: '8. Mastery & Case Lab',
+        title: 'Documentary Episode Classifier, Proposition Quiz & Construct Reference',
+        isQuiz: true
+      }
+    ];
+
+    // =========================================================================
+    // 3. MODULE NAVIGATION & PLAYBACK CONTROLLER
+    // =========================================================================
+    const chapterNav = document.getElementById('chapterNav');
+    const stageView = document.getElementById('stageView');
+    const quizView = document.getElementById('quizView');
+    const headerProgressText = document.getElementById('headerProgressText');
+    const chapterBadge = document.getElementById('chapterBadge');
+    const chapterTitle = document.getElementById('chapterTitle');
+    const canvasHint = document.getElementById('canvasHint');
+    const beatSegments = document.getElementById('beatSegments');
+    const beatCounter = document.getElementById('beatCounter');
+    const beatHeading = document.getElementById('beatHeading');
+    const beatNarration = document.getElementById('beatNarration');
+    const modeIndicator = document.getElementById('modeIndicator');
+    const interactiveControls = document.getElementById('interactiveControls');
+    const philosophicalAnchor = document.getElementById('philosophicalAnchor');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const playPauseLabel = document.getElementById('playPauseLabel');
+    const speedBtn = document.getElementById('speedBtn');
+
+    function renderNav() {
+      chapterNav.innerHTML = '';
+      chapters.forEach((ch, idx) => {
+        const active = idx === state.chapterIndex;
+        const seen = state.visited.has(idx);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `chapter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border ${
+          active
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm'
+            : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'
+        }`;
+        const dotClass = active
+          ? 'bg-[var(--primary-foreground)]'
+          : seen
+            ? 'bg-[var(--success)]'
+            : 'bg-[var(--muted-foreground)] opacity-40';
+        btn.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span><span>${ch.shortTitle}</span>`;
+        btn.addEventListener('click', () => selectChapter(idx));
+        chapterNav.appendChild(btn);
+      });
+      headerProgressText.textContent = `${state.visited.size} / ${chapters.length} Modules Visited`;
+    }
+
+    function selectChapter(idx, startAtBeat = 0) {
+      state.chapterIndex = idx;
+      state.visited.add(idx);
+      const ch = chapters[idx];
+      hideHoverTooltip();
+      hideCanvasConceptCard(true);
+      renderNav();
+
+      if (ch.isQuiz) {
+        stageView.classList.add('hidden');
+        quizView.classList.remove('hidden');
+        renderQuizAndGlossary();
+        return;
+      }
+
+      quizView.classList.add('hidden');
+      stageView.classList.remove('hidden');
+
+      chapterBadge.textContent = `MOD ${idx + 1}`;
+      chapterTitle.textContent = ch.title;
+      canvasHint.textContent = ch.hint || 'Interactive Stage';
+
+      philosophicalAnchor.innerHTML = `
+        <div class="font-medium text-[var(--foreground)]">${escapeHtml(ch.anchor.thinkers)}</div>
+        <p class="text-[var(--muted-foreground)]">${annotateConceptsHTML(ch.anchor.summary)}</p>
+        <div class="font-mono text-xs px-2.5 py-1.5 rounded bg-[var(--content)] border border-[var(--card-border)] text-[var(--foreground)]">
+          ${escapeHtml(ch.anchor.formula)}
+        </div>
+      `;
+
+      state.userInteracted = false;
+      state.playing = true;
+      setBeat(startAtBeat, true);
+      renderControls();
+      updatePlayPauseUI();
+      requestAnimationFrame(resizeCanvas);
+    }
+
+    function renderSceneConceptPills() {
+      const pillWrap = document.getElementById('sceneConceptPills');
+      if (!pillWrap) return;
+      pillWrap.innerHTML = '';
+      const stepList = (STEP_CONCEPT_MAP[state.chapterIndex] && STEP_CONCEPT_MAP[state.chapterIndex][state.beatIndex]) || ['retrospective-answerability'];
+      stepList.forEach(cId => {
+        const c = CONCEPTS[cId];
+        if (!c) return;
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.setAttribute('data-concept', cId);
+        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)] transition cursor-pointer';
+        pill.innerHTML = `<span class="text-[var(--link)] font-mono font-bold">?</span><span>${escapeHtml(c.title)}</span>`;
+        pillWrap.appendChild(pill);
+      });
+    }
+
+    function setBeat(bIdx, applyPreset = true) {
+      const ch = chapters[state.chapterIndex];
+      if (!ch || ch.isQuiz) return;
+      const clamped = Math.max(0, Math.min(ch.beats.length - 1, bIdx));
+      state.beatIndex = clamped;
+      state.beatProgress = 0;
+      const beat = ch.beats[clamped];
+      if (applyPreset && beat.apply) beat.apply();
+      beatHeading.textContent = beat.heading;
+      beatNarration.innerHTML = annotateConceptsHTML(beat.text);
+      beatCounter.textContent = `Step ${clamped + 1} / ${ch.beats.length}`;
+      renderSceneConceptPills();
+      renderBeatSegments();
+      renderControls();
+    }
+
+    function renderBeatSegments() {
+      const ch = chapters[state.chapterIndex];
+      if (!ch || ch.isQuiz) return;
+      beatSegments.style.gridTemplateColumns = `repeat(${ch.beats.length}, minmax(0, 1fr))`;
+      beatSegments.innerHTML = '';
+      ch.beats.forEach((b, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.title = b.heading;
+        btn.className = 'h-2 rounded-full bg-[var(--content)] border border-[var(--card-border)] overflow-hidden p-0 cursor-pointer';
+        const fill = document.createElement('div');
+        fill.className = 'beat-seg h-full bg-[var(--primary)]';
+        let pct = 0;
+        if (idx < state.beatIndex) pct = 100;
+        else if (idx === state.beatIndex) pct = Math.round(state.beatProgress * 100);
+        fill.style.width = `${pct}%`;
+        btn.appendChild(fill);
+        btn.addEventListener('click', () => {
+          state.userInteracted = false;
+          setBeat(idx, true);
+          updateModeBadge();
+        });
+        beatSegments.appendChild(btn);
+      });
+    }
+
+    function updateBeatSegmentFills() {
+      const fills = beatSegments.querySelectorAll('.beat-seg');
+      fills.forEach((el, idx) => {
+        let pct = 0;
+        if (idx < state.beatIndex) pct = 100;
+        else if (idx === state.beatIndex) pct = Math.min(100, Math.max(0, state.beatProgress * 100));
+        el.style.width = `${pct.toFixed(1)}%`;
+      });
+    }
+
+    function pauseForSandbox() {
+      state.playing = false;
+      state.userInteracted = true;
+      updatePlayPauseUI();
+    }
+
+    function updateModeBadge() {
+      if (state.playing) modeIndicator.textContent = 'Auto-Tour Playing';
+      else if (state.userInteracted) modeIndicator.textContent = 'Sandbox Mode (Paused)';
+      else modeIndicator.textContent = 'Tour Paused';
+    }
+
+    function updatePlayPauseUI() {
+      if (state.playing) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+        playPauseLabel.textContent = 'Pause Tour';
+      } else {
+        pauseIcon.classList.add('hidden');
+        playIcon.classList.remove('hidden');
+        playPauseLabel.textContent = 'Play Tour';
+      }
+      updateModeBadge();
+    }
+
+    playPauseBtn.addEventListener('click', () => {
+      const ch = chapters[state.chapterIndex];
+      if (!ch || ch.isQuiz) return;
+      if (!state.playing && state.beatIndex === ch.beats.length - 1 && state.beatProgress >= 0.99) {
+        setBeat(0, true);
+      }
+      state.playing = !state.playing;
+      if (state.playing) state.userInteracted = false;
+      updatePlayPauseUI();
+    });
+
+    document.getElementById('prevBeatBtn').addEventListener('click', () => {
+      state.userInteracted = false;
+      setBeat(state.beatIndex - 1, true);
+      updateModeBadge();
+    });
+
+    document.getElementById('nextBeatBtn').addEventListener('click', () => {
+      const ch = chapters[state.chapterIndex];
+      if (!ch || ch.isQuiz) return;
+      state.userInteracted = false;
+      if (state.beatIndex < ch.beats.length - 1) setBeat(state.beatIndex + 1, true);
+      else if (state.chapterIndex < chapters.length - 1) selectChapter(state.chapterIndex + 1, 0);
+      updateModeBadge();
+    });
+
+    document.getElementById('nextChapterQuickBtn').addEventListener('click', () => {
+      selectChapter((state.chapterIndex + 1) % chapters.length, 0);
+    });
+
+    document.getElementById('restartTourBtn').addEventListener('click', () => {
+      if (chapters[state.chapterIndex].isQuiz) selectChapter(0, 0);
+      else {
+        state.playing = true;
+        state.userInteracted = false;
+        setBeat(0, true);
+        updatePlayPauseUI();
+      }
+    });
+
+    const speeds = [1.0, 1.5, 0.75];
+    speedBtn.addEventListener('click', () => {
+      const idx = (speeds.indexOf(state.speed) + 1) % speeds.length;
+      state.speed = speeds[idx];
+      speedBtn.textContent = `${state.speed}x`;
+    });
+
+    // =========================================================================
+    // 4. MODULE-SPECIFIC INTERACTIVE SANDBOX CONTROLS (RIGHT PANEL)
+    // =========================================================================
+    function renderControls() {
+      const idx = state.chapterIndex;
+      interactiveControls.innerHTML = '';
+
+      if (idx === 0) {
+        const settings = [
+          { key: 'arena', title: '1. Evaluative Arena (Table 2)', sub: 'Blogs, preprints, press debate — NO entitlement to issuer reply' },
+          { key: 'channel', title: '2. Account-Demand Channel', sub: 'Directed email / press query — one-off reply ≠ continuing forum' },
+          { key: 'forum', title: '3. Sustained Answerability Forum', sub: 'Court, regulator, or SLA audit — owed account + follow-up route' },
+          { key: 'asymmetry', title: '4. Amplification Asymmetry', sub: 'High arena scrutiny + documentary/procedural obstacle for audience' }
+        ];
+        settings.forEach(s => {
+          const active = state.settingMode === s.key;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `w-full text-left p-2.5 rounded-lg border transition ${
+            active ? 'bg-[var(--secondary)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--card-border)] hover:bg-[var(--secondary)]'
+          }`;
+          btn.innerHTML = `
+            <div class="text-xs font-semibold">${s.title}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${s.sub}</div>
+          `;
+          btn.addEventListener('click', () => {
+            pauseForSandbox();
+            state.settingMode = s.key;
+            renderControls();
+          });
+          interactiveControls.appendChild(btn);
+        });
+      }
+
+      else if (idx === 1) {
+        const c = state.hypeChecks;
+        const hypeConfirmed = c.linkedFuture && c.reinforcement && c.trajectory;
+        const diagBox = document.createElement('div');
+        diagBox.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1';
+        diagBox.innerHTML = `
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold">Table 1 Hype Designation:</span>
+            <span class="font-mono font-bold ${hypeConfirmed ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">${hypeConfirmed ? 'CONFIRMED ✓' : 'UNCONFIRMED'}</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)]">${
+            hypeConfirmed
+              ? 'All 3 designation criteria documented independently of criticism.'
+              : (!c.reinforcement
+                ? 'Missing cross-actor endorsement chains! Syndication/attention peaks alone are insufficient.'
+                : 'Requires linked unsettled future + reinforcement + escalating trajectory.')
+          }</div>
+        `;
+        interactiveControls.appendChild(diagBox);
+
+        const items = [
+          { k: 'linkedFuture', label: '1. Linked Unsettled Future', sub: 'Bounded claim tied to broader promise' },
+          { k: 'reinforcement', label: '2. Cross-Actor Reinforcement', sub: 'Endorsements building on prior endorsements' },
+          { k: 'trajectory', label: '3. Escalating Trajectory', sub: 'Time-stamped rise accompanying feedback' },
+          { k: 'mediator', label: 'Mediator: Anticipated Commitments', sub: 'Expected adoption/funding (separate check!)' }
+        ];
+        items.forEach(it => {
+          const on = state.hypeChecks[it.k];
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `w-full flex items-center justify-between gap-2 p-2 rounded-lg border text-left transition ${
+            on ? 'bg-[var(--secondary)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--card-border)]'
+          }`;
+          b.innerHTML = `
+            <div>
+              <div class="text-xs font-semibold">${it.label}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${it.sub}</div>
+            </div>
+            <span class="text-xs font-mono px-2 py-0.5 rounded ${
+              on ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]'
+            }">${on ? 'YES' : 'NO'}</span>
+          `;
+          b.addEventListener('click', () => {
+            pauseForSandbox();
+            state.hypeChecks[it.k] = !state.hypeChecks[it.k];
+            renderControls();
+          });
+          interactiveControls.appendChild(b);
+        });
+
+        const pRow = document.createElement('div');
+        pRow.className = 'grid grid-cols-2 gap-1.5 pt-1';
+        [
+          { label: 'Tesla / OpenAI Archive', v: { linkedFuture: true, reinforcement: false, trajectory: true, mediator: true } },
+          { label: 'Mere Press Syndication', v: { linkedFuture: true, reinforcement: false, trajectory: false, mediator: false } }
+        ].forEach(pr => {
+          const pb = document.createElement('button');
+          pb.type = 'button';
+          pb.className = 'py-1.5 px-2 rounded bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--border)] text-xs';
+          pb.textContent = pr.label;
+          pb.addEventListener('click', () => {
+            pauseForSandbox();
+            state.hypeChecks = { ...pr.v };
+            renderControls();
+          });
+          pRow.appendChild(pb);
+        });
+        interactiveControls.appendChild(pRow);
+      }
+
+      else if (idx === 2) {
+        const tBtn = document.createElement('button');
+        tBtn.type = 'button';
+        tBtn.className = `w-full py-2 px-3 rounded-lg text-xs font-semibold border transition ${
+          state.p2Translated
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'bg-[var(--content)] border-[var(--border)] hover:bg-[var(--secondary)]'
+        }`;
+        tBtn.textContent = state.p2Translated
+          ? 'P2a Translation: EXPLICIT 4-Part Link Active ✓'
+          : 'P2a Translation: Separate Unlinked Materials (Click to Link!)';
+        tBtn.addEventListener('click', () => {
+          pauseForSandbox();
+          state.p2Translated = !state.p2Translated;
+          renderControls();
+        });
+        interactiveControls.appendChild(tBtn);
+
+        const qBox = document.createElement('div');
+        qBox.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1.5';
+        qBox.innerHTML = '<div class="text-xs font-semibold">Qualification Documentary Form (§3.4):</div>';
+        [
+          { k: 'colocated', label: 'Co-Located Caveat (AlphaProof / Yang–Mills)' },
+          { k: 'displaced', label: 'Displaced Channel Caveat (Navier–Stokes Press)' },
+          { k: 'inplace', label: 'Unflagged In-Place Edit (Tesla Mar 2019)' }
+        ].forEach(q => {
+          const qb = document.createElement('button');
+          qb.type = 'button';
+          qb.className = `w-full text-left px-2.5 py-1.5 rounded border text-xs transition ${
+            state.qualMode === q.k ? 'bg-[var(--secondary)] border-[var(--primary)] font-semibold' : 'bg-[var(--card)] border-[var(--border)]'
+          }`;
+          qb.textContent = q.label;
+          qb.addEventListener('click', () => {
+            pauseForSandbox();
+            state.qualMode = q.k;
+            renderControls();
+          });
+          qBox.appendChild(qb);
+        });
+        interactiveControls.appendChild(qBox);
+
+        const p2bBox = document.createElement('div');
+        p2bBox.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1.5';
+        p2bBox.innerHTML = '<div class="text-xs font-semibold">P2b Longitudinal Judgment Basis (Same Audience):</div>';
+        const basisRow = document.createElement('div');
+        basisRow.className = 'grid grid-cols-3 gap-1';
+        [
+          { k: 'performance', label: 'Capability' },
+          { k: 'scope', label: 'Scope' },
+          { k: 'conduct', label: 'Conduct' }
+        ].forEach(b => {
+          const bb = document.createElement('button');
+          bb.type = 'button';
+          bb.className = `py-1 px-1.5 rounded border text-xs ${
+            state.p2bBasis === b.k ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold' : 'bg-[var(--card)] border-[var(--border)]'
+          }`;
+          bb.textContent = b.label;
+          bb.addEventListener('click', () => {
+            pauseForSandbox();
+            state.p2bBasis = b.k;
+            renderControls();
+          });
+          basisRow.appendChild(bb);
+        });
+        p2bBox.appendChild(basisRow);
+
+        const capBtn = document.createElement('button');
+        capBtn.type = 'button';
+        capBtn.className = 'w-full py-1.5 px-2 rounded bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-xs font-medium';
+        capBtn.textContent = state.p2bCapImproved
+          ? 'New Favorable Capability Evidence: ARRIVED ✓'
+          : 'Inject Favorable Capability Reassessment (Test P2b)';
+        capBtn.addEventListener('click', () => {
+          pauseForSandbox();
+          state.p2bCapImproved = !state.p2bCapImproved;
+          renderControls();
+        });
+        p2bBox.appendChild(capBtn);
+        interactiveControls.appendChild(p2bBox);
+      }
+
+      else if (idx === 3) {
+        const toggles = [
+          {
+            prop: 'custodyIndependent',
+            label: 'P3(i) Version Custody',
+            onText: 'Independent Archive / Fork (Recoverable ✓)',
+            offText: 'Issuer-Only Editable Page (Fragile ✗)'
+          },
+          {
+            prop: 'exposureLinked',
+            label: 'P3(iii) Audience-Exposure Log',
+            onText: 'Page-Encounter Linked to Buyers ✓',
+            offText: 'Checkout Receipt Only (Exposure Unproved ✗)'
+          },
+          {
+            prop: 'collectiveRule',
+            label: 'Governing Forum Rule',
+            onText: 'Class Rule 23(b)(3): Exposure Material!',
+            offText: 'Statutory / Individual Mandate (DMV / Single)'
+          }
+        ];
+
+        toggles.forEach(tg => {
+          const on = state[tg.prop];
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `w-full text-left p-2.5 rounded-lg border transition ${
+            on ? 'bg-[var(--secondary)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--card-border)]'
+          }`;
+          b.innerHTML = `
+            <div class="text-xs font-semibold">${tg.label}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${on ? tg.onText : tg.offText}</div>
+          `;
+          b.addEventListener('click', () => {
+            pauseForSandbox();
+            state[tg.prop] = !state[tg.prop];
+            renderControls();
+          });
+          interactiveControls.appendChild(b);
+        });
+      }
+
+      else if (idx === 4) {
+        const views = [
+          { key: 'purchaser', name: '1. Purchaser Class Litigation Track', sub: '2016 HW assurance + 2025 call → Aug 2025 cert → Oct 2026 vacatur' },
+          { key: 'chronology', name: '2. Competing Archive Chronologies', sub: 'Order\'s Oct 2016–Aug 2024 window vs. Mar 2019 Wayback in-place edit' },
+          { key: 'dmv', name: '3. Separate CA DMV Regulatory Track', sub: 'Statutory marketing-name action → "FSD Supervised" & Feb 2026 rename' }
+        ];
+        views.forEach(v => {
+          const active = state.teslaView === v.key;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `w-full text-left p-2.5 rounded-lg border transition ${
+            active ? 'bg-[var(--secondary)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--card-border)] hover:bg-[var(--secondary)]'
+          }`;
+          b.innerHTML = `
+            <div class="text-xs font-semibold">${v.name}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${v.sub}</div>
+          `;
+          b.addEventListener('click', () => {
+            pauseForSandbox();
+            state.teslaView = v.key;
+            renderControls();
+          });
+          interactiveControls.appendChild(b);
+        });
+      }
+
+      else if (idx === 5) {
+        const views = [
+          { key: 'navier', name: '1. Navier–Stokes (8 Sept – 12 Nov 2026)', sub: 'Lean–prose & forcing scope audits + press channels + Codex dispute' },
+          { key: 'octmath', name: '2. Oct 6 Math Release & Community Hub', sub: 'Oct 12 PR lock → Lattice24 & oai-math-revised hub → Oct 26 repair' },
+          { key: 'yangmills', name: '3. Quantum Yang–Mills Committee', sub: 'Pre-release physicist shepherding embeds continuum vs. mass-gap scope' },
+          { key: 'alphaproof', name: '4. DeepMind AlphaProof (July 2024)', sub: 'Co-located launch disclosures of manual translation & compute' }
+        ];
+        views.forEach(v => {
+          const active = state.openaiView === v.key;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `w-full text-left p-2.5 rounded-lg border transition ${
+            active ? 'bg-[var(--secondary)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--card-border)] hover:bg-[var(--secondary)]'
+          }`;
+          b.innerHTML = `
+            <div class="text-xs font-semibold">${v.name}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${v.sub}</div>
+          `;
+          b.addEventListener('click', () => {
+            pauseForSandbox();
+            state.openaiView = v.key;
+            renderControls();
+          });
+          interactiveControls.appendChild(b);
+        });
+      }
+
+      else if (idx === 6) {
+        const tierRow = document.createElement('div');
+        tierRow.className = 'grid grid-cols-2 gap-1.5';
+        [
+          { k: 'enterprise', label: 'Enterprise SLA Tier' },
+          { k: 'consumer', label: 'Consumer Public Tier' }
+        ].forEach(t => {
+          const tb = document.createElement('button');
+          tb.type = 'button';
+          tb.className = `py-2 px-2 rounded-lg text-xs font-semibold border transition ${
+            state.designTier === t.k ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'
+          }`;
+          tb.textContent = t.label;
+          tb.addEventListener('click', () => {
+            pauseForSandbox();
+            state.designTier = t.k;
+            renderControls();
+          });
+          tierRow.appendChild(tb);
+        });
+        interactiveControls.appendChild(tierRow);
+
+        const tests = [
+          { k: 'P1-P4', name: 'Isolating P1 & P4 (Pre-Audit Reinforcement)', sub: 'Measure endorsement chains BEFORE focal scrutiny + track actor agendas' },
+          { k: 'P2a-P2b', name: 'Isolating P2a & P2b (Longitudinal Panels)', sub: 'Controlled 4-part translation + SAME-audience tracking across updates' },
+          { k: 'P3', name: 'Isolating P3(i)–(iii) (Pre-Dispute Custody)', sub: 'Log archive control, PR routing & exposure records before disputes' }
+        ];
+        tests.forEach(ts => {
+          const active = state.designPropFocus === ts.k;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `w-full text-left p-2.5 rounded-lg border transition ${
+            active ? 'bg-[var(--secondary)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--card-border)] hover:bg-[var(--secondary)]'
+          }`;
+          b.innerHTML = `
+            <div class="text-xs font-semibold">${ts.name}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${ts.sub}</div>
+          `;
+          b.addEventListener('click', () => {
+            pauseForSandbox();
+            state.designPropFocus = ts.k;
+            renderControls();
+          });
+          interactiveControls.appendChild(b);
+        });
+      }
+    }
+
+    // =========================================================================
+    // 5. HIGH-DPI CANVAS ENGINE & 7 ANIMATED MANUSCRIPT SCENES
+    // =========================================================================
+    const canvasWrap = document.getElementById('canvasWrap');
+    const canvas = document.getElementById('stageCanvas');
+    const ctx = canvas.getContext('2d');
+    let cw = 760;
+    let ch = 390;
+
+    let hitTargets = [];
+    let hoverZones = [];
+    let lastMouseCanvas = { x: -999, y: -999, inside: false };
+    let activeCanvasConceptId = null;
+    let canvasCardTimer = null;
+    let pointerInCanvasCard = false;
+
+    const canvasConceptCard = document.getElementById('canvasConceptCard');
+    const canvasCardMoreBtn = document.getElementById('canvasCardMoreBtn');
+
+    canvasConceptCard.addEventListener('mouseenter', () => {
+      pointerInCanvasCard = true;
+      if (canvasCardTimer) clearTimeout(canvasCardTimer);
+    });
+    canvasConceptCard.addEventListener('mouseleave', () => {
+      pointerInCanvasCard = false;
+      hideCanvasConceptCard(false);
+    });
+    canvasCardMoreBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (activeCanvasConceptId) openConceptPopup(activeCanvasConceptId);
+    });
+
+    function showCanvasConceptCard(zone) {
+      const c = CONCEPTS[zone.conceptId];
+      if (!c || !conceptModal.classList.contains('hidden')) return;
+      if (canvasCardTimer) clearTimeout(canvasCardTimer);
+
+      if (activeCanvasConceptId !== zone.conceptId || canvasConceptCard.classList.contains('hidden')) {
+        activeCanvasConceptId = zone.conceptId;
+        document.getElementById('canvasCardCat').textContent = c.category;
+        document.getElementById('canvasCardTitle').textContent = c.title;
+        document.getElementById('canvasCardSummary').textContent = c.short;
+      }
+
+      if (zone.x < cw * 0.5) {
+        canvasConceptCard.style.left = 'auto';
+        canvasConceptCard.style.right = '12px';
+      } else {
+        canvasConceptCard.style.right = 'auto';
+        canvasConceptCard.style.left = '12px';
+      }
+      canvasConceptCard.style.top = '12px';
+      canvasConceptCard.classList.remove('hidden');
+    }
+
+    function hideCanvasConceptCard(immediate = false) {
+      if (canvasCardTimer) clearTimeout(canvasCardTimer);
+      if (immediate) {
+        canvasConceptCard.classList.add('hidden');
+        activeCanvasConceptId = null;
+        return;
+      }
+      canvasCardTimer = setTimeout(() => {
+        if (!pointerInCanvasCard) {
+          canvasConceptCard.classList.add('hidden');
+          activeCanvasConceptId = null;
+        }
+      }, 220);
+    }
+
+    function registerConceptZone(x, y, r, conceptId, clickOpensPopup = false) {
+      if (!CONCEPTS[conceptId]) return;
+      hoverZones.push({ x, y, r, conceptId });
+      if (clickOpensPopup) {
+        hitTargets.push({ x, y, r, onClick: () => openConceptPopup(conceptId) });
+      }
+    }
+
+    function resizeCanvas() {
+      const rect = canvasWrap.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const dpr = window.devicePixelRatio || 1;
+      cw = rect.width;
+      ch = rect.height;
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    new ResizeObserver(resizeCanvas).observe(canvasWrap);
+
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      lastMouseCanvas = { x: e.clientX - rect.left, y: e.clientY - rect.top, inside: true };
+    });
+
+    canvas.addEventListener('mouseleave', () => {
+      lastMouseCanvas.inside = false;
+      hideCanvasConceptCard(false);
+    });
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      for (let i = hitTargets.length - 1; i >= 0; i--) {
+        const t = hitTargets[i];
+        const dx = mx - t.x;
+        const dy = my - t.y;
+        if (dx * dx + dy * dy <= t.r * t.r) {
+          t.onClick();
+          return;
+        }
+      }
+      // Fallback stage clicks for quick sandbox cycling
+      pauseForSandbox();
+      if (state.chapterIndex === 0) {
+        const order = ['arena', 'channel', 'forum', 'asymmetry'];
+        state.settingMode = order[(order.indexOf(state.settingMode) + 1) % order.length];
+      } else if (state.chapterIndex === 1) {
+        state.hypeChecks.reinforcement = !state.hypeChecks.reinforcement;
+      } else if (state.chapterIndex === 2) {
+        state.p2Translated = !state.p2Translated;
+      } else if (state.chapterIndex === 3) {
+        state.exposureLinked = !state.exposureLinked;
+      } else if (state.chapterIndex === 4) {
+        const order = ['purchaser', 'chronology', 'dmv'];
+        state.teslaView = order[(order.indexOf(state.teslaView) + 1) % order.length];
+      } else if (state.chapterIndex === 5) {
+        const order = ['navier', 'octmath', 'yangmills', 'alphaproof'];
+        state.openaiView = order[(order.indexOf(state.openaiView) + 1) % order.length];
+      } else if (state.chapterIndex === 6) {
+        state.designTier = state.designTier === 'enterprise' ? 'consumer' : 'enterprise';
+      }
+      renderControls();
+    });
+
+    function roundRectPath(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+
+    function drawBadge(x, y, text, accentRgb, fillAlpha = 0.16, conceptId = null) {
+      const label = conceptId ? `${text}  ⓘ` : text;
+      ctx.font = '600 12px system-ui, -apple-system, sans-serif';
+      const tw = ctx.measureText(label).width;
+      const pw = tw + 18;
+      const ph = 24;
+      const cx = Math.max(pw / 2 + 8, Math.min(cw - pw / 2 - 8, x));
+      const cy = Math.max(ph / 2 + 6, Math.min(ch - ph / 2 - 6, y));
+      roundRectPath(cx - pw / 2, cy - ph / 2, pw, ph, 12);
+      ctx.fillStyle = rgbStr(palette.card, 0.94);
+      ctx.fill();
+      roundRectPath(cx - pw / 2, cy - ph / 2, pw, ph, 12);
+      ctx.fillStyle = rgbStr(accentRgb, fillAlpha);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(accentRgb, 0.7);
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = rgbStr(palette.fg, 0.96);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, cx, cy + 0.5);
+
+      if (conceptId && CONCEPTS[conceptId]) {
+        hoverZones.push({ x: cx, y: cy, r: Math.max(28, pw * 0.35), conceptId });
+        hitTargets.push({ x: cx, y: cy, r: Math.max(24, pw * 0.32), onClick: () => openConceptPopup(conceptId) });
+      }
+    }
+
+    function drawSubtleGrid() {
+      ctx.strokeStyle = rgbStr(palette.border, 0.25);
+      ctx.lineWidth = 1;
+      const step = 36;
+      for (let x = step; x < cw; x += step) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, ch);
+        ctx.stroke();
+      }
+      for (let y = step; y < ch; y += step) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(cw, y);
+        ctx.stroke();
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // MODULE 1: TABLE 2 — ARENA VS. CHANNEL VS. SUSTAINED FORUM & ASYMMETRY
+    // -------------------------------------------------------------------------
+    function drawMod1(t) {
+      const mode = state.settingMode;
+      const issX = Math.max(76, cw * 0.16);
+      const midX = cw * 0.50;
+      const audX = Math.min(cw - 76, cw * 0.84);
+      const midY = ch * 0.53;
+
+      // Left: Identifiable Issuer + Dated Representation
+      registerConceptZone(issX, midY, 54, 'retrospective-answerability', true);
+      roundRectPath(issX - 64, midY - 46, 128, 92, 12);
+      ctx.fillStyle = rgbStr(palette.card, 0.96);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(palette.c1, 0.9);
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.font = '700 12px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.fg, 0.96);
+      ctx.fillText('Identifiable Issuer', issX, midY - 20);
+      ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillStyle = rgbStr(palette.c1, 0.96);
+      ctx.fillText('Dated Claim (t₀)', issX, midY + 2);
+      ctx.font = '500 12px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.muted, 0.95);
+      ctx.fillText('Promise / Proof', issX, midY + 22);
+
+      // Right: Specified Audience
+      registerConceptZone(audX, midY, 54, mode === 'asymmetry' ? 'amplification-asymmetry' : 'substantive-account', true);
+      roundRectPath(audX - 64, midY - 46, 128, 92, 12);
+      ctx.fillStyle = rgbStr(palette.card, 0.96);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(mode === 'forum' ? palette.c2 : (mode === 'asymmetry' ? palette.error : palette.c4), 0.9);
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.font = '700 12px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.fg, 0.96);
+      ctx.fillText('Affected Audience', audX, midY - 20);
+      ctx.font = '500 12px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.muted, 0.95);
+      ctx.fillText('Buyers / Users /', audX, midY + 2);
+      ctx.fillText('Researchers', audX, midY + 20);
+
+      // Center Interaction Hub (Arena / Channel / Forum / Asymmetry)
+      const hubConcept = mode === 'arena'
+        ? 'evaluative-arena'
+        : mode === 'channel'
+          ? 'account-channel'
+          : mode === 'forum'
+            ? 'sustained-forum'
+            : 'amplification-asymmetry';
+      const hubCol = mode === 'forum' ? palette.c2 : mode === 'channel' ? palette.c3 : mode === 'asymmetry' ? palette.error : palette.c4;
+
+      registerConceptZone(midX, midY, 74, hubConcept, true);
+      roundRectPath(midX - 88, midY - 64, 176, 128, 14);
+      ctx.fillStyle = rgbStr(palette.card, 0.97);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(hubCol, 0.95);
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      if (mode === 'arena') {
+        ctx.font = '700 13px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.c4, 0.98);
+        ctx.fillText('EVALUATIVE ARENA', midX, midY - 36);
+        ctx.font = '500 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.fg, 0.92);
+        ctx.fillText('Blogs · Preprints · Press', midX, midY - 12);
+        ctx.fillStyle = rgbStr(palette.warning, 0.96);
+        ctx.fillText('No Entitlement to Reply!', midX, midY + 14);
+
+        // Circulating commentary dots inside arena only
+        for (let i = 0; i < 5; i++) {
+          const a = t * 2.2 + (i * Math.PI * 2) / 5;
+          ctx.beginPath();
+          ctx.arc(midX + Math.cos(a) * 32, midY + 38 + Math.sin(a) * 8, 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = rgbStr(palette.c4, 0.9);
+          ctx.fill();
+        }
+
+        // Dashed non-binding lines
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = rgbStr(palette.muted, 0.55);
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(issX + 64, midY);
+        ctx.lineTo(midX - 88, midY);
+        ctx.moveTo(midX + 88, midY);
+        ctx.lineTo(audX - 64, midY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      } else if (mode === 'channel') {
+        ctx.font = '700 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.c3, 0.98);
+        ctx.fillText('ACCOUNT-DEMAND CHANNEL', midX, midY - 36);
+        ctx.font = '500 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.fg, 0.92);
+        ctx.fillText('Press Query · Email · Ticket', midX, midY - 12);
+        ctx.fillStyle = rgbStr(palette.warning, 0.96);
+        ctx.fillText('1-Off Reply ≠ Follow-Up Right', midX, midY + 14);
+        ctx.fillStyle = rgbStr(palette.muted, 0.9);
+        ctx.fillText('(Interaction ≠ Platform!)', midX, midY + 36);
+
+        // Request pulse Aud -> Channel -> Issuer, dashed return
+        const u = (t * 0.55) % 1;
+        ctx.strokeStyle = rgbStr(palette.c3, 0.85);
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(audX - 64, midY - 10);
+        ctx.lineTo(midX + 88, midY - 10);
+        ctx.moveTo(midX - 88, midY - 10);
+        ctx.lineTo(issX + 64, midY - 10);
+        ctx.stroke();
+
+        const px = (audX - 64) - ((audX - 64) - (issX + 64)) * u;
+        ctx.beginPath();
+        ctx.arc(px, midY - 10, 4, 0, Math.PI * 2);
+        ctx.fillStyle = rgbStr(palette.c3, 0.98);
+        ctx.fill();
+      } else if (mode === 'forum') {
+        ctx.font = '700 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.c2, 0.98);
+        ctx.fillText('SUSTAINED FORUM', midX, midY - 36);
+        ctx.font = '500 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.fg, 0.92);
+        ctx.fillText('Court · Regulator · SLA Audit', midX, midY - 12);
+        ctx.fillStyle = rgbStr(palette.c2, 0.98);
+        ctx.fillText('Account Owed + Follow-Up ✓', midX, midY + 14);
+        ctx.fillStyle = rgbStr(palette.muted, 0.9);
+        ctx.fillText('(Valid defenses included!)', midX, midY + 36);
+
+        // Bidirectional sustained questioning loop
+        ctx.strokeStyle = rgbStr(palette.c2, 0.9);
+        ctx.lineWidth = 2.6;
+        [-14, 14].forEach((yOff, dir) => {
+          ctx.beginPath();
+          ctx.moveTo(issX + 64, midY + yOff);
+          ctx.lineTo(midX - 88, midY + yOff);
+          ctx.moveTo(midX + 88, midY + yOff);
+          ctx.lineTo(audX - 64, midY + yOff);
+          ctx.stroke();
+
+          const u = (t * 0.6 + dir * 0.5) % 1;
+          const x1 = dir === 0 ? audX - 64 : issX + 64;
+          const x2 = dir === 0 ? issX + 64 : audX - 64;
+          ctx.beginPath();
+          ctx.arc(x1 + (x2 - x1) * u, midY + yOff, 4.2, 0, Math.PI * 2);
+          ctx.fillStyle = rgbStr(palette.c2, 0.98);
+          ctx.fill();
+        });
+      } else {
+        // Amplification Asymmetry: Intense Arena Scrutiny above + Blocked Forum Gate below!
+        ctx.font = '700 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.error, 0.98);
+        ctx.fillText('AMPLIFICATION ASYMMETRY', midX, midY - 36);
+        ctx.font = '600 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.c4, 0.96);
+        ctx.fillText('↑ High Public Scrutiny', midX, midY - 10);
+        ctx.fillStyle = rgbStr(palette.error, 0.96);
+        ctx.fillText('✗ Obstacle Blocks Demand', midX, midY + 14);
+        ctx.font = '500 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.muted, 0.92);
+        ctx.fillText('(Custody / Exposure / Rules)', midX, midY + 36);
+
+        // Blocked red wall before Audience
+        const wallX = (midX + 88 + audX - 64) / 2;
+        ctx.strokeStyle = rgbStr(palette.error, 0.95);
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(wallX, midY - 36);
+        ctx.lineTo(wallX, midY + 36);
+        ctx.stroke();
+      }
+
+      const banners = {
+        arena: 'Table 2 · Evaluative Arena: Technical Scrutiny Alone Confers No Right to an Issuer Account',
+        channel: 'Table 2 · Account-Demand Channel: Specific Request Sent, Yet No Continuing Questioning Right',
+        forum: 'Table 2 · Sustained Forum (Bovens 2007): Recognized Authority + Continuing Follow-Up Route ✓',
+        asymmetry: 'Amplification Asymmetry: Heightened Arena Scrutiny Co-Occurs with Concrete Obstacle to Demand!'
+      };
+      drawBadge(cw * 0.5, 25, banners[mode], hubCol, 0.2, hubConcept);
+      drawBadge(cw * 0.5, ch - 21, '4 Distributed Capacities Required: Technical Access + Dissemination + Forum Access + Representation', palette.primary, 0.15, 'contested-revision');
+    }
+
+    // -------------------------------------------------------------------------
+    // MODULE 2: TABLE 1 — DESIGNATING HYPE & SUFFICIENCY GUARDRAILS
+    // -------------------------------------------------------------------------
+    function drawMod2(t) {
+      const c = state.hypeChecks;
+      const hypeConfirmed = c.linkedFuture && c.reinforcement && c.trajectory;
+      const netCx = cw * 0.29;
+      const midY = ch * 0.53;
+      const rad = Math.min(82, ch * 0.23);
+
+      // Left: Endorsement Network (Cross-Actor Reinforcement Chain vs. Hub-and-Spoke Syndication)
+      registerConceptZone(netCx, midY, rad + 22, c.reinforcement ? 'collective-amplification' : 'hype', true);
+
+      const nodes = [];
+      for (let i = 0; i < 5; i++) {
+        const a = (i * Math.PI * 2) / 5 - Math.PI / 2;
+        nodes.push({ x: netCx + Math.cos(a) * rad * 1.12, y: midY + Math.sin(a) * rad, label: `A${i + 1}` });
+      }
+
+      // Central Focal Claim
+      ctx.beginPath();
+      ctx.arc(netCx, midY, 22, 0, Math.PI * 2);
+      ctx.fillStyle = rgbStr(palette.card, 0.96);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(c.linkedFuture ? palette.c1 : palette.muted, 0.92);
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.font = '700 12px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = rgbStr(palette.fg, 0.95);
+      ctx.fillText('Claim', netCx, midY + 4);
+
+      // Spokes (Syndication / Broadcast)
+      nodes.forEach((n, idx) => {
+        ctx.beginPath();
+        ctx.moveTo(netCx, midY);
+        ctx.lineTo(n.x, n.y);
+        ctx.strokeStyle = rgbStr(palette.border, 0.65);
+        ctx.lineWidth = 1.4;
+        if (!c.reinforcement) ctx.setLineDash([4, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Cross-actor endorsement chain (only if c.reinforcement === true!)
+        if (c.reinforcement) {
+          const next = nodes[(idx + 1) % 5];
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(next.x, next.y);
+          ctx.strokeStyle = rgbStr(palette.c2, 0.88);
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          const u = (t * 0.7 + idx * 0.2) % 1;
+          ctx.beginPath();
+          ctx.arc(n.x + (next.x - n.x) * u, n.y + (next.y - n.y) * u, 4, 0, Math.PI * 2);
+          ctx.fillStyle = rgbStr(palette.c2, 0.98);
+          ctx.fill();
+        }
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 16, 0, Math.PI * 2);
+        ctx.fillStyle = rgbStr(palette.card, 0.96);
+        ctx.fill();
+        ctx.strokeStyle = rgbStr(c.reinforcement ? palette.c2 : palette.warning, 0.9);
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.font = '600 12px ui-monospace, monospace';
+        ctx.fillStyle = rgbStr(palette.fg, 0.92);
+        ctx.fillText(n.label, n.x, n.y + 4);
+      });
+
+      ctx.font = '600 12px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(c.reinforcement ? palette.c2 : palette.warning, 0.96);
+      ctx.fillText(
+        c.reinforcement ? 'Cross-Actor Endorsement Feedback ✓' : 'Broadcast / Syndication Only (No Feedback!)',
+        netCx,
+        midY + rad + 34
+      );
+
+      // Right: Trajectory & Table 1 Sufficiency Checklist Card
+      const rx = cw * 0.56;
+      const rw = Math.min(310, cw - rx - 24);
+      const ry = midY - 102;
+      const rh = 204;
+
+      registerConceptZone(rx + rw / 2, midY, 88, 'sufficiency-vs-necessity', true);
+      roundRectPath(rx, ry, rw, rh, 12);
+      ctx.fillStyle = rgbStr(palette.card, 0.96);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(hypeConfirmed ? palette.c2 : palette.warning, 0.9);
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.font = '700 12px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.fg, 0.96);
+      ctx.fillText('Table 1 · Sufficiency Audit:', rx + 16, ry + 26);
+
+      const rows = [
+        { ok: c.linkedFuture, text: 'Linked Unsettled Future' },
+        { ok: c.reinforcement, text: 'Cross-Actor Reinforcement' },
+        { ok: c.trajectory, text: 'Escalating Trajectory' }
+      ];
+      rows.forEach((r, i) => {
+        const y = ry + 54 + i * 28;
+        ctx.font = '600 12px ui-monospace, monospace';
+        ctx.fillStyle = rgbStr(r.ok ? palette.c2 : palette.error, 0.98);
+        ctx.fillText(r.ok ? '✓' : '✗', rx + 16, y);
+        ctx.font = '500 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.fg, 0.94);
+        ctx.fillText(r.text, rx + 34, y);
+      });
+
+      ctx.beginPath();
+      ctx.moveTo(rx + 16, ry + 136);
+      ctx.lineTo(rx + rw - 16, ry + 136);
+      ctx.strokeStyle = rgbStr(palette.border, 0.7);
+      ctx.stroke();
+
+      ctx.font = '600 12px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(c.mediator ? palette.c1 : palette.muted, 0.96);
+      ctx.fillText(`Mediator (Anticipated Commit.): ${c.mediator ? 'Observed' : 'Unmeasured'}`, rx + 16, ry + 160);
+      ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillStyle = rgbStr(hypeConfirmed ? palette.c2 : palette.warning, 0.98);
+      ctx.fillText(`Verdict: ${hypeConfirmed ? 'HYPE CONFIRMED ✓' : 'HYPE UNCONFIRMED'}`, rx + 16, ry + 184);
+
+      drawBadge(
+        cw * 0.5,
+        25,
+        hypeConfirmed
+          ? 'Table 1 Satisfied: Linked Future + Cross-Actor Endorsement Feedback + Escalating Trajectory!'
+          : 'Why Tesla & OpenAI Leave Hype UNCONFIRMED (§4.2): Missing Endorsement-Feedback Chains!',
+        hypeConfirmed ? palette.c2 : palette.warning,
+        0.2,
+        'hype'
+      );
+      drawBadge(cw * 0.5, ch - 21, 'Epistemic Rule: Wikimedia Attention Peaks & Stated Rationales Do NOT Prove Reinforcement!', palette.primary, 0.15, 'anticipated-commitments');
+    }
+
+    // -------------------------------------------------------------------------
+    // MODULE 3: FIGURE 1 — P1, P4, TRANSLATION (P2a) & OBJECTS OF JUDGMENT (P2b)
+    // -------------------------------------------------------------------------
+    function drawMod3(t) {
+      const topY = 82;
+      const botY = ch * 0.64;
+
+      // Top Row (Panel A): Anticipated Commitments -> P1 (Purpose) & P4 (Discretionary Uptake)
+      const p1X = cw * 0.22;
+      const medX = cw * 0.50;
+      const p4X = cw * 0.78;
+
+      registerConceptZone(medX, topY, 54, 'anticipated-commitments', true);
+      roundRectPath(medX - 78, topY - 22, 156, 44, 10);
+      ctx.fillStyle = rgbStr(palette.card, 0.96);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(palette.primary, 0.9);
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.font = '700 12px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.fg, 0.96);
+      ctx.fillText('Anticipated Commitments', medX, topY - 4);
+      ctx.font = '500 12px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.muted, 0.95);
+      ctx.fillText('Adoption · Funding · Reliance', medX, topY + 12);
+
+      [
+        { x: p1X, title: 'P1: Inquiry Purpose', sub: 'Result–Promise Fit', cid: 'prop-1', col: palette.c1 },
+        { x: p4X, title: 'P4: Discretionary Uptake', sub: 'Within Mandate', cid: 'intermediary-uptake', col: palette.c4 }
+      ].forEach(box => {
+        registerConceptZone(box.x, topY, 52, box.cid, true);
+        roundRectPath(box.x - 74, topY - 22, 148, 44, 10);
+        ctx.fillStyle = rgbStr(palette.card, 0.96);
+        ctx.fill();
+        ctx.strokeStyle = rgbStr(box.col, 0.9);
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.font = '700 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(box.col, 0.98);
+        ctx.fillText(box.title, box.x, topY - 4);
+        ctx.font = '500 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.muted, 0.95);
+        ctx.fillText(box.sub, box.x, topY + 12);
+
+        ctx.beginPath();
+        ctx.moveTo(medX + (box.x < medX ? -78 : 78), topY);
+        ctx.lineTo(box.x + (box.x < medX ? 74 : -74), topY);
+        ctx.strokeStyle = rgbStr(box.col, 0.8);
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+
+      // Bottom Left (P2a): Evaluative Translation 4-Part Assembler
+      const leftCx = cw * 0.31;
+      registerConceptZone(leftCx, botY, 82, 'evaluative-translation', true);
+      roundRectPath(leftCx - 138, botY - 76, 276, 152, 12);
+      ctx.fillStyle = rgbStr(palette.card, 0.96);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(state.p2Translated ? palette.c2 : palette.warning, 0.92);
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      const qualLabels = {
+        colocated: 'Caveat: Co-Located',
+        displaced: 'Caveat: Displaced Press',
+        inplace: 'Caveat: Unflagged Edit!'
+      };
+      const parts = [
+        { label: 'Finding', dx: -68, dy: -32 },
+        { label: 'Dated Claim', dx: 68, dy: -32 },
+        { label: qualLabels[state.qualMode], dx: -68, dy: 32 },
+        { label: 'Obligation', dx: 68, dy: 32 }
+      ];
+
+      if (state.p2Translated) {
+        // Explicit Translation Hub Lines
+        parts.forEach(pt => {
+          ctx.beginPath();
+          ctx.moveTo(leftCx, botY);
+          ctx.lineTo(leftCx + pt.dx, botY + pt.dy);
+          ctx.strokeStyle = rgbStr(palette.c2, 0.85);
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+        });
+        ctx.beginPath();
+        ctx.arc(leftCx, botY, 12, 0, Math.PI * 2);
+        ctx.fillStyle = rgbStr(palette.c2, 0.95);
+        ctx.fill();
+      }
+
+      parts.forEach(pt => {
+        roundRectPath(leftCx + pt.dx - 58, botY + pt.dy - 15, 116, 30, 8);
+        ctx.fillStyle = rgbStr(palette.content, 0.96);
+        ctx.fill();
+        ctx.strokeStyle = rgbStr(state.p2Translated ? palette.c2 : palette.border, 0.85);
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.font = '600 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.fg, 0.95);
+        ctx.fillText(pt.label, leftCx + pt.dx, botY + pt.dy + 1);
+      });
+
+      // Bottom Right (P2b): Objects of Judgment Persistence (Same Audience!)
+      const rightCx = cw * 0.74;
+      const demandPersists = !state.p2bCapImproved || state.p2bBasis !== 'performance';
+      registerConceptZone(rightCx, botY, 82, 'capability-scope-conduct', true);
+      roundRectPath(rightCx - 126, botY - 76, 252, 152, 12);
+      ctx.fillStyle = rgbStr(palette.card, 0.96);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(demandPersists ? palette.c3 : palette.c2, 0.92);
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      ctx.font = '700 12px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.fg, 0.96);
+      ctx.fillText('P2b · Same-Audience Demand', rightCx, botY - 50);
+
+      ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillStyle = rgbStr(palette.c1, 0.96);
+      ctx.fillText(`Basis: ${state.p2bBasis.toUpperCase()}`, rightCx, botY - 24);
+      ctx.fillStyle = rgbStr(state.p2bCapImproved ? palette.c2 : palette.muted, 0.95);
+      ctx.fillText(state.p2bCapImproved ? 'Capability Update: +FAVORABLE' : 'Capability Update: None Yet', rightCx, botY + 2);
+
+      roundRectPath(rightCx - 98, botY + 24, 196, 32, 8);
+      ctx.fillStyle = rgbStr(demandPersists ? palette.warning : palette.c2, 0.18);
+      ctx.fill();
+      ctx.font = '700 12px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(demandPersists ? palette.warning : palette.c2, 0.98);
+      ctx.fillText(
+        demandPersists
+          ? (state.p2bCapImproved ? 'Demand PERSISTS (Unaddressed!)' : 'Historical Demand Active')
+          : 'Demand Resolved by Capability ✓',
+        rightCx,
+        botY + 41
+      );
+
+      drawBadge(
+        cw * 0.5,
+        25,
+        state.p2Translated
+          ? 'P2a Explicit Translation Joined + P2b Separates Capability, Scope & Conduct!'
+          : 'Fragmented Evidence: Without Explicit 4-Part Translation (P2a), Who Owes What Stays Unclear',
+        state.p2Translated ? palette.c2 : palette.warning,
+        0.2,
+        'evaluative-translation'
+      );
+      drawBadge(cw * 0.5, ch - 21, 'Method Guardrail: P2b Tracks the SAME Audience Over Time (Never Mix Actor A Praise + Actor B Critique!)', palette.primary, 0.15, 'capability-scope-conduct');
+    }
+
+    // -------------------------------------------------------------------------
+    // MODULE 4: PROPOSITION 3 — DIGITAL CUSTODY SPLIT (RECOVERABILITY VS. EXPOSURE)
+    // -------------------------------------------------------------------------
+    function drawMod4(t) {
+      const leftX = cw * 0.24;
+      const gateX = cw * 0.74;
+      const topLaneY = ch * 0.36;
+      const botLaneY = ch * 0.68;
+
+      const recOk = state.custodyIndependent;
+      const expOk = state.exposureLinked;
+      const reqExp = state.collectiveRule;
+      const admitted = recOk && (!reqExp || expOk);
+
+      // Lane 1 (Top-Left): Version Recoverability [P3(i)-(ii)]
+      registerConceptZone(leftX, topLaneY, 68, 'version-recoverability', true);
+      roundRectPath(leftX - 118, topLaneY - 40, 236, 80, 12);
+      ctx.fillStyle = rgbStr(palette.card, 0.96);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(recOk ? palette.c2 : palette.error, 0.92);
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.font = '700 12px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.fg, 0.96);
+      ctx.fillText('1. Version Recoverability [P3(i)]', leftX, topLaneY - 16);
+      ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillStyle = rgbStr(recOk ? palette.c2 : palette.error, 0.96);
+      ctx.fillText(recOk ? 'Wayback / Git Fork: RECOVERED ✓' : 'Issuer-Only Edit: OVERWRITTEN ✗', leftX, topLaneY + 6);
+      ctx.font = '500 12px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.muted, 0.95);
+      ctx.fillText('("What did the page display?")', leftX, topLaneY + 25);
+
+      // Lane 2 (Bottom-Left): Audience-Exposure Linkage [P3(iii)]
+      registerConceptZone(leftX, botLaneY, 68, 'audience-exposure', true);
+      roundRectPath(leftX - 118, botLaneY - 40, 236, 80, 12);
+      ctx.fillStyle = rgbStr(palette.card, 0.96);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(expOk ? palette.c2 : palette.warning, 0.92);
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      ctx.font = '700 12px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.fg, 0.96);
+      ctx.fillText('2. Audience-Exposure Log [P3(iii)]', leftX, botLaneY - 16);
+      ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillStyle = rgbStr(expOk ? palette.c2 : palette.error, 0.96);
+      ctx.fillText(expOk ? 'Encounter Linked to Buyers ✓' : 'Receipt Only: EXPOSURE MISSING ✗', leftX, botLaneY + 6);
+      ctx.font = '500 12px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.muted, 0.95);
+      ctx.fillText('("Who actually saw that page?")', leftX, botLaneY + 25);
+
+      // Right Gate: Forum Admission under Governing Rules
+      const midY = (topLaneY + botLaneY) / 2;
+      registerConceptZone(gateX, midY, 82, 'forum-admission', true);
+      roundRectPath(gateX - 108, midY - 82, 216, 164, 14);
+      ctx.fillStyle = rgbStr(palette.card, 0.97);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(admitted ? palette.c2 : palette.error, 0.95);
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+
+      ctx.font = '700 13px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.fg, 0.96);
+      ctx.fillText('FORUM ADMISSION GATE', gateX, midY - 52);
+      ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillStyle = rgbStr(palette.c1, 0.96);
+      ctx.fillText(reqExp ? 'Rule 23(b)(3) Class Gate' : 'DMV / Individual Mandate', gateX, midY - 26);
+
+      roundRectPath(gateX - 88, midY - 4, 176, 36, 9);
+      ctx.fillStyle = rgbStr(admitted ? palette.c2 : palette.error, 0.18);
+      ctx.fill();
+      ctx.font = '700 13px ui-monospace, monospace';
+      ctx.fillStyle = rgbStr(admitted ? palette.c2 : palette.error, 0.98);
+      ctx.fillText(admitted ? 'ADMITTED ✓' : 'BLOCKED / VACATED ✗', gateX, midY + 15);
+
+      ctx.font = '500 12px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.muted, 0.95);
+      ctx.fillText(
+        admitted
+          ? 'Sustained Questioning Proceeds'
+          : (!recOk ? 'Prior wording unrecovered' : 'Class exposure unproved!'),
+        gateX,
+        midY + 54
+      );
+
+      // Connectors from both lanes into Forum Gate
+      [
+        { y: topLaneY, ok: recOk },
+        { y: botLaneY, ok: !reqExp || expOk }
+      ].forEach((ln, idx) => {
+        ctx.beginPath();
+        ctx.moveTo(leftX + 118, ln.y);
+        ctx.lineTo(gateX - 108, midY + (idx === 0 ? -28 : 28));
+        ctx.strokeStyle = rgbStr(ln.ok ? palette.c2 : palette.error, 0.85);
+        ctx.lineWidth = 2.4;
+        if (!ln.ok) ctx.setLineDash([5, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (ln.ok) {
+          const u = (t * 0.65 + idx * 0.4) % 1;
+          const px = (leftX + 118) + (gateX - 108 - (leftX + 118)) * u;
+          const py = ln.y + (midY + (idx === 0 ? -28 : 28) - ln.y) * u;
+          ctx.beginPath();
+          ctx.arc(px, py, 4, 0, Math.PI * 2);
+          ctx.fillStyle = rgbStr(palette.c2, 0.98);
+          ctx.fill();
+        }
+      });
+
+      drawBadge(
+        cw * 0.5,
+        25,
+        admitted
+          ? 'Evidentiary Requirements Met Under Forum Rules → Sustained Questioning Enabled ✓'
+          : 'Preserving a Claim ≠ Documenting Its Audience: Recoverability Alone Cannot Pass Exposure Gate!',
+        admitted ? palette.c2 : palette.warning,
+        0.2,
+        'digital-custody'
+      );
+      drawBadge(cw * 0.5, ch - 21, 'Click stage to toggle Audience-Exposure Log or test Statutory Mandate on the right', palette.primary, 0.15, 'audience-exposure');
+    }
+
+    // -------------------------------------------------------------------------
+    // MODULE 5: TESLA DOCUMENTARY TRACE (PURCHASER LITIGATION VS. CHRONOLOGY VS. DMV)
+    // -------------------------------------------------------------------------
+    function drawMod5(t) {
+      const midY = ch * 0.53;
+
+      if (state.teslaView === 'purchaser') {
+        const steps = [
+          { date: '19 Oct 2016', title: 'HW Assurance', sub: '$3k–$15k FSD', col: palette.c1, cid: 'tesla-trace' },
+          { date: '29 Jan 2025', title: 'Q4 Call Account', sub: 'HW3 Upgrade Needed', col: palette.c3, cid: 'substantive-account' },
+          { date: '18 Aug 2025', title: 'N.D. Cal. Cert', sub: 'Procedural Class', col: palette.c2, cid: 'evaluative-translation' },
+          { date: '16 Oct 2026', title: '9th Cir. Vacatur', sub: 'Exposure Unproved!', col: palette.error, cid: 'audience-exposure' }
+        ];
+
+        const startX = Math.max(76, cw * 0.14);
+        const endX = Math.min(cw - 76, cw * 0.86);
+
+        ctx.beginPath();
+        ctx.moveTo(startX, midY);
+        ctx.lineTo(endX, midY);
+        ctx.strokeStyle = rgbStr(palette.border, 0.9);
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        steps.forEach((st, i) => {
+          const sx = startX + (i / 3) * (endX - startX);
+          registerConceptZone(sx, midY, 54, st.cid, true);
+          roundRectPath(sx - 66, midY - 54, 132, 108, 12);
+          ctx.fillStyle = rgbStr(palette.card, 0.97);
+          ctx.fill();
+          ctx.strokeStyle = rgbStr(st.col, 0.95);
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.font = '700 12px ui-monospace, monospace';
+          ctx.fillStyle = rgbStr(st.col, 0.98);
+          ctx.fillText(st.date, sx, midY - 28);
+          ctx.font = '700 12px system-ui, sans-serif';
+          ctx.fillStyle = rgbStr(palette.fg, 0.96);
+          ctx.fillText(st.title, sx, midY);
+          ctx.font = '500 12px system-ui, sans-serif';
+          ctx.fillStyle = rgbStr(palette.muted, 0.95);
+          ctx.fillText(st.sub, sx, midY + 24);
+        });
+
+        drawBadge(cw * 0.5, 25, 'LoSavio v. Tesla (16 Oct 2026): Buyers Could Order FSD Without Visiting /autopilot → Classes Vacated!', palette.warning, 0.2, 'audience-exposure');
+        drawBadge(cw * 0.5, ch - 21, 'Procedural Distinction: Vacatur Did NOT Decide Hardware Falsity or End Individual Suits!', palette.primary, 0.15, 'forum-admission');
+        return;
+      }
+
+      if (state.teslaView === 'chronology') {
+        // Two-Lane Provenance Discrepancy: Court Order Window vs. Wayback Captures
+        const lx = Math.max(40, cw * 0.09);
+        const rx = Math.min(cw - 40, cw * 0.91);
+        const w = rx - lx;
+        const y1 = ch * 0.38;
+        const y2 = ch * 0.68;
+
+        registerConceptZone(cw * 0.5, midY, 120, 'qualification-placement', true);
+
+        // Lane 1: District Court Certification Order Assumption
+        roundRectPath(lx, y1 - 30, w * 0.82, 56, 10);
+        ctx.fillStyle = rgbStr(palette.c1, 0.16);
+        ctx.fill();
+        ctx.strokeStyle = rgbStr(palette.c1, 0.9);
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.textAlign = 'left';
+        ctx.font = '700 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.fg, 0.96);
+        ctx.fillText('District Court Order Chronology: Treated 2016 Assurance as Continuous (Oct 2016 – Aug 2024)', lx + 14, y1 - 8);
+        ctx.font = '500 12px ui-monospace, monospace';
+        ctx.fillStyle = rgbStr(palette.c1, 0.95);
+        ctx.fillText('Closed class window at Aug 2024 removal date', lx + 14, y1 + 12);
+
+        // Lane 2: Inspected US Autopilot Wayback Captures
+        roundRectPath(lx, y2 - 30, w * 0.34, 56, 10);
+        ctx.fillStyle = rgbStr(palette.c2, 0.16);
+        ctx.fill();
+        ctx.strokeStyle = rgbStr(palette.c2, 0.9);
+        ctx.stroke();
+        ctx.font = '700 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.fg, 0.96);
+        ctx.fillText('2016 Headline', lx + 12, y2 - 8);
+        ctx.font = '500 12px ui-monospace, monospace';
+        ctx.fillStyle = rgbStr(palette.c2, 0.95);
+        ctx.fillText('Thru 3 Feb 2019', lx + 12, y2 + 12);
+
+        roundRectPath(lx + w * 0.36, y2 - 30, w * 0.64, 56, 10);
+        ctx.fillStyle = rgbStr(palette.warning, 0.18);
+        ctx.fill();
+        ctx.strokeStyle = rgbStr(palette.warning, 0.95);
+        ctx.stroke();
+        ctx.font = '700 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.fg, 0.96);
+        ctx.fillText('6 Mar 2019 Unflagged Edit: Supervision Caveat + "Almost All"', lx + w * 0.36 + 12, y2 - 8);
+        ctx.font = '500 12px ui-monospace, monospace';
+        ctx.fillStyle = rgbStr(palette.warning, 0.96);
+        ctx.fillText('Remained live into 1 Dec 2024 (Unresolved discrepancy!)', lx + w * 0.36 + 12, y2 + 12);
+
+        drawBadge(cw * 0.5, 25, 'Competing Version Chronologies: Web Archives Enable Scrutiny Yet Leave Provenance Puzzles!', palette.warning, 0.2, 'version-recoverability');
+        drawBadge(cw * 0.5, ch - 21, 'Event Dates, Version Dates & Archive Capture Dates Must Be Tracked Separately (§4.3)', palette.primary, 0.15, 'qualification-placement');
+        return;
+      }
+
+      // 3. Separate CA DMV Regulatory Track vs. Purchaser Hardware Claim
+      const leftCx = cw * 0.28;
+      const rightCx = cw * 0.72;
+      registerConceptZone(leftCx, midY, 82, 'sustained-forum', true);
+      registerConceptZone(rightCx, midY, 82, 'tesla-trace', true);
+
+      [
+        {
+          cx: leftCx,
+          title: 'CA DMV Regulatory Track',
+          r1: 'Target: Ongoing Marketing Labels',
+          r2: '("FSD Capability" & "Autopilot")',
+          r3: 'Outcome: Renamed "FSD (Supervised)"',
+          r4: '& Dropped "Autopilot" (Feb 2026)',
+          col: palette.c2
+        },
+        {
+          cx: rightCx,
+          title: 'Purchaser Hardware Track',
+          r1: 'Target: 2016 Factory Hardware Claim',
+          r2: '(Retrospective Buyer Undertakings)',
+          r3: 'Outcome: No DMV Restitution;',
+          r4: 'Hardware Merits Still Unadjudicated!',
+          col: palette.c3
+        }
+      ].forEach(card => {
+        roundRectPath(card.cx - 134, midY - 78, 268, 156, 12);
+        ctx.fillStyle = rgbStr(palette.card, 0.96);
+        ctx.fill();
+        ctx.strokeStyle = rgbStr(card.col, 0.92);
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.font = '700 13px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(card.col, 0.98);
+        ctx.fillText(card.title, card.cx, midY - 48);
+        ctx.font = '600 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.fg, 0.95);
+        ctx.fillText(card.r1, card.cx, midY - 18);
+        ctx.font = '500 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.muted, 0.95);
+        ctx.fillText(card.r2, card.cx, midY + 2);
+        ctx.font = '600 12px ui-monospace, monospace';
+        ctx.fillStyle = rgbStr(card.col, 0.96);
+        ctx.fillText(card.r3, card.cx, midY + 32);
+        ctx.fillText(card.r4, card.cx, midY + 50);
+      });
+
+      drawBadge(cw * 0.5, 25, 'Different Representations & Obligations: Prospective Marketing Rename ≠ Retrospective Hardware Settlement!', palette.c2, 0.2, 'tesla-trace');
+      drawBadge(cw * 0.5, ch - 21, 'DMV Acted Under Standing Statutory Authority Over Licensed Vehicle Advertising', palette.primary, 0.15, 'sustained-forum');
+    }
+
+    // -------------------------------------------------------------------------
+    // MODULE 6: OPENAI NAVIER-STOKES & 4 AI-MATH CUSTODY CONTRASTS
+    // -------------------------------------------------------------------------
+    function drawMod6(t) {
+      const midY = ch * 0.53;
+
+      if (state.openaiView === 'navier') {
+        // 8 Sept 2026 Post + 3 Evaluation Streams + Journalist Channels
+        const srcX = Math.max(82, cw * 0.16);
+        const audX = cw * 0.50;
+        const outX = Math.min(cw - 86, cw * 0.83);
+
+        registerConceptZone(srcX, midY, 58, 'openai-trace', true);
+        roundRectPath(srcX - 68, midY - 58, 136, 116, 12);
+        ctx.fillStyle = rgbStr(palette.card, 0.96);
+        ctx.fill();
+        ctx.strokeStyle = rgbStr(palette.c1, 0.92);
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.font = '700 12px ui-monospace, monospace';
+        ctx.fillStyle = rgbStr(palette.c1, 0.98);
+        ctx.fillText('8 Sept 2026', srcX, midY - 32);
+        ctx.font = '700 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.fg, 0.96);
+        ctx.fillText('Navier–Stokes', srcX, midY - 10);
+        ctx.font = '500 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.muted, 0.95);
+        ctx.fillText('166p + Lean Code', srcX, midY + 12);
+        ctx.fillText('(Prize Disclaimed)', srcX, midY + 30);
+
+        const streams = [
+          { y: midY - 68, title: 'Lean–Prose Audit (Bastounis)', sub: 'Mismatch ≠ Prose False', col: palette.c4, cid: 'prop-1' },
+          { y: midY, title: 'Scope Audit (Engineered Force)', sub: 'Valid Clay Rule, Narrower Physics', col: palette.c2, cid: 'capability-scope-conduct' },
+          { y: midY + 68, title: 'Codex Provenance (Buckmaster)', sub: '3–7 Sept Channel + Data Custody', col: palette.warning, cid: 'account-channel' }
+        ];
+
+        streams.forEach((st, idx) => {
+          registerConceptZone(audX, st.y, 48, st.cid, true);
+          roundRectPath(audX - 96, st.y - 24, 192, 48, 10);
+          ctx.fillStyle = rgbStr(palette.card, 0.96);
+          ctx.fill();
+          ctx.strokeStyle = rgbStr(st.col, 0.9);
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.font = '700 12px system-ui, sans-serif';
+          ctx.fillStyle = rgbStr(palette.fg, 0.96);
+          ctx.fillText(st.title, audX, st.y - 6);
+          ctx.font = '500 12px system-ui, sans-serif';
+          ctx.fillStyle = rgbStr(st.col, 0.96);
+          ctx.fillText(st.sub, audX, st.y + 12);
+
+          ctx.beginPath();
+          ctx.moveTo(srcX + 68, midY);
+          ctx.lineTo(audX - 96, st.y);
+          ctx.moveTo(audX + 96, st.y);
+          ctx.lineTo(outX - 72, midY);
+          ctx.strokeStyle = rgbStr(st.col, 0.55);
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+
+          const u = (t * 0.55 + idx * 0.3) % 1;
+          ctx.beginPath();
+          ctx.arc((audX + 96) + (outX - 72 - (audX + 96)) * u, st.y + (midY - st.y) * u, 3.8, 0, Math.PI * 2);
+          ctx.fillStyle = rgbStr(st.col, 0.95);
+          ctx.fill();
+        });
+
+        registerConceptZone(outX, midY, 58, 'evaluative-arena', true);
+        roundRectPath(outX - 72, midY - 58, 144, 116, 12);
+        ctx.fillStyle = rgbStr(palette.card, 0.96);
+        ctx.fill();
+        ctx.strokeStyle = rgbStr(palette.c3, 0.92);
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+        ctx.font = '700 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.c3, 0.98);
+        ctx.fillText('Press Channels', outX, midY - 28);
+        ctx.font = '500 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.fg, 0.94);
+        ctx.fillText('8, 13, 22 Oct Replies', outX, midY - 6);
+        ctx.fillStyle = rgbStr(palette.muted, 0.95);
+        ctx.fillText('Post Body Unchanged;', outX, midY + 16);
+        ctx.fillText('Clay 2-Yr Unstarted', outX, midY + 34);
+
+        drawBadge(cw * 0.5, 25, 'Navier–Stokes 9-Week Trace: Audits Tied to Anticipated Reliance; Accounts Traveled via Press!', palette.c1, 0.2, 'openai-trace');
+        drawBadge(cw * 0.5, ch - 21, 'Absence of Formal Proceeding in 9 Weeks Reflects Clay\'s 2-Year Clock & Channel Structure (§5.4)', palette.primary, 0.15, 'sustained-forum');
+        return;
+      }
+
+      if (state.openaiView === 'octmath') {
+        // Oct 6 722-Manuscript Release: PR Lock -> Shift to Independent Community Custody -> Oct 26 Repair
+        const xs = [cw * 0.18, cw * 0.50, cw * 0.82];
+        const boxes = [
+          { date: '6–12 Oct 2026', title: 'openai/math Repo', l1: '722 Papers; Sign Errors', l2: '12 Oct: PRs Auto-Locked!', col: palette.error, cid: 'digital-custody' },
+          { date: '16 & 24 Oct 2026', title: 'Community Custody', l1: 'Lattice24 Audit Repo', l2: '+ oai-math-revised Hub', col: palette.c2, cid: 'version-recoverability' },
+          { date: '26 Oct 2026', title: 'Documentary Repair', l1: 'Dim-6 MUB Code & Files', l2: 'Restored in Repo Log ✓', col: palette.c1, cid: 'substantive-account' }
+        ];
+
+        boxes.forEach((b, i) => {
+          registerConceptZone(xs[i], midY, 68, b.cid, true);
+          roundRectPath(xs[i] - 92, midY - 62, 184, 124, 12);
+          ctx.fillStyle = rgbStr(palette.card, 0.96);
+          ctx.fill();
+          ctx.strokeStyle = rgbStr(b.col, 0.92);
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.font = '700 12px ui-monospace, monospace';
+          ctx.fillStyle = rgbStr(b.col, 0.98);
+          ctx.fillText(b.date, xs[i], midY - 36);
+          ctx.font = '700 13px system-ui, sans-serif';
+          ctx.fillStyle = rgbStr(palette.fg, 0.96);
+          ctx.fillText(b.title, xs[i], midY - 12);
+          ctx.font = '500 12px system-ui, sans-serif';
+          ctx.fillStyle = rgbStr(palette.muted, 0.95);
+          ctx.fillText(b.l1, xs[i], midY + 14);
+          ctx.fillStyle = rgbStr(b.col, 0.96);
+          ctx.fillText(b.l2, xs[i], midY + 34);
+
+          if (i < 2) {
+            ctx.beginPath();
+            ctx.moveTo(xs[i] + 92, midY);
+            ctx.lineTo(xs[i + 1] - 92, midY);
+            ctx.strokeStyle = rgbStr(palette.c2, 0.85);
+            ctx.lineWidth = 2.4;
+            ctx.stroke();
+          }
+        });
+
+        drawBadge(cw * 0.5, 25, 'Channel Routing Shift (§5.5): Locking Issuer PRs Moved Scrutiny into Independent Community Custody!', palette.c2, 0.2, 'digital-custody');
+        drawBadge(cw * 0.5, ch - 21, 'Method Caution: Temporal Succession Shows Coinciding Repair, Not Standalone Causal Proof (Table 6)', palette.primary, 0.15, 'openai-trace');
+        return;
+      }
+
+      // 3 & 4. Quantum Yang–Mills Committee vs. DeepMind AlphaProof Co-Located Caveats
+      const isYM = state.openaiView === 'yangmills';
+      registerConceptZone(cw * 0.5, midY, 120, 'alphaproof-yangmills', true);
+      roundRectPath(cw * 0.14, midY - 82, cw * 0.72, 164, 14);
+      ctx.fillStyle = rgbStr(palette.card, 0.97);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(palette.c2, 0.95);
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.font = '700 14px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.c2, 0.98);
+      ctx.fillText(
+        isYM
+          ? 'Quantum Yang–Mills: Pre-Release Independent Shepherding Committee (10 Nov 2026)'
+          : 'Google DeepMind AlphaProof & AlphaGeometry 2: Co-Located Launch Disclosures (25 July 2024)',
+        cw * 0.5,
+        midY - 46
+      );
+
+      ctx.font = '600 12px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.fg, 0.95);
+      ctx.fillText(
+        isYM
+          ? 'Validated Result: Continuum Construction (Lean Code Dated 28 Oct 2026) ✓'
+          : 'Headline Result: Silver-Medal-Equivalent IMO Problem Performance ✓',
+        cw * 0.5,
+        midY - 12
+      );
+
+      roundRectPath(cw * 0.20, midY + 10, cw * 0.60, 52, 10);
+      ctx.fillStyle = rgbStr(palette.c1, 0.15);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(palette.c1, 0.85);
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillStyle = rgbStr(palette.c1, 0.98);
+      ctx.fillText(
+        isYM
+          ? 'Embedded Scope Boundary: Infinite-Volume Uniqueness & Mass Gap UNPROVED!'
+          : 'Co-Located Caveats: Manual Problem Translation · Multi-Day Compute · Expert Grading',
+        cw * 0.5,
+        midY + 37
+      );
+
+      drawBadge(
+        cw * 0.5,
+        25,
+        isYM
+          ? 'Pre-Release Committee Custody: Embeds Scope Translation BEFORE Headlines Detach Assumptions!'
+          : 'Co-Located Qualification Design: Caveats Travel Inside the Primary Launch Record Itself!',
+        palette.c2,
+        0.2,
+        'alphaproof-yangmills'
+      );
+      drawBadge(cw * 0.5, ch - 21, 'Observable Custody Choices Ready for Prospective Comparative Study (§5.6, §6.3)', palette.primary, 0.15, 'qualification-placement');
+    }
+
+    // -------------------------------------------------------------------------
+    // MODULE 7: SECTION 6.4 — PROSPECTIVE RESEARCH DESIGN & ENTERPRISE AI TIERS
+    // -------------------------------------------------------------------------
+    function drawMod7(t) {
+      const ent = state.designTier === 'enterprise';
+      const leftCx = cw * 0.28;
+      const rightCx = cw * 0.72;
+      const midY = ch * 0.53;
+
+      // Left Card: Enterprise vs. Consumer AI Tier Contrast (Same Model Family!)
+      registerConceptZone(leftCx, midY, 86, 'prospective-design', true);
+      roundRectPath(leftCx - 134, midY - 84, 268, 168, 12);
+      ctx.fillStyle = rgbStr(palette.card, 0.97);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(ent ? palette.c2 : palette.warning, 0.95);
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.font = '700 13px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(ent ? palette.c2 : palette.warning, 0.98);
+      ctx.fillText(ent ? 'ENTERPRISE AI TIER' : 'CONSUMER AI TIER', leftCx, midY - 54);
+      ctx.font = '500 12px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.muted, 0.95);
+      ctx.fillText('(Same Frontier Model Family)', leftCx, midY - 34);
+
+      const items = ent
+        ? ['✓ Scoped Bilateral SLA Schedules', '✓ Zero-Data-Retention Clauses', '✓ Contractual Audit & Forum Rights', '✓ Logged Account Exposure']
+        : ['• Broad Public Roadmap Blog', '• Unprotected Session Custody', '• Editable Online Terms', '• Arena / Support Ticket Only'];
+
+      items.forEach((line, i) => {
+        ctx.font = '600 12px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(ent ? palette.fg : palette.warning, 0.95);
+        ctx.fillText(line, leftCx, midY - 4 + i * 22);
+      });
+
+      // Right Card: Prospective Identification & Falsifier Blueprint
+      registerConceptZone(rightCx, midY, 86, state.designPropFocus === 'P3' ? 'digital-custody' : 'prop-1', true);
+      roundRectPath(rightCx - 138, midY - 84, 276, 168, 12);
+      ctx.fillStyle = rgbStr(palette.card, 0.97);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(palette.primary, 0.9);
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      const specs = {
+        'P1-P4': {
+          head: 'Testing P1 & P4 Prospectively',
+          l1: '1. Pre-register claims at release',
+          l2: '2. Measure endorsement chains',
+          l3: '   BEFORE focal evaluation!',
+          l4: '3. Track actor agendas & mandates'
+        },
+        'P2a-P2b': {
+          head: 'Testing P2a & P2b Cleanly',
+          l1: '1. Hold info constant; vary explicit',
+          l2: '   4-part translation prior to uptake',
+          l3: '2. Follow SAME audience panel across',
+          l4: '   subsequent capability updates!'
+        },
+        'P3': {
+          head: 'Testing P3(i)–(iii) Custody',
+          l1: '1. Record archive control, PR locks',
+          l2: '   & checkout exposure logs BEFORE',
+          l3: '   any dispute emerges',
+          l4: '2. Compare admission across rules'
+        }
+      }[state.designPropFocus];
+
+      ctx.font = '700 13px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.primary, 0.98);
+      ctx.fillText(specs.head, rightCx, midY - 52);
+
+      [specs.l1, specs.l2, specs.l3, specs.l4].forEach((ln, idx) => {
+        ctx.font = '500 12px ui-monospace, monospace';
+        ctx.fillStyle = rgbStr(palette.fg, 0.94);
+        ctx.fillText(ln, rightCx, midY - 16 + idx * 22);
+      });
+
+      drawBadge(cw * 0.5, 25, 'Section 6.4 Agenda: Matched Windows + Pre-Audit Reinforcement Chains + Enterprise vs. Consumer Custody', palette.c2, 0.2, 'prospective-design');
+      drawBadge(cw * 0.5, ch - 21, 'Avoid Confounding: Distinguish Right-Censored Windows, Switching Costs & Private Settlements!', palette.primary, 0.15, 'contested-revision');
+    }
+
+    // Main Animation Loop
+    let lastTs = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      state.time += dt;
+
+      const chObj = chapters[state.chapterIndex];
+      if (chObj && !chObj.isQuiz) {
+        if (state.playing) {
+          state.beatProgress += (dt * state.speed) / state.beatDurationSec;
+          if (state.beatProgress >= 1) {
+            if (state.beatIndex < chObj.beats.length - 1) {
+              setBeat(state.beatIndex + 1, true);
+            } else {
+              const autoCh = document.getElementById('autoAdvanceChapters').checked;
+              if (autoCh && state.chapterIndex < chapters.length - 2) {
+                selectChapter(state.chapterIndex + 1, 0);
+              } else {
+                state.beatProgress = 1;
+                state.playing = false;
+                updatePlayPauseUI();
+              }
+            }
+          }
+          updateBeatSegmentFills();
+        }
+
+        ctx.clearRect(0, 0, cw, ch);
+        drawSubtleGrid();
+        hitTargets = [];
+        hoverZones = [];
+
+        if (state.chapterIndex === 0) drawMod1(state.time);
+        else if (state.chapterIndex === 1) drawMod2(state.time);
+        else if (state.chapterIndex === 2) drawMod3(state.time);
+        else if (state.chapterIndex === 3) drawMod4(state.time);
+        else if (state.chapterIndex === 4) drawMod5(state.time);
+        else if (state.chapterIndex === 5) drawMod6(state.time);
+        else if (state.chapterIndex === 6) drawMod7(state.time);
+
+        if (lastMouseCanvas.inside) {
+          let matchedZone = null;
+          for (let i = hoverZones.length - 1; i >= 0; i--) {
+            const z = hoverZones[i];
+            const dx = lastMouseCanvas.x - z.x;
+            const dy = lastMouseCanvas.y - z.y;
+            if (dx * dx + dy * dy <= z.r * z.r) {
+              matchedZone = z;
+              break;
+            }
+          }
+          if (matchedZone) {
+            showCanvasConceptCard(matchedZone);
+            const qx = Math.min(cw - 16, Math.max(16, matchedZone.x + Math.min(36, matchedZone.r * 0.68)));
+            const qy = Math.min(ch - 16, Math.max(16, matchedZone.y - Math.min(36, matchedZone.r * 0.68)));
+            ctx.beginPath();
+            ctx.arc(qx, qy, 11, 0, Math.PI * 2);
+            ctx.fillStyle = rgbStr(palette.primary, 0.95);
+            ctx.fill();
+            ctx.strokeStyle = rgbStr(palette.card, 0.95);
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.font = '700 12px ui-monospace, monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = rgbStr(palette.primaryFg, 1);
+            ctx.fillText('?', qx, qy + 0.5);
+            hitTargets.push({ x: qx, y: qy, r: 15, onClick: () => openConceptPopup(matchedZone.conceptId) });
+          } else if (!pointerInCanvasCard) {
+            hideCanvasConceptCard(false);
+          }
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    // =========================================================================
+    // 6. MODULE 8: 4-EPISODE PRACTICE LAB, 10-QUESTION QUIZ & GLOSSARY
+    // =========================================================================
+    const episodeChoices = [
+      'Sustained Forum Blocked at Collective Exposure Gate [P3(iii)] — Merits Unadjudicated',
+      'Channel Inquiries Published in an Evaluative Arena — No Invoked Forum Relationship',
+      'Issuer Routing Lock Shifting Error-Tracking to Independent Community Custody [P3(i)]',
+      'Pre-Release Independent Committee Custody Embedding Scope Translation Inside Launch'
+    ];
+
+    const episodePracticeData = [
+      {
+        title: 'Episode A — LoSavio v. Tesla Ninth Circuit Ruling (16 Oct 2026)',
+        scenario: 'Wayback captures helped reconstruct 2016 Autopilot hardware assurances and counsel linked Musk\'s Jan 2025 HW3 upgrade statement, yet buyers could order FSD without visiting /autopilot.',
+        claimFocus: 'Representation: 2016 factory hardware sufficiency for full autonomy',
+        answer: 0,
+        analysis: 'Illustrates the digital custody split [P3(iii)]: preserving what a page displayed (version recoverability) did not prove class-wide audience exposure under Rule 23(b)(3). Vacatur ended class certification procedurally without adjudicating hardware falsity or extinguishing individual claims.'
+      },
+      {
+        title: 'Episode B — Navier–Stokes Lean–Prose & Codex Provenance Reports (Oct 2026)',
+        scenario: 'New Scientist (8 Oct) and Scientific American (13, 22 Oct) report OpenAI\'s Lean–prose fix promise and denials regarding Buckmaster\'s Codex sessions while the Sept 8 blog body stays unchanged.',
+        claimFocus: 'Representations: Sept 8 proof scope & model input provenance',
+        answer: 1,
+        analysis: 'Table 2 tracks interaction, not platform: journalists used account-demand channels to obtain displaced qualifications and published them in evaluative arenas, without establishing continuing forum questioning rights.'
+      },
+      {
+        title: 'Episode C — Oct 6 Math Release, PR Auto-Lock & oai-math-revised Hub',
+        scenario: 'After Deng (8 Oct) reported support could not route uncited-overlap comparisons and OpenAI (12 Oct) auto-locked new PR threads, researchers launched Lattice24 (16 Oct) and oai-math-revised (24 Oct), followed by Oct 26 MUB file restorations.',
+        claimFocus: 'Custody & Routing: 722-manuscript repository (openai/math)',
+        answer: 2,
+        analysis: 'When issuer-hosted routing narrowed, distributed community custody preserved audits and coincided with documentary repair — even without formal forum authority (noting temporal succession alone doesn\'t prove single-cause attribution).'
+      },
+      {
+        title: 'Episode D — Quantum Yang–Mills Shepherding Assessment (10 Nov 2026)',
+        scenario: 'An independent committee of mathematical physicists requested shepherding access on 16 Oct and released an assessment alongside Oct 28 Lean code separating continuum construction from the unproved infinite-volume mass gap.',
+        claimFocus: 'Custody Choice: Pre-release scope boundary co-located with formal code',
+        answer: 3,
+        analysis: 'Contrasts post-hoc displaced press caveats with upstream committee custody: embedding evaluative scope translation directly inside the release package before headlines detach the bounded theorem from its assumptions.'
+      }
+    ];
+
+    const quizData = [
+      {
+        q: '1. Why does hype designation remain UNCONFIRMED in both the Tesla and OpenAI Navier–Stokes archives (§4.2, Table 1)?',
+        options: [
+          'Because neither technology received public attention on Wikipedia or in news media',
+          'Because confirming a hype episode requires documented cross-actor endorsement feedback chains building on prior endorsements — which neither archive establishes (attention peaks, company channels, and stated evaluator rationales alone are insufficient)',
+          'Because technological hype requires proving intentional falsity at launch',
+          'Because both technologies immediately failed all technical checks'
+        ],
+        answer: 1,
+        explain: 'Table 1 separates linked futures, attention volume, and stated anticipated commitments from cross-actor reinforcement. Without documented third-party endorsement feedback chains, hype designation stays unconfirmed in both traces.'
+      },
+      {
+        q: '2. In Table 2, a science journalist emails an issuer with specific questions about a proof, receives a reply, and publishes it in a magazine article. How does the framework classify this?',
+        options: [
+          'The magazine automatically becomes a sustained answerability forum with subpoena power',
+          'Classification tracks the interaction, not the platform: the article circulates in an evaluative arena while reporting an account-demand channel interaction — neither of which establishes continuing forum questioning rights',
+          'Voluntary press replies prove formal liability',
+          'Evaluative arenas forbid technical scrutiny'
+        ],
+        answer: 1,
+        explain: 'A news article circulates in an evaluative arena even when reporting a directed channel inquiry and voluntary account; a sustained forum additionally requires recognized entitlement/authority and a recorded route for continuing follow-up.'
+      },
+      {
+        q: '3. What exactly does Proposition 1 (evaluative orientation) predict when collective amplification raises expectations of consequential adoption, funding, or reliance?',
+        options: [
+          'It predicts an automatic increase in total evaluator headcount and formal lawsuits',
+          'At comparable visibility, technical significance, and access, it predicts a shift in evaluative PURPOSE toward examining whether bounded evidence warrants the broader technological promise',
+          'It predicts evaluators stop checking internal mathematical validity',
+          'It predicts every arena commentator gains legal standing'
+        ],
+        answer: 1,
+        explain: 'Proposition 1 concerns evaluative purpose (result–promise correspondence for consequential decisions), not headcount or automatic forum access.'
+      },
+      {
+        q: '4. Under Proposition 2a, what four elements must evaluative translation explicitly connect BEFORE demand formation to increase the likelihood of a historical demand?',
+        options: [
+          'Pageviews, stock price, press headlines, and social media likes',
+          'A technical finding, a dated representation, its qualifications, and an independently identifiable obligation (from contract, rule, or specified norm)',
+          'Post-entry class certification dates and appellate mandates only',
+          'General community organizing visions without a specific issuer'
+        ],
+        answer: 1,
+        explain: 'Evaluative translation joins finding + dated representation + qualifications + an independently identified obligation prior to demand formation (post-entry court definitions cannot be used as pre-entry causal proof).'
+      },
+      {
+        q: '5. How must Proposition 2b (persistence of adverse scope or conduct demands after favorable capability reassessment) be tested methodologically?',
+        options: [
+          'By combining capability praise from Researcher A with conduct criticism from Researcher B',
+          'By following the SAME affected audience longitudinally when new capability evidence addresses performance without addressing the stated basis of that audience\'s prior adverse scope or conduct judgment',
+          'By assuming capability improvements resolve all conduct disputes automatically',
+          'By ignoring prior distrust or admissions'
+        ],
+        answer: 1,
+        explain: 'Section 3.4 & 6.2 stress that combining praise from one actor with conduct criticism from another cannot establish within-audience persistence; P2b requires longitudinal tracking of the same audience!'
+      },
+      {
+        q: '6. What sharp organizational distinction lies at the heart of Digital Custody and Proposition 3(iii)?',
+        options: [
+          'Web archives are identical to customer checkout logs',
+          'Preserving WHAT a representation displayed (version recoverability) and documenting WHO encountered it (audience-exposure linkage) are separate accomplishments — and missing exposure linkage limits collective admission when forum rules make exposure material',
+          'Independent web archives guarantee class certification under Rule 23(b)(3)',
+          'Digital custody only matters after a lawsuit is filed'
+        ],
+        answer: 1,
+        explain: 'Checkout workflows and repository settings shape future answerability long before disputes arise: recovering archived wording was necessary in Tesla, yet insufficient for class certification without class-wide exposure records!'
+      },
+      {
+        q: '7. Why did Tesla\'s prospective rebranding to "Full Self-Driving (Supervised)" and dropping "Autopilot" in California (Feb 2026) NOT settle purchasers\' retrospective hardware litigation?',
+        options: [
+          'Because the CA DMV proceeding addressed ongoing marketing labels under statutory advertising authority (without buyer restitution), whereas purchaser litigation concerned 2016 factory hardware sufficiency under consumer/transactional duties',
+          'Because the DMV vacated the Ninth Circuit\'s appellate jurisdiction',
+          'Because hardware capability and marketing labels are identical representations',
+          'Because Wayback captures were completely blank'
+        ],
+        answer: 0,
+        explain: 'Distinct obligations attach to distinct representations and audiences: prospective regulatory naming compliance does not adjudicate or settle buyers\' retrospective 2016 hardware claims.'
+      },
+      {
+        q: '8. In OpenAI\'s Navier–Stokes episode, why didn\'t showing that the proof relied on an engineered smooth external force refute compliance with Clay\'s formal breakdown formulation?',
+        options: [
+          'Because Clay\'s Millennium breakdown formulation (Fefferman, 2006) permits smooth external forcing — so identifying the engineered force narrowed broader physical fluid-dynamics scope without refuting formal compliance!',
+          'Because Clay abolished all rules in 2026',
+          'Because Lean code automatically proves physical turbulence in nature',
+          'Because OpenAI formally claimed the $1M prize on September 8'
+        ],
+        answer: 0,
+        explain: 'Illustrates separating capability/formal validity from broader physical scope: a bounded result can be formally valid under stated rules while narrowing wider interpretations.'
+      },
+      {
+        q: '9. What does "Amplification Asymmetry" precisely denote in this manuscript?',
+        options: [
+          'Any situation where blog posts outnumber lawsuits',
+          'An organizational configuration in which heightened evaluative scrutiny co-occurs with concrete documentary, representational, or procedural obstacles restricting an affected audience\'s pursuit of a historical account',
+          'Guaranteed issuer bad faith and concealment',
+          'Complete absence of public discussion'
+        ],
+        answer: 1,
+        explain: 'Low litigation volume alone is not asymmetry (audiences may accept legitimate revision or voluntary repair); amplification asymmetry specifically pairs intensified scrutiny with concrete obstacles blocking an identifiable demand.'
+      },
+      {
+        q: '10. Why does Section 6.4 highlight Enterprise vs. Consumer AI procurement for the SAME model family as an ideal setting for prospective research?',
+        options: [
+          'Because enterprise buyers never read public announcements',
+          'Because vendors pair broad public launch assurances with bilateral SLAs, zero-data-retention clauses, and contractual audit rights in enterprise tiers — creating clean observable variation in evaluative translation and digital custody!',
+          'Because consumer tiers always include bilateral audit dockets',
+          'Because enterprise contracts eliminate all technological uncertainty'
+        ],
+        answer: 1,
+        explain: 'Comparing consumer and enterprise tiers exposed to the same promotional wave isolates how pre-existing contractual translation, session custody, and audit forums organize historical questioning.'
+      }
+    ];
+
+    const glossaryItems = [
+      { conceptId: 'retrospective-answerability', term: 'Retrospective Answerability', def: 'Organized relationship where an audience can ask an identifiable issuer to account for a dated representation before a forum sustaining questioning.' },
+      { conceptId: 'hype', term: 'Hype Designation (Table 1)', def: 'Requires linked unsettled future + cross-actor endorsement feedback + escalating trajectory (unconfirmed in both retrospective case archives).' },
+      { conceptId: 'sustained-forum', term: 'Arena vs. Channel vs. Forum (Table 2)', def: 'Separates public discussion (arena), one-off directed requests (channel), and owed accounts with continuing follow-up routes (forum).' },
+      { conceptId: 'prop-1', term: 'P1 & P4: Purpose & Intermediary Uptake', def: 'Anticipated commitments orient inquiry toward result–promise fit (P1) and increase discretionary uptake within mandates (P4).' },
+      { conceptId: 'evaluative-translation', term: 'P2a & P2b: Translation & Judgment Bases', def: 'Joins finding + dated claim + caveats + obligation (P2a), separating capability, scope, and conduct within the same audience over time (P2b).' },
+      { conceptId: 'audience-exposure', term: 'P3(i)–(iii): Custody & Exposure Split', def: 'Separates version recoverability (what a page said) from audience-exposure linkage (who saw it) — decisive under Rule 23(b)(3)!' },
+      { conceptId: 'amplification-asymmetry', term: 'Amplification Asymmetry', def: 'Coexistence of heightened evaluative scrutiny and concrete documentary, representational, or procedural obstacles to an affected audience\'s demand.' },
+      { conceptId: 'prospective-design', term: 'Prospective Design & Enterprise AI (§6.4)', def: 'Pre-registering claims at launch, recording pre-audit reinforcement chains, and comparing consumer vs. enterprise SLA/audit custody.' }
+    ];
+
+    function renderQuizAndGlossary() {
+      // 1. Render 4-Episode Documentary Lab
+      const eWrap = document.getElementById('episodePracticeContainer');
+      const eBadge = document.getElementById('episodeScoreBadge');
+      if (eWrap && eBadge) {
+        eWrap.innerHTML = '';
+        let eCorrect = 0;
+        Object.entries(state.episodeAnswers).forEach(([idx, ans]) => {
+          if (episodePracticeData[idx].answer === ans) eCorrect++;
+        });
+        eBadge.textContent = `Episodes Diagnosed: ${eCorrect} / ${episodePracticeData.length}`;
+
+        episodePracticeData.forEach((ep, eIdx) => {
+          const picked = state.episodeAnswers[eIdx];
+          const answered = picked !== undefined;
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-2.5 flex flex-col justify-between';
+
+          const topDiv = document.createElement('div');
+          topDiv.className = 'space-y-2';
+          topDiv.innerHTML = `
+            <div class="text-sm font-bold text-[var(--foreground)]">${escapeHtml(ep.title)}</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(ep.scenario)}</p>
+            <div class="text-xs px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono">
+              ${escapeHtml(ep.claimFocus)}
+            </div>
+          `;
+
+          const btnStack = document.createElement('div');
+          btnStack.className = 'space-y-1.5 pt-1';
+          episodeChoices.forEach((chLabel, oIdx) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            let st = 'bg-[var(--card)] border-[var(--border)] hover:bg-[var(--secondary)]';
+            if (answered) {
+              if (oIdx === ep.answer) st = 'bg-[var(--secondary)] border-[var(--success)] font-semibold';
+              else if (oIdx === picked) st = 'bg-[var(--card)] border-[var(--error)] opacity-85';
+              else st = 'bg-[var(--card)] border-[var(--border)] opacity-60';
+            }
+            const pfx = answered ? (oIdx === ep.answer ? '✓ ' : (oIdx === picked ? '✗ ' : '')) : '';
+            b.className = `w-full text-left px-2.5 py-1.5 rounded-lg border text-xs transition ${st}`;
+            b.textContent = `${pfx}${chLabel}`;
+            b.addEventListener('click', () => {
+              state.episodeAnswers[eIdx] = oIdx;
+              renderQuizAndGlossary();
+            });
+            btnStack.appendChild(b);
+          });
+          topDiv.appendChild(btnStack);
+          card.appendChild(topDiv);
+
+          if (answered) {
+            const detail = document.createElement('div');
+            detail.className = 'mt-2 p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]';
+            detail.innerHTML = `<strong class="text-[var(--foreground)]">Manuscript Diagnosis:</strong> ${annotateConceptsHTML(ep.analysis)}`;
+            card.appendChild(detail);
+          }
+          eWrap.appendChild(card);
+        });
+      }
+
+      // 2. Render 10-Question Quiz
+      const qWrap = document.getElementById('quizContainer');
+      const scoreBadge = document.getElementById('quizScoreBadge');
+      qWrap.innerHTML = '';
+
+      let correctCount = 0;
+      Object.entries(state.quizAnswers).forEach(([qIdx, choice]) => {
+        if (quizData[qIdx].answer === choice) correctCount++;
+      });
+      scoreBadge.textContent = `Score: ${correctCount} / ${quizData.length}`;
+
+      quizData.forEach((item, qIdx) => {
+        const picked = state.quizAnswers[qIdx];
+        const answered = picked !== undefined;
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-2.5';
+
+        const title = document.createElement('p');
+        title.className = 'text-sm font-semibold leading-snug';
+        title.textContent = item.q;
+        card.appendChild(title);
+
+        const optList = document.createElement('div');
+        optList.className = 'space-y-1.5';
+        item.options.forEach((optText, oIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          let style = 'bg-[var(--card)] border-[var(--border)] hover:bg-[var(--secondary)]';
+          if (answered) {
+            if (oIdx === item.answer) style = 'bg-[var(--secondary)] border-[var(--success)] font-semibold';
+            else if (oIdx === picked) style = 'bg-[var(--card)] border-[var(--error)] opacity-85';
+            else style = 'bg-[var(--card)] border-[var(--border)] opacity-65';
+          }
+          btn.className = `w-full text-left px-3 py-2 rounded-lg border text-xs transition ${style}`;
+          const prefix = answered ? (oIdx === item.answer ? '✓ ' : (oIdx === picked ? '✗ ' : '')) : '';
+          btn.textContent = `${prefix}${optText}`;
+          btn.addEventListener('click', () => {
+            state.quizAnswers[qIdx] = oIdx;
+            renderQuizAndGlossary();
+          });
+          optList.appendChild(btn);
+        });
+        card.appendChild(optList);
+
+        if (answered) {
+          const exp = document.createElement('div');
+          const isRight = picked === item.answer;
+          exp.className = 'text-xs p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)]';
+          exp.innerHTML = `<strong class="text-[var(--foreground)]">${isRight ? 'Exact Match!' : 'Manuscript Distinction:'}</strong> ${annotateConceptsHTML(item.explain)}`;
+          card.appendChild(exp);
+        }
+        qWrap.appendChild(card);
+      });
+
+      const gWrap = document.getElementById('glossaryContainer');
+      gWrap.innerHTML = '';
+      glossaryItems.forEach(g => {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.setAttribute('data-concept', g.conceptId);
+        el.className = 'w-full text-left p-3 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] hover:border-[var(--primary)] transition space-y-1 cursor-pointer';
+        el.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[var(--foreground)]">${escapeHtml(g.term)}</span>
+            <span class="text-xs text-[var(--link)] font-medium">Popup &#8599;</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(g.def)}</p>
+        `;
+        gWrap.appendChild(el);
+      });
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'w-full py-2 px-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 border border-[var(--border)] text-xs font-semibold transition';
+      allBtn.textContent = `Open Full Construct Guide (All ${Object.keys(CONCEPTS).length} Entries) →`;
+      allBtn.addEventListener('click', () => openDictionaryModal());
+      gWrap.appendChild(allBtn);
+    }
+
+    document.getElementById('resetQuizBtn').addEventListener('click', () => {
+      state.quizAnswers = {};
+      renderQuizAndGlossary();
+    });
+
+    document.getElementById('resetEpisodeBtn').addEventListener('click', () => {
+      state.episodeAnswers = {};
+      renderQuizAndGlossary();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Escape') {
+        if (!conceptModal.classList.contains('hidden')) {
+          e.preventDefault();
+          closeConceptPopup(true);
+          return;
+        }
+        if (!dictionaryModal.classList.contains('hidden')) {
+          e.preventDefault();
+          closeDictionaryModal(true);
+          return;
+        }
+      }
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'button') return;
+      if (!conceptModal.classList.contains('hidden') || !dictionaryModal.classList.contains('hidden')) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        playPauseBtn.click();
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        document.getElementById('nextBeatBtn').click();
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        document.getElementById('prevBeatBtn').click();
+      }
+    });
+
+    // Boot Manuscript Tutorial
+    selectChapter(0, 0);
+    resizeCanvas();
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>
