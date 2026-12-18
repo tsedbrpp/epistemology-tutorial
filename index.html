@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Epistemology: An Animated Interactive Tutorial</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
     <style id="standalone-theme-tokens">
     :root {
       color-scheme: dark;
@@ -117,8 +117,8 @@
   <div class="max-w-7xl mx-auto px-4 py-2.5 md:px-6 md:py-3 space-y-2.5">
 
     <!-- Top Header -->
-    <header class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pb-2 border-b border-[var(--border)]">
-      <div>
+    <header class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+      <div class="min-w-0">
         <div class="flex flex-wrap items-center gap-2">
           <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
             Interactive Philosophy Lab
@@ -126,37 +126,58 @@
           <span id="headerProgressText" class="text-xs text-[var(--muted-foreground)] font-mono tabular-nums">
             Visited 1 / 13 &middot; Completed 0 / 13
           </span>
-          <button id="trackToggleHeaderBtn" type="button" title="Toggle learning track or show orientation banner" class="text-xs px-2 py-0.5 rounded bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] transition">
-            Track: Full (13)
-          </button>
-          <button id="resetAllProgressBtn" type="button" title="Clear saved progress and quiz answers" class="text-xs px-2 py-0.5 rounded bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
-            Reset Progress
-          </button>
         </div>
-        <h1 class="text-lg md:text-xl font-bold tracking-tight mt-0.5">
+        <h1 class="text-lg md:text-xl font-bold tracking-tight mt-0.5 truncate">
           Epistemology: How Do We Know What We Know?
         </h1>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2 self-start md:self-center">
+      <div class="flex flex-wrap items-center gap-1.5 self-start md:self-center">
         <button id="aiProviderHeaderBtn" type="button" title="AI Epistemology Lab backend (click to toggle Grok ↔ Gemini)" class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] transition">
           <span id="aiProviderDot" class="inline-block w-2 h-2 rounded-full bg-[var(--muted-foreground)] opacity-60"></span>
           <span id="aiProviderLabel">AI: Checking&hellip;</span>
         </button>
-        <button id="openDictionaryBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 border border-[var(--border)] transition">
+        <button id="themeToggleBtn" type="button" aria-pressed="false" title="Toggle Daylight Seminar Paper / Dark Lab theme (Shortcut: L)" class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-lg bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] transition">
+          <span id="themeToggleIcon" aria-hidden="true">&#9728;</span>
+          <span id="themeToggleLabel">Light</span>
+        </button>
+        <button id="openDictionaryBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 border border-[var(--border)] transition">
           <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-bold text-xs">?</span>
           <span>Concept Guide</span>
         </button>
-        <label id="autoAdvanceWrap" class="inline-flex items-center gap-2 text-xs text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--border)] px-3 py-1.5 rounded-lg cursor-pointer select-none">
-          <input id="autoAdvanceChapters" type="checkbox" class="accent-[var(--primary)]" />
-          <span>Auto-advance chapters</span>
-        </label>
-        <button id="copyDeepLinkBtn" type="button" title="Copy deep link to current chapter and step" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] transition">
-          Copy Link
-        </button>
-        <button id="restartTourBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] transition">
+        <button id="restartTourBtn" type="button" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] transition">
           Replay Chapter
         </button>
+
+        <!-- Compact Utility Options Menu -->
+        <div id="optionsMenuWrap" class="relative">
+          <button id="optionsMenuBtn" type="button" aria-expanded="false" aria-controls="headerOptionsMenu" title="Track, playback, deep link, shortcuts &amp; reset options" class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-lg bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] transition">
+            <span aria-hidden="true">&#9881;</span>
+            <span>Options</span>
+          </button>
+          <div id="headerOptionsMenu" role="menu" aria-label="Tutorial utilities and preferences" class="hidden absolute right-0 mt-1.5 z-30 w-60 p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-xl space-y-2 popup-animate text-xs">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)] px-1">Seminar Preferences</div>
+            <button id="trackToggleHeaderBtn" type="button" title="Toggle learning track or show orientation banner" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] text-[var(--foreground)] font-medium transition">
+              Track: Full (13)
+            </button>
+            <label id="autoAdvanceWrap" class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-[var(--foreground)] cursor-pointer select-none">
+              <span>Auto-advance chapters</span>
+              <input id="autoAdvanceChapters" type="checkbox" class="accent-[var(--primary)]" />
+            </label>
+            <button id="copyDeepLinkBtn" type="button" title="Copy deep link to current chapter and step" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] text-[var(--foreground)] transition">
+              Copy Deep Link
+            </button>
+            <button id="openShortcutsBtn" type="button" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] text-[var(--foreground)] transition">
+              <span>Keyboard Shortcuts</span>
+              <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--link)]">?</span>
+            </button>
+            <div class="pt-1 border-t border-[var(--card-border)]">
+              <button id="resetAllProgressBtn" type="button" title="Clear saved progress and quiz answers" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+                Reset Progress
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -193,18 +214,23 @@
     <!-- Main Animated Stage (Chapters 1 - 12) -->
     <main id="stageView" class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
 
-      <!-- Left 8 Cols: Animated Canvas + Playback Controls + Narrated Caption -->
-      <section class="lg:col-span-8 space-y-2.5">
+      <!-- Left 8 Cols (or 9 Cols in Wide Stage): Animated Canvas + Playback Controls + Narrated Caption -->
+      <section id="stageLeftCol" class="lg:col-span-8 space-y-2.5">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-sm">
           <!-- Canvas Top Overlay Strip -->
           <div class="px-3.5 py-2 border-b border-[var(--card-border)] bg-[var(--content)] space-y-0.5">
-            <div class="flex items-center gap-2 min-w-0">
-              <span id="chapterBadge" class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">
-                CH 1
-              </span>
-              <h2 id="chapterTitle" class="text-sm md:text-base font-semibold leading-snug text-[var(--foreground)]">
-                What Is Knowledge?
-              </h2>
+            <div class="flex items-center justify-between gap-2 min-w-0">
+              <div class="flex items-center gap-2 min-w-0">
+                <span id="chapterBadge" class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">
+                  CH 1
+                </span>
+                <h2 id="chapterTitle" class="text-sm md:text-base font-semibold leading-snug text-[var(--foreground)] truncate">
+                  What Is Knowledge?
+                </h2>
+              </div>
+              <button id="wideStageBtn" type="button" aria-pressed="false" title="Expand canvas height and width for spatial simulations (Shortcut: W)" class="hidden sm:inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] shrink-0 transition">
+                <span>Wide Stage &#10530;</span>
+              </button>
             </div>
             <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pl-0.5">
               <span class="inline-flex items-center gap-1.5 min-w-0">
@@ -217,7 +243,7 @@
 
           <!-- Responsive High-DPI Canvas Container (horizontally scrollable below 560px to preserve multi-column diagrams) -->
           <div id="canvasWrap" class="relative w-full bg-[var(--background)] select-none overflow-x-auto overflow-y-hidden" style="height: clamp(312px, 39vh, 362px);">
-            <canvas id="stageCanvas" role="img" aria-label="Interactive epistemology diagram stage" class="min-w-[560px] w-full h-full block cursor-pointer"></canvas>
+            <canvas id="stageCanvas" role="img" aria-label="Interactive epistemology diagram stage" class="min-w-[560px] w-full h-full block cursor-default"></canvas>
             <!-- Floating Canvas Hover / Touch Concept Card -->
             <div id="canvasConceptCard" class="hidden absolute z-20 w-64 p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg space-y-1.5 popup-animate">
               <div class="flex items-center justify-between gap-2">
@@ -272,15 +298,20 @@
           </div>
         </div>
 
-        <!-- Synchronized Narrated Beat Explanation -->
+        <!-- Synchronized Narrated Beat / Active Sandbox Lens Explanation -->
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <span id="beatHeading" class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">
               Guided Concept
             </span>
-            <span id="modeIndicator" class="text-xs px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">
-              Tour Paused
-            </span>
+            <div class="flex items-center gap-1.5">
+              <button id="resumeStepNarrativeBtn" type="button" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded bg-[var(--secondary)] hover:opacity-90 border border-[var(--primary)]/50 text-[var(--link)] transition">
+                Resume Step 1 &#8634;
+              </button>
+              <span id="modeIndicator" class="text-xs px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">
+                Tour Paused
+              </span>
+            </div>
           </div>
           <p id="beatNarration" aria-live="polite" class="text-sm leading-relaxed text-[var(--foreground)]"></p>
           <!-- Clickable Concept Popup Pills for Current Step -->
@@ -516,6 +547,46 @@
       </div>
 
       <div id="dictGrid" class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Wide 2-Column Side-by-Side AI Comparison & Debrief Modal -->
+  <div id="comparisonModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="comparisonModalTitle">
+    <div class="w-full max-w-5xl rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl overflow-hidden popup-animate flex flex-col max-h-[85vh]">
+      <div class="flex items-center justify-between gap-3 px-5 py-3.5 bg-[var(--content)] border-b border-[var(--card-border)]">
+        <div>
+          <span id="comparisonModalBadge" class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Side-by-Side Inspection</span>
+          <h3 id="comparisonModalTitle" class="text-base md:text-lg font-bold text-[var(--foreground)]">Expanded Epistemic Comparison</h3>
+        </div>
+        <button id="closeComparisonModalBtn" type="button" aria-label="Close side-by-side comparison" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)]">
+          &#10005; Esc
+        </button>
+      </div>
+      <div id="comparisonModalBody" class="p-5 overflow-y-auto text-xs leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcut Legend HUD (? Key) -->
+  <div id="shortcutsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle">
+    <div class="w-full max-w-md rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl overflow-hidden popup-animate">
+      <div class="flex items-center justify-between gap-2 px-4 py-3 bg-[var(--content)] border-b border-[var(--card-border)]">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[var(--link)]">Live Seminar Controls</span>
+          <h3 id="shortcutsModalTitle" class="text-sm font-bold text-[var(--foreground)]">Keyboard Shortcuts</h3>
+        </div>
+        <button id="closeShortcutsModalBtn" type="button" aria-label="Close keyboard shortcuts" class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)]">
+          &#10005; Esc
+        </button>
+      </div>
+      <div class="p-4 space-y-2 text-xs">
+        <div class="flex items-center justify-between py-1 border-b border-[var(--card-border)]"><span class="text-[var(--muted-foreground)]">Play / Pause Guided Tour</span><kbd class="font-mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">Space</kbd></div>
+        <div class="flex items-center justify-between py-1 border-b border-[var(--card-border)]"><span class="text-[var(--muted-foreground)]">Previous / Next Step</span><kbd class="font-mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">&larr; / &rarr;</kbd></div>
+        <div class="flex items-center justify-between py-1 border-b border-[var(--card-border)]"><span class="text-[var(--muted-foreground)]">Previous / Next Chapter</span><kbd class="font-mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">[ / ]</kbd></div>
+        <div class="flex items-center justify-between py-1 border-b border-[var(--card-border)]"><span class="text-[var(--muted-foreground)]">Toggle Daylight / Dark Theme</span><kbd class="font-mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">L</kbd></div>
+        <div class="flex items-center justify-between py-1 border-b border-[var(--card-border)]"><span class="text-[var(--muted-foreground)]">Toggle Wide Stage &#10530;</span><kbd class="font-mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">W</kbd></div>
+        <div class="flex items-center justify-between py-1 border-b border-[var(--card-border)]"><span class="text-[var(--muted-foreground)]">Open / Close Shortcut Legend</span><kbd class="font-mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">?</kbd></div>
+        <div class="flex items-center justify-between py-1"><span class="text-[var(--muted-foreground)]">Close Active Modal or Drawer</span><kbd class="font-mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">Esc</kbd></div>
+      </div>
     </div>
   </div>
 
@@ -1291,6 +1362,30 @@
         chapter: 11, beat: 3,
         related: ['algorithmic-epistemology', 'ai-hallucination', 'epistemic-injustice', 'empiricism'],
         aliases: ['Model Collapse', 'model collapse', 'algorithmic bias']
+      },
+      'epistemic-closure': {
+        title: 'Epistemic Closure Principle',
+        category: 'Skepticism & Modal Epistemology',
+        etymology: 'Schema: [K(p) ∧ K(p ⇒ q)] ⇒ K(q)',
+        short: 'If you know P and competently deduce Q from P, you are positioned to know Q — the hinge of skeptical paradoxes.',
+        definition: 'Epistemic Closure holds that knowledge transfers across known logical entailment: if you know you have hands, and you know having hands entails you are not a handless Brain in a Vat, then you must know you are not a Brain in a Vat. Radical skeptics weaponize Closure via Modus Tollens (¬K(¬Vat) ⇒ ¬K(Hands)), while G.E. Moore reverses the direction (K(Hands) ⇒ K(¬Vat)) and Robert Nozick\'s Sensitivity account denies Closure altogether!',
+        example: 'Knowing "My car is parked outside" entails "My car was not stolen 5 minutes ago" — Closure asks whether knowing the first requires knowing the second.',
+        thinkers: 'Fred Dretske, Robert Nozick, G.E. Moore, Ernest Sosa, Timothy Williamson',
+        chapter: 6, beat: 2,
+        related: ['skepticism', 'brain-in-a-vat', 'moorean-shift', 'epistemic-safety'],
+        aliases: ['Epistemic Closure', 'epistemic closure', 'Closure Principle', 'closure principle']
+      },
+      'grue-paradox': {
+        title: 'Goodman\'s "Grue" (New Riddle of Induction)',
+        category: 'Philosophy of Science',
+        etymology: 'Nelson Goodman (1955): "Green before T₀, Blue after T₀"',
+        short: 'Shows that finite past observations fit infinitely many divergent future rules unless predicates are "projectible."',
+        definition: 'In Fact, Fiction, and Forecast (1955), Nelson Goodman deepened Hume\'s Problem of Induction. Define "grue" as applying to all things examined before time T₀ just in case they are green, and to other things just in case they are blue. Every emerald examined before T₀ is both green AND grue — so raw enumerative counting supports "All emeralds are grue" (turning blue after T₀!) equally well unless science privileges entrenched, law-like projectible predicates.',
+        example: 'Observing 6 white swans before T₀ equally fits "All swans are white" and "All swans are white-until-n=6-then-black" until observation #7 tests the divergence.',
+        thinkers: 'Nelson Goodman, David Hume, Carl Hempel, W.V.O. Quine',
+        chapter: 4, beat: 1,
+        related: ['induction', 'empiricism', 'falsificationism'],
+        aliases: ['Goodman\'s Grue', 'New Riddle of Induction', 'grue']
       }
     };
 
@@ -1757,34 +1852,48 @@
 
       // Ch 5: Sources of Knowledge
       sourceMode: 'empiricism', // 'empiricism' | 'rationalism' | 'kant'
-      swanCount: 3, // 1..8 (8th is Black Swan!)
+      swanCount: 3, // 1..8 (8th is Black Swan in classic mode; up to 10 in Mystery Pond!)
+      pondMysteryActive: false,
+      pondLaw: 'classic-black8', // 'classic-black8' | 'all-white' | 'mixed-rare' | 'migrant-n7' | 'goodman-grue'
+      pondBet: null, // 'all-white' | 'mixed-rare' | 'shift-grue' | null
+      pondRevealed: false,
+      pondCycleIdx: 0,
 
-      // Ch 5: Agrippa's Trilemma
+      // Ch 6: Agrippa's Trilemma
       structureMode: 'foundationalism', // 'foundationalism' | 'coherentism' | 'infinitism' | 'circular'
       doubtPulse: { nodeId: -1, age: 99 },
       crackedFoundation: false,
+      defeatedNodes: new Set(),
+      coherentismWorldTether: true,
 
-      // Ch 6: Skepticism
+      // Ch 7: Skepticism & Closure Surgery
       vatLevel: 0, // 0 = Real World, 100 = Full Brain in a Vat
       vatAnim: 0,
-      skepticResponse: 'none', // 'none' | 'cogito' | 'moore' | 'fallibilism'
+      skepticResponse: 'none', // 'none' | 'cogito' | 'moore' | 'nozick' | 'fallibilism'
 
-      // Ch 7: Bayesian Epistemology
+      // Ch 8: Bayesian Epistemology
       bayesPrior: 2,   // % P(H)
       bayesSens: 95,   // % P(E | H)
       bayesFpr: 10,    // % P(E | ~H)
       bayesConvergence: false,
+      bayesVisualMode: 'square', // 'square' | 'grid'
+      bayesIsolatePositives: false,
+      bayesIsolateAnim: 0,
       bayesAnimPrior: 0.02,
       bayesAnimPost: 0.162,
 
-      // Ch 8: Karl Popper & Falsificationism / Kuhn
-      popperMode: 'falsifiable', // 'falsifiable' | 'adhoc' | 'kuhn'
+      // Ch 9: Karl Popper & Falsificationism / Kuhn
+      popperMode: 'falsifiable', // 'falsifiable' | 'ambiguous' | 'adhoc' | 'kuhn'
       popperProbePulse: 0,
+      popperToleranceArcsec: 0.20, // 0.15" .. 3.20"
+      popperTestNewtonian: false,
       kuhnAnomalies: 2, // 0..5 (5 triggers Paradigm Shift!)
 
-      // Ch 9: Social Epistemology & Testimony
+      // Ch 11: Social Epistemology & Testimony
       socialMode: 'healthy', // 'healthy' | 'echo' | 'injustice'
       socialRepair: false,
+      outsiderTrustPct: 85, // 0..100%
+      witnessCredibilityPct: 95, // 0..100%
 
       // Ch 10: Formal Epistemic Logic (Kripke Possible-Worlds Model)
       modal: {
@@ -1818,6 +1927,7 @@
         ch3Clock: null,
         ch4Thermo: null,
         ch6Trilemma: null,
+        ch7Closure: null,
         ch8GuessPct: 85,
         ch8Committed: false,
         ch9Demarcation: null,
@@ -1830,6 +1940,12 @@
         solved1: false,
         solved2: false
       },
+
+      // Phase 7: UI Theme, Layout & Continuity Lens State
+      theme: 'dark', // 'dark' | 'light'
+      wideStage: false,
+      optionsMenuOpen: false,
+      continuityOpen: true,
 
       // Phase 5–6: Grounded AI Epistemology Labs, Epoch Guard & Socratic Seminar State
       resetEpoch: 0,
@@ -2182,12 +2298,12 @@
           {
             heading: 'Step 1 · Empiricism: Locke\'s Blank Slate (Tabula Rasa)',
             text: 'Empiricists (Locke, Berkeley, Hume) argue the mind begins as a blank slate. Photons, sounds, and textures stream in from experience (a posteriori), gradually etching patterns and scientific laws.',
-            apply: () => { state.sourceMode = 'empiricism'; state.swanCount = 4; }
+            apply: () => { state.sourceMode = 'empiricism'; state.pondMysteryActive = false; state.pondLaw = 'classic-black8'; state.swanCount = 4; }
           },
           {
             heading: 'Step 2 · Hume\'s Problem of Induction (The Black Swan)',
-            text: 'Observing 7 white swans builds strong inductive confidence that "All swans are white" — until Swan #8 glides in jet-black! Sensory induction yields probability, never logical necessity.',
-            apply: () => { state.sourceMode = 'empiricism'; state.swanCount = 8; }
+            text: 'Observing 7 white swans builds strong inductive confidence that "All swans are white" — until Swan #8 glides in jet-black! Try the Mystery Pond Challenge on the right to test Goodman\'s "Grue" too.',
+            apply: () => { state.sourceMode = 'empiricism'; state.pondMysteryActive = false; state.pondLaw = 'classic-black8'; state.swanCount = 8; }
           },
           {
             heading: 'Step 3 · Rationalism: Pure Reason & A Priori Truths',
@@ -2215,22 +2331,22 @@
           {
             heading: 'Step 1 · Foundationalism: The Architectural Pyramid',
             text: 'Foundationalists stop the regress at basic, self-justifying bedrock beliefs (e.g., immediate perceptual experience or logical axioms). Upper beliefs inherit support upward from this foundation.',
-            apply: () => { state.structureMode = 'foundationalism'; state.crackedFoundation = false; triggerDoubt(1); }
+            apply: () => { state.structureMode = 'foundationalism'; state.crackedFoundation = false; state.defeatedNodes = new Set(); state.coherentismWorldTether = true; triggerDoubt(1); }
           },
           {
             heading: 'Step 2 · Coherentism: Quine\'s Web of Belief',
-            text: 'What if no belief is an infallible island? Coherentists picture knowledge like a spiderweb or Neurath\'s raft repaired at sea: beliefs justify one another through systemic mutual consistency.',
-            apply: () => { state.structureMode = 'coherentism'; triggerDoubt(0); }
+            text: 'What if no belief is an infallible island? Coherentists picture knowledge like a spiderweb or Neurath\'s raft repaired at sea: beliefs justify one another through systemic mutual consistency — tethered to experience.',
+            apply: () => { state.structureMode = 'coherentism'; state.defeatedNodes = new Set(); state.coherentismWorldTether = true; triggerDoubt(0); }
           },
           {
             heading: 'Step 3 · Infinitism: The Unending Evidential Chain',
             text: 'Infinitists (like Peter Klein) argue justification can rest on an infinitely extendable, non-repeating series of deeper reasons — always open to further inquiry without arbitrary stopping points.',
-            apply: () => { state.structureMode = 'infinitism'; triggerDoubt(2); }
+            apply: () => { state.structureMode = 'infinitism'; state.defeatedNodes = new Set(); triggerDoubt(2); }
           },
           {
             heading: 'Step 4 · Why Vicious Circularity Fails',
-            text: 'In a tight logical circle (A because B, B because C, C because A), reasoning chases its own tail without contact with reality or systemic breadth. Click any node to test how each structure responds to doubt!',
-            apply: () => { state.structureMode = 'circular'; triggerDoubt(0); }
+            text: 'In a tight logical circle (A because B, B because C, C because A), reasoning chases its own tail without contact with reality or systemic breadth. Click any node to defeat/restore it and test live warrant flow!',
+            apply: () => { state.structureMode = 'circular'; state.defeatedNodes = new Set(); triggerDoubt(0); }
           }
         ]
       },
@@ -2314,17 +2430,17 @@
           {
             heading: 'Step 1 · Popper\'s Demarcation: Sticking Your Neck Out',
             text: 'Karl Popper asked what separates empirical science from pseudo-science. Genuine theories make bold, risky, falsifiable predictions — like Einstein predicting starlight bends through a narrow 1.75" gate during a solar eclipse!',
-            apply: () => { state.popperMode = 'falsifiable'; state.popperProbePulse = 0.2; }
+            apply: () => { state.popperMode = 'falsifiable'; state.popperToleranceArcsec = 0.20; state.popperTestNewtonian = false; state.popperProbePulse = 0.2; }
           },
           {
             heading: 'Step 2 · Unfalsifiable Pseudo-Science & Ad Hoc Dodges',
             text: 'Watch an unfalsifiable claim face experimental tests: whenever counter-evidence approaches, ad hoc immunizing excuses bend the target out of the way. A claim that explains EVERY conceivable outcome predicts nothing!',
-            apply: () => { state.popperMode = 'adhoc'; state.popperProbePulse = 0.2; }
+            apply: () => { state.popperMode = 'adhoc'; state.popperTestNewtonian = false; state.popperProbePulse = 0.2; }
           },
           {
             heading: 'Step 3 · Corroboration Through Severe Testing',
-            text: 'Because induction cannot prove universal laws 100%, surviving harsh attempts at falsification earns a theory high corroboration — strong provisional standing that remains open to future tests.',
-            apply: () => { state.popperMode = 'falsifiable'; state.popperProbePulse = 0.2; }
+            text: 'Because induction cannot prove universal laws 100%, surviving harsh attempts at falsification earns a theory high corroboration — drag the Prediction Tolerance (±Δ) slider to test Risk vs. Informative Content!',
+            apply: () => { state.popperMode = 'falsifiable'; state.popperToleranceArcsec = 0.20; state.popperTestNewtonian = false; state.popperProbePulse = 0.2; }
           },
           {
             heading: 'Step 4 · Thomas Kuhn: Anomalies & Paradigm Shifts',
@@ -2380,22 +2496,22 @@
           {
             heading: 'Step 1 · Testimony & Cognitive Division of Labor',
             text: 'You didn\'t personally measure Earth\'s circumference or sequence DNA — we know through testimony! In a healthy diverse network, independent observers cross-check signals and filter out individual errors.',
-            apply: () => { state.socialMode = 'healthy'; state.socialRepair = false; }
+            apply: () => { state.socialMode = 'healthy'; state.socialRepair = false; syncSocialPresetSliders('healthy', false); }
           },
           {
             heading: 'Step 2 · Reid vs. Hume: When Should We Trust Speakers?',
             text: 'Thomas Reid argued testimony is a foundational social channel warranted by default unless red flags appear, while David Hume insisted we calibrate speaker reliability against prior track records.',
-            apply: () => { state.socialMode = 'healthy'; state.socialRepair = true; }
+            apply: () => { state.socialMode = 'healthy'; state.socialRepair = true; syncSocialPresetSliders('healthy', true); }
           },
           {
             heading: 'Step 3 · Echo Chambers vs. Epistemic Bubbles (C. Thi Nguyen)',
             text: 'Notice the amber barrier: unlike a passive epistemic bubble that merely misses news, an echo chamber pre-programs insiders to distrust all outsiders — deflecting accurate external evidence at the wall!',
-            apply: () => { state.socialMode = 'echo'; state.socialRepair = false; }
+            apply: () => { state.socialMode = 'echo'; state.socialRepair = false; syncSocialPresetSliders('echo', false); }
           },
           {
             heading: 'Step 4 · Miranda Fricker: Testimonial Injustice',
             text: 'When prejudice causes a community to discount a knowledgeable witness\'s credibility (testimonial injustice), accurate signals are muted — wronging the speaker as a knower and depriving everyone of truth.',
-            apply: () => { state.socialMode = 'injustice'; state.socialRepair = false; }
+            apply: () => { state.socialMode = 'injustice'; state.socialRepair = false; syncSocialPresetSliders('injustice', false); }
           }
         ]
       },
@@ -2442,6 +2558,159 @@
 
     function triggerDoubt(nodeId) {
       state.doubtPulse = { nodeId, age: 0 };
+    }
+
+    function evaluatePondSwanKind(law, swanIdx) {
+      if (law === 'all-white') return 'white';
+      if (law === 'mixed-rare') return swanIdx === 7 ? 'black' : 'white';
+      if (law === 'migrant-n7') return swanIdx >= 6 ? (swanIdx % 2 === 0 ? 'black' : 'white') : 'white';
+      if (law === 'goodman-grue') return swanIdx >= 6 ? 'grue-emerald' : 'white';
+      return swanIdx === 7 ? 'black' : 'white'; // 'classic-black8'
+    }
+
+    function sampleNextMysteryPond() {
+      const pool = ['goodman-grue', 'all-white', 'migrant-n7', 'mixed-rare'];
+      const nextLaw = pool[state.pondCycleIdx % pool.length];
+      state.pondCycleIdx = (state.pondCycleIdx + 1) % pool.length;
+      state.pondMysteryActive = true;
+      state.pondLaw = nextLaw;
+      state.swanCount = 3;
+      state.pondBet = null;
+      state.pondRevealed = false;
+    }
+
+    function syncSocialPresetSliders(mode, repair) {
+      if (mode === 'echo') {
+        state.outsiderTrustPct = repair ? 84 : 8;
+        state.witnessCredibilityPct = 90;
+      } else if (mode === 'injustice') {
+        state.outsiderTrustPct = 85;
+        state.witnessCredibilityPct = repair ? 96 : 10;
+      } else {
+        state.outsiderTrustPct = 94;
+        state.witnessCredibilityPct = 95;
+      }
+    }
+
+    function computeSocialConvergence() {
+      const trustFrac = Math.max(0, Math.min(1, state.outsiderTrustPct / 100));
+      const credFrac = Math.max(0, Math.min(1, state.witnessCredibilityPct / 100));
+      const convergencePct = state.socialMode === 'injustice'
+        ? Math.round(Math.min(97, Math.max(7, trustFrac * (14 + 83 * credFrac))))
+        : Math.round(Math.min(97, Math.max(6, trustFrac * (50 + 47 * credFrac))));
+      return {
+        convergencePct,
+        barrierBlocked: state.outsiderTrustPct < 42,
+        witnessMuted: state.witnessCredibilityPct < 45
+      };
+    }
+
+    const CONTINUITY_FOOTBRIDGE_THREAD = [
+      {
+        lens: 'Kinds of Knowing',
+        note: 'Knowing THAT the north-trail creek footbridge is intact (propositional P) differs from knowing HOW to balance across wet timber (procedural) and feeling the cedar planks flex underfoot (acquaintance).'
+      },
+      {
+        lens: 'JTB & Fallibility',
+        note: 'Relying on yesterday\'s official ranger bulletin gives completely justified belief that the bridge is usable—yet if a midnight flash flood washed it out, you hold a justified FALSE belief (not Gettier!).'
+      },
+      {
+        lens: 'Gettier Double Luck',
+        note: 'Suppose the named north bridge washed out overnight, yet an unlisted emergency footbridge 200m upstream makes "There is a usable crossing on this trail" accidentally TRUE despite your outdated report.'
+      },
+      {
+        lens: 'Fake Barns & Safety',
+        note: 'Suppose four rotted film-prop decoy bridges flank the single sturdy bridge: even when you spot the ONE sturdy bridge, your method could easily have erred one bend earlier (failing Modal Safety).'
+      },
+      {
+        lens: 'Induction vs. Deduction',
+        note: 'Crossing safely 6 springs in a row builds a posteriori inductive confidence (vulnerable to a 7th-spring washout or "Grue" decay), whereas structural truss equations deductively bound maximum load a priori.'
+      },
+      {
+        lens: 'Architecture of Warrant',
+        note: 'Does your warrant rest on direct bedrock sight of the intact stringers (Foundationalism), or on mutual coherence among your topo map, dry rain-gauge log, and mud-free hikers returning from the far bank?'
+      },
+      {
+        lens: 'Skeptical Closure',
+        note: 'If knowing "The bridge is before me" entails knowing "I am not in a VR trail simulation," Moore flips the deduction from the visible bridge, while Nozick severs Closure and Fallibilists invoke Safety.'
+      },
+      {
+        lens: 'Bayesian Updating',
+        note: 'With a 3% spring-washout prior, a remote bridge-vibration sensor (92% sensitivity, 15% wind false-alarm rate) fires an alert: Bayes updates P(Washout | Alert) to only 16.0% until a second check confirms!'
+      },
+      {
+        lens: 'Popperian Risk',
+        note: 'An engineer\'s bold rating ("Deflects < 4 mm under 1,200 kg") risks decisive refutation, whereas "The bridge holds unless negative trail vibes interfere" is an unfalsifiable ad hoc dodge.'
+      },
+      {
+        lens: 'Common Knowledge',
+        note: 'Two hikers on opposite creek banks both see the green safety pin (Mutual Knowledge E_{a,b}p), yet until they wave across ([!p]), neither knows the other knows—blocking coordinated mid-span passing (¬C_{a,b}p).'
+      },
+      {
+        lens: 'Testimony & Justice',
+        note: 'An echo-chamber trail group dismisses hydrologist warnings as "park-closure propaganda," while discounting a local trail-crew volunteer\'s firsthand crack report commits Testimonial Injustice.'
+      },
+      {
+        lens: 'Algorithmic Grounding',
+        note: 'An ungrounded LLM trail assistant fluently invents a "2024 Steel Truss Rebuild," whereas a RAG + Verifier pipeline checks live ranger bulletins before certifying the crossing.'
+      }
+    ];
+
+    function renderPhilosophicalAnchor(idx) {
+      const ch = chapters[idx];
+      if (!ch || ch.isQuiz || !philosophicalAnchor) return;
+      const thread = CONTINUITY_FOOTBRIDGE_THREAD[idx];
+      const prevIdx = idx > 0 ? idx - 1 : null;
+      const nextIdx = idx < chapters.length - 1 ? idx + 1 : null;
+
+      philosophicalAnchor.innerHTML = `
+        <div class="font-medium text-[var(--foreground)]">${escapeHtml(ch.anchor.thinkers)}</div>
+        <p class="text-[var(--muted-foreground)]">${annotateConceptsHTML(ch.anchor.summary)}</p>
+        <div class="font-mono text-xs px-2.5 py-1.5 rounded bg-[var(--content)] border border-[var(--card-border)] text-[var(--code-foreground)]">
+          ${escapeHtml(ch.anchor.formula)}
+        </div>
+        ${thread ? `
+          <div class="pt-1">
+            <div class="rounded-lg bg-[var(--content)] border border-[var(--primary)]/45 overflow-hidden">
+              <button type="button" class="toggle-continuity-btn w-full flex items-center justify-between gap-2 px-2.5 py-1.5 text-left text-[11px] font-semibold text-[var(--link)] hover:bg-[var(--secondary)] transition" aria-expanded="${String(Boolean(state.continuityOpen))}">
+                <span>&#128279; Continuity Lens: North-Trail Footbridge</span>
+                <span class="font-mono text-[10px]">${state.continuityOpen ? 'Hide &#9652;' : 'Show &#9662;'}</span>
+              </button>
+              <div class="${state.continuityOpen ? '' : 'hidden '}px-2.5 pb-2.5 pt-1 space-y-2 border-t border-[var(--card-border)]">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Ch ${idx + 1} &middot; ${escapeHtml(thread.lens)}</div>
+                <p class="text-[11px] text-[var(--foreground)] leading-relaxed">${annotateConceptsHTML(thread.note)}</p>
+                <div class="flex items-center justify-between gap-1.5 pt-0.5 text-[10px] font-semibold">
+                  ${prevIdx !== null
+                    ? `<button type="button" class="cont-prev-btn px-2 py-0.5 rounded bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">&larr; Ch ${prevIdx + 1}</button>`
+                    : '<span></span>'}
+                  <button type="button" class="cont-cases-btn text-[var(--link)] hover:underline">Ch 13 Bridge Cases &rarr;</button>
+                  ${nextIdx !== null && !chapters[nextIdx].isQuiz
+                    ? `<button type="button" class="cont-next-btn px-2 py-0.5 rounded bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Ch ${nextIdx + 1} &rarr;</button>`
+                    : '<span></span>'}
+                </div>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+      `;
+
+      const togBtn = philosophicalAnchor.querySelector('.toggle-continuity-btn');
+      if (togBtn) {
+        togBtn.addEventListener('click', () => {
+          state.continuityOpen = !state.continuityOpen;
+          savePersistedState();
+          renderPhilosophicalAnchor(idx);
+        });
+      }
+      philosophicalAnchor.querySelector('.cont-prev-btn')?.addEventListener('click', () => {
+        if (prevIdx !== null) selectChapter(prevIdx, 0);
+      });
+      philosophicalAnchor.querySelector('.cont-next-btn')?.addEventListener('click', () => {
+        if (nextIdx !== null) selectChapter(nextIdx, 0);
+      });
+      philosophicalAnchor.querySelector('.cont-cases-btn')?.addEventListener('click', () => {
+        selectChapter(chapters.length - 1, 0);
+      });
     }
 
     // =========================================================================
@@ -2507,7 +2776,11 @@
             .filter(t => t.role === 'user' || t.role === 'assistant')
             .slice(-12),
           generatedCases: state.aiLabs.generatedCases.slice(-8),
-          debriefResult: state.aiLabs.debriefResult
+          debriefResult: state.aiLabs.debriefResult,
+          theme: state.theme,
+          wideStage: Boolean(state.wideStage),
+          bayesVisualMode: state.bayesVisualMode,
+          continuityOpen: Boolean(state.continuityOpen)
         };
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (_) {
@@ -2616,6 +2889,18 @@
         }
         if (parsed.debriefResult && typeof parsed.debriefResult === 'object') {
           state.aiLabs.debriefResult = parsed.debriefResult;
+        }
+        if (parsed.theme === 'light' || parsed.theme === 'dark') {
+          state.theme = parsed.theme;
+        }
+        if (typeof parsed.wideStage === 'boolean') {
+          state.wideStage = parsed.wideStage;
+        }
+        if (parsed.bayesVisualMode === 'grid' || parsed.bayesVisualMode === 'square') {
+          state.bayesVisualMode = parsed.bayesVisualMode;
+        }
+        if (typeof parsed.continuityOpen === 'boolean') {
+          state.continuityOpen = parsed.continuityOpen;
         }
 
         const lastCh = Number.isInteger(Number(parsed.lastChapterIndex))
@@ -2990,13 +3275,7 @@
         stageCanvasEl.setAttribute('aria-label', `Interactive diagram for Chapter ${clampedIdx + 1}: ${ch.title}`);
       }
 
-      philosophicalAnchor.innerHTML = `
-        <div class="font-medium text-[var(--foreground)]">${escapeHtml(ch.anchor.thinkers)}</div>
-        <p class="text-[var(--muted-foreground)]">${annotateConceptsHTML(ch.anchor.summary)}</p>
-        <div class="font-mono text-xs px-2.5 py-1.5 rounded bg-[var(--content)] border border-[var(--card-border)] text-[var(--code-foreground)]">
-          ${escapeHtml(ch.anchor.formula)}
-        </div>
-      `;
+      renderPhilosophicalAnchor(clampedIdx);
 
       state.userInteracted = false;
       state.playing = Boolean(state.autoTourEnabled);
@@ -3196,12 +3475,28 @@
           backupThermometer: state.backupThermometer
         };
       } else if (idx === 4) {
-        formalState = { sourceMode: state.sourceMode, swansObserved: state.swanCount, blackSwanFalsified: state.swanCount >= 8 };
+        formalState = {
+          sourceMode: state.sourceMode,
+          swansObserved: state.swanCount,
+          mysteryPondActive: state.pondMysteryActive,
+          pondWorldLaw: state.pondRevealed || !state.pondMysteryActive ? state.pondLaw : 'hidden_until_bet',
+          learnerBet: state.pondBet
+        };
+        if (state.pondMysteryActive && !state.pondRevealed) spoilerLock = true;
       } else if (idx === 5) {
-        formalState = { structureMode: state.structureMode, crackedFoundation: state.crackedFoundation };
+        const wInfo = computeAgrippaWarrant();
+        formalState = {
+          structureMode: state.structureMode,
+          crackedFoundation: state.crackedFoundation,
+          defeatedNodeIndices: Array.from(state.defeatedNodes),
+          coherentismWorldTether: state.coherentismWorldTether,
+          targetWarrantPct: wInfo.primaryScore,
+          nodeWarrantsPct: wInfo.scores
+        };
         if (!state.predictions.ch6Trilemma) spoilerLock = true;
       } else if (idx === 6) {
         formalState = { vatSimulationPct: state.vatLevel, skepticResponse: state.skepticResponse };
+        if (!state.predictions.ch7Closure) spoilerLock = true;
       } else if (idx === 7) {
         const exactPost = Number((computeBayesPosterior(state.bayesPrior, state.bayesSens, state.bayesFpr) * 100).toFixed(1));
         formalState = {
@@ -3209,11 +3504,21 @@
           sensitivityPct: state.bayesSens,
           falsePositivePct: state.bayesFpr,
           exactPosteriorPct: exactPost,
+          visualRepresentation: state.bayesVisualMode,
+          isolatePositives: state.bayesIsolatePositives,
           convergenceView: state.bayesConvergence
         };
         if (!state.predictions.ch8Committed) spoilerLock = true;
       } else if (idx === 8) {
-        formalState = { popperMode: state.popperMode, kuhnAnomalies: state.kuhnAnomalies, paradigmShifted: state.kuhnAnomalies >= 5 };
+        const popMetrics = computePopperMetrics(state.popperToleranceArcsec);
+        formalState = {
+          popperMode: state.popperMode,
+          toleranceArcsec: state.popperToleranceArcsec,
+          empiricalContentPct: popMetrics.contentPct,
+          testingNewtonianRival: state.popperTestNewtonian,
+          kuhnAnomalies: state.kuhnAnomalies,
+          paradigmShifted: state.kuhnAnomalies >= 5
+        };
         if (!state.predictions.ch9Demarcation) spoilerLock = true;
       } else if (idx === 9) {
         const ev = evaluateModalModel();
@@ -3233,7 +3538,14 @@
           spoilerLock = true;
         }
       } else if (idx === 10) {
-        formalState = { socialMode: state.socialMode, remedyActive: state.socialRepair };
+        const socMet = computeSocialConvergence();
+        formalState = {
+          socialMode: state.socialMode,
+          remedyActive: state.socialRepair,
+          outsiderTrustPct: state.outsiderTrustPct,
+          witnessCredibilityPct: state.witnessCredibilityPct,
+          truthConvergencePct: socMet.convergencePct
+        };
         if (!state.predictions.ch11Social) spoilerLock = true;
       } else if (idx === 11) {
         formalState = { aiMode: state.aiMode, latentXray: state.aiXray, freshDataAnchor: state.aiFreshData };
@@ -3496,11 +3808,440 @@
       });
     }
 
-    function renderSceneConceptPills() {
+    // =========================================================================
+    // PHASE 7A: THEME SWITCHER, WIDE STAGE, OPTIONS MENU, MODALS & SANDBOX SYNC
+    // =========================================================================
+    const comparisonModal = document.getElementById('comparisonModal');
+    const shortcutsModal = document.getElementById('shortcutsModal');
+
+    function applyTheme(themeName) {
+      state.theme = themeName === 'light' ? 'light' : 'dark';
+      const isLight = state.theme === 'light';
+      document.documentElement.classList.toggle('light', isLight);
+      refreshPalette();
+      const btn = document.getElementById('themeToggleBtn');
+      const icon = document.getElementById('themeToggleIcon');
+      const lbl = document.getElementById('themeToggleLabel');
+      if (btn) btn.setAttribute('aria-pressed', String(isLight));
+      if (icon) icon.innerHTML = isLight ? '&#9790;' : '&#9728;';
+      if (lbl) lbl.textContent = isLight ? 'Dark' : 'Light';
+    }
+
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        applyTheme(state.theme === 'light' ? 'dark' : 'light');
+        savePersistedState();
+      });
+    }
+
+    function applyWideStageUI(wide) {
+      state.wideStage = Boolean(wide);
+      const leftCol = document.getElementById('stageLeftCol');
+      const sideCol = document.getElementById('stageSidePanel');
+      const cWrap = document.getElementById('canvasWrap');
+      const wBtn = document.getElementById('wideStageBtn');
+      if (leftCol) {
+        leftCol.className = state.wideStage
+          ? 'lg:col-span-8 xl:col-span-9 space-y-2.5'
+          : 'lg:col-span-8 space-y-2.5';
+      }
+      if (sideCol) {
+        sideCol.className = state.wideStage
+          ? 'lg:col-span-4 xl:col-span-3'
+          : 'lg:col-span-4';
+      }
+      if (cWrap) {
+        cWrap.style.height = state.wideStage
+          ? 'clamp(392px, 49vh, 462px)'
+          : 'clamp(312px, 39vh, 362px)';
+      }
+      if (wBtn) {
+        wBtn.setAttribute('aria-pressed', String(state.wideStage));
+        wBtn.innerHTML = state.wideStage
+          ? '<span>Standard &#10529;</span>'
+          : '<span>Wide Stage &#10530;</span>';
+        wBtn.className = `hidden sm:inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md border shrink-0 transition ${
+          state.wideStage
+            ? 'bg-[var(--secondary)] border-[var(--primary)] text-[var(--foreground)] font-semibold'
+            : 'bg-[var(--card)] hover:bg-[var(--secondary)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+        }`;
+      }
+      requestAnimationFrame(() => {
+        if (typeof resizeCanvas === 'function') resizeCanvas();
+      });
+    }
+
+    const wideStageBtn = document.getElementById('wideStageBtn');
+    if (wideStageBtn) {
+      wideStageBtn.addEventListener('click', () => {
+        applyWideStageUI(!state.wideStage);
+        savePersistedState();
+      });
+    }
+
+    function setOptionsMenuOpen(open) {
+      state.optionsMenuOpen = Boolean(open);
+      const menu = document.getElementById('headerOptionsMenu');
+      const btn = document.getElementById('optionsMenuBtn');
+      if (menu) menu.classList.toggle('hidden', !state.optionsMenuOpen);
+      if (btn) btn.setAttribute('aria-expanded', String(state.optionsMenuOpen));
+    }
+
+    const optionsMenuBtn = document.getElementById('optionsMenuBtn');
+    if (optionsMenuBtn) {
+      optionsMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOptionsMenuOpen(!state.optionsMenuOpen);
+      });
+    }
+    document.addEventListener('click', (e) => {
+      if (!state.optionsMenuOpen) return;
+      const wrap = document.getElementById('optionsMenuWrap');
+      if (wrap && !wrap.contains(e.target)) {
+        setOptionsMenuOpen(false);
+      }
+    });
+
+    function openComparisonModal({ badge = 'Side-by-Side Inspection', title = 'Expanded Comparison', html = '' }) {
+      if (!comparisonModal) return;
+      captureModalReturnFocus();
+      hideHoverTooltip();
+      hideCanvasConceptCard(true);
+      setOptionsMenuOpen(false);
+      document.getElementById('comparisonModalBadge').textContent = badge;
+      document.getElementById('comparisonModalTitle').textContent = title;
+      document.getElementById('comparisonModalBody').innerHTML = html;
+      comparisonModal.classList.remove('hidden');
+      requestAnimationFrame(() => document.getElementById('closeComparisonModalBtn')?.focus());
+    }
+
+    function closeComparisonModal() {
+      if (!comparisonModal || comparisonModal.classList.contains('hidden')) return;
+      comparisonModal.classList.add('hidden');
+      restoreModalReturnFocus();
+    }
+
+    function openShortcutsModal() {
+      if (!shortcutsModal) return;
+      captureModalReturnFocus();
+      setOptionsMenuOpen(false);
+      shortcutsModal.classList.remove('hidden');
+      requestAnimationFrame(() => document.getElementById('closeShortcutsModalBtn')?.focus());
+    }
+
+    function closeShortcutsModal() {
+      if (!shortcutsModal || shortcutsModal.classList.contains('hidden')) return;
+      shortcutsModal.classList.add('hidden');
+      restoreModalReturnFocus();
+    }
+
+    document.getElementById('closeComparisonModalBtn')?.addEventListener('click', closeComparisonModal);
+    comparisonModal?.addEventListener('click', (e) => {
+      if (e.target === comparisonModal) closeComparisonModal();
+    });
+    document.getElementById('closeShortcutsModalBtn')?.addEventListener('click', closeShortcutsModal);
+    document.getElementById('openShortcutsBtn')?.addEventListener('click', () => openShortcutsModal());
+    shortcutsModal?.addEventListener('click', (e) => {
+      if (e.target === shortcutsModal) closeShortcutsModal();
+    });
+
+    function getSandboxNarrative(idx) {
+      if (idx === 0) {
+        const map = {
+          propositional: {
+            heading: 'Sandbox Lens · Propositional Knowledge ("Knowing-That")',
+            text: 'Active target: declarative propositions (P) that are true or false in reality. Classical epistemology examines what evidential and modal conditions turn accepting a true proposition into genuine knowledge.',
+            concepts: ['propositional-knowledge', 'proposition', 'truth']
+          },
+          procedural: {
+            heading: 'Sandbox Lens · Procedural Knowledge ("Knowing-How")',
+            text: 'Active target: embodied skill and practical motor competence (Gilbert Ryle). Knowing how to balance a bicycle or play an instrument cannot be reduced merely to reciting declarative rules.',
+            concepts: ['procedural-knowledge', 'propositional-knowledge']
+          },
+          acquaintance: {
+            heading: 'Sandbox Lens · Direct Knowledge by Acquaintance',
+            text: 'Active target: Bertrand Russell\'s direct perceptual encounter with experiential phenomena—hearing live acoustic timbre or tasting coffee firsthand without inferential mediation.',
+            concepts: ['acquaintance', 'empiricism']
+          }
+        };
+        return map[state.ch1Type];
+      }
+      if (idx === 1) {
+        if (state.jtbSubMode === 'nec-suff') {
+          return {
+            heading: 'Sandbox Lens · Necessity (Knows ⇒ JTB) vs. Sufficiency (JTB ⇒ Knows)',
+            text: 'Comparing two distinct logical claims: Necessity asks whether every knower must hold a justified true belief, whereas Sufficiency claims JTB alone guarantees knowledge. Gettier\'s 1963 counterexamples refute Sufficiency alone.',
+            concepts: ['necessary-sufficient', 'jtb', 'gettier-problem']
+          };
+        }
+        const diag = diagnoseJTB(state.jtb);
+        return {
+          heading: `Sandbox Lens · JTB Conditions (${diag.label})`,
+          text: `${diag.desc} Active switches — Belief: ${state.jtb.belief ? 'ON' : 'OFF'}, Truth: ${state.jtb.truth ? 'ON' : 'OFF'}, Justification: ${state.jtb.justification ? 'ON' : 'OFF'}.`,
+          concepts: ['jtb', 'belief', 'truth', 'justification', 'fallible-justification']
+        };
+      }
+      if (idx === 2) {
+        const map = {
+          cafe: {
+            heading: `Sandbox Lens · 8:15 Café Case (${state.cafeBasis === 'walk-in' ? 'Direct Live Observation' : 'Outdated Maya Calendar'})`,
+            text: state.cafeBasis === 'walk-in'
+              ? 'Walking inside to watch Leon perform directly connects your perceptual basis to the fact making "Someone is performing live music now" true—yielding genuine knowledge.'
+              : 'Relying on Maya\'s outdated listing ("Maya 8–9 p.m.") yields a true, justified belief when Leon plays independently, yet double luck severs why you believe P from what makes P true.',
+            concepts: ['gettier-problem', 'epistemic-luck', 'proposition']
+          },
+          original: {
+            heading: `Sandbox Lens · Gettier (1963) ${state.originalVariant === 'coins' ? 'Case I: 10 Coins' : 'Case II: Ford ∨ Barcelona'}`,
+            text: state.originalVariant === 'coins'
+              ? 'Smith validly deduces "The man who gets the job has 10 coins" from justified false evidence about Jones—while Smith himself gets the job with 10 coins in his own pocket!'
+              : 'From justified false evidence that "Jones owns a Ford," Smith validly deduces "Jones owns a Ford OR Brown is in Barcelona"—made true solely by Brown\'s lucky location!',
+            concepts: ['gettier-problem', 'justification', 'necessary-sufficient']
+          },
+          clock: {
+            heading: `Sandbox Lens · ${state.luckVariant === 'drawer-keys' ? 'Drawer Keys (Benign Opportunity Luck)' : `Stopped Clock (${state.clockReadTime})`}`,
+            text: state.luckVariant === 'drawer-keys'
+              ? 'Not all luck defeats knowledge! Opening a drawer for a pen and unexpectedly spotting your missing keys is benign opportunity luck—once seen in clear light, your perceptual belief is non-accidentally true.'
+              : `Reading a clock frozen at 11:20 when actual time is ${state.clockReadTime}: at 11:20 it yields accidental truth, whereas testing 11:23 exposes that the frozen display fails to track nearby times.`,
+            concepts: ['opportunity-luck', 'epistemic-luck', 'epistemic-safety']
+          }
+        };
+        return map[state.gettierCase];
+      }
+      if (idx === 3) {
+        const map = {
+          lemmas: {
+            heading: 'Sandbox Lens · "No False Lemmas" Repair & Its Limits',
+            text: 'Requiring no false inferred premise blocks Smith/Jones and Maya/Leon, yet struggles with direct perceptual beliefs (like Fake Barns or Stopped Clocks) where no explicit intermediate premise is deduced.',
+            concepts: ['no-false-lemmas', 'gettier-problem', 'fake-barns']
+          },
+          barns: {
+            heading: `Sandbox Lens · Goldman's Fake Barn County (${state.barnTargetIdx === 2 ? 'Viewing the ONE Real Barn' : 'Viewing a Papier-Mâché Facade'})`,
+            text: state.barnTargetIdx === 2
+              ? 'Henry sees the single genuine barn: his belief "That\'s a barn" is true, justified, and directly perceptually caused by a real barn—yet unsafe because four identical facades surround him!'
+              : 'Looking one field over at a papier-mâché facade produces the exact same visual appearance while yielding a false belief—demonstrating environmental epistemic luck.',
+            concepts: ['fake-barns', 'epistemic-safety', 'reliabilism']
+          },
+          safety: {
+            heading: `Sandbox Lens · Modal Safety (${state.safetyLiveView ? 'Watching Leon Live — Safe ✓' : 'Outdated Calendar — Unsafe ✗'})`,
+            text: state.safetyLiveView
+              ? 'Watching Leon on stage tracks nearby counterfactual worlds: if Leon had declined or been delayed until 8:30, you would not falsely believe music is playing right now.'
+              : 'Maya\'s uncorrected calendar outputs "Live music!" even in nearby worlds where Leon declined or arrived late—violating Ernest Sosa and Duncan Pritchard\'s Safety condition.',
+            concepts: ['epistemic-safety', 'virtue-epistemology', 'aptness']
+          },
+          thermometer: {
+            heading: `Sandbox Lens · 99.9% Digital Thermometer (Room: ${state.roomTemp}°C${state.backupThermometer ? ' + Working Backup' : ''})`,
+            text: state.backupThermometer
+              ? 'Adding an independent working thermometer restores modal tracking across 18°C–24°C, reconnecting true belief to a functioning reliable method.'
+              : `Thermometer #1 has a 999/1,000 historical track record yet its display is frozen at 20°C! At ${state.roomTemp}°C, ${state.roomTemp === 20 ? 'outcome and past record look fine, yet nearby temperatures expose a broken method.' : 'the stuck 20°C readout diverges from actual room temperature!'}`,
+            concepts: ['epistemic-safety', 'reliabilism', 'epistemic-luck']
+          }
+        };
+        return map[state.repairMode];
+      }
+      if (idx === 4) {
+        const map = {
+          empiricism: {
+            heading: `Sandbox Lens · Empiricism & ${state.pondMysteryActive ? 'Mystery Pond Induction / Goodman\'s "Grue"' : 'Hume\'s Swan Pond'}`,
+            text: state.pondMysteryActive
+              ? 'Sampling an unknown world-law: finite white-swan observations before threshold n = 6 cannot deductively distinguish "All swans are white," a 90/10 mixed population, or Nelson Goodman\'s time-indexed "Grue" shift!'
+              : `Observed ${state.swanCount} swan${state.swanCount === 1 ? '' : 's'} a posteriori. ${state.swanCount >= 8 ? 'Swan #8 is black—one counterexample refutes universal enumerative induction!' : 'Each white swan raises inductive confidence without yielding deductive necessity.'}`,
+            concepts: ['empiricism', 'induction', 'grue-paradox', 'a-posteriori']
+          },
+          rationalism: {
+            heading: 'Sandbox Lens · Rationalism & Deductive A Priori Necessity',
+            text: 'While sensory refraction bends a straight stick in water, pure reason grasps universal necessities (a² + b² = c²) whose truth holds independently of sensory sampling.',
+            concepts: ['rationalism', 'a-priori']
+          },
+          kant: {
+            heading: 'Sandbox Lens · Kant\'s Transcendental Synthesis',
+            text: 'Raw sensory intuitions stream into the mind\'s a priori categories (Space, Time, Causality): "Thoughts without content are empty, intuitions without concepts are blind."',
+            concepts: ['kantian-synthesis', 'a-priori', 'a-posteriori']
+          }
+        };
+        return map[state.sourceMode];
+      }
+      if (idx === 5) {
+        const map = {
+          foundationalism: {
+            heading: 'Sandbox Lens · Foundationalism (Warrant-Flow Pyramid)',
+            text: 'Click any basic bedrock belief or inferred node to defeat/restore it: basic perceptual/axiomatic nodes anchor the base, and defeating supporting pillars collapses dependent upper claims.',
+            concepts: ['foundationalism', 'agrippas-trilemma']
+          },
+          coherentism: {
+            heading: `Sandbox Lens · Coherentism (${state.coherentismWorldTether ? 'Tethered Web of Belief' : 'Untethered — BonJour\'s Isolation Objection!'})`,
+            text: state.coherentismWorldTether
+              ? 'Mutual cross-links stabilize individual node defeats across Quine\'s web while the Perceptual World Tether anchors coherence to empirical reality.'
+              : 'Perceptual World Tether SEVERED: internal consistency remains intact, yet without experiential input the web cannot distinguish reality from a coherent fairy tale (BonJour\'s Isolation Objection)!',
+            concepts: ['coherentism', 'agrippas-trilemma', 'empiricism']
+          },
+          infinitism: {
+            heading: 'Sandbox Lens · Infinitism (Non-Repeating Evidential Chain)',
+            text: 'Peter Klein\'s infinitism: warrant flows along an open-ended chain of non-repeating reasons (… → R6 → R5 → … → Claim P); severing an upstream link halts downstream warrant.',
+            concepts: ['infinitism', 'agrippas-trilemma']
+          },
+          circular: {
+            heading: 'Sandbox Lens · Vicious Circularity (0% Non-Circular Warrant)',
+            text: 'In a closed loop (A → B → … → G → A) with no basic anchor or broad perceptual web, internal activity circulates endlessly while non-circular epistemic warrant stays at 0%.',
+            concepts: ['circular-reasoning', 'agrippas-trilemma']
+          }
+        };
+        return map[state.structureMode];
+      }
+      if (idx === 6) {
+        const map = {
+          none: {
+            heading: `Sandbox Lens · Skeptical Closure Paradox (${state.vatLevel}% Vat Dial)`,
+            text: 'By Epistemic Closure (P1: K(Hands) ⇒ K(¬Vat)) and Vat Insensitivity (P2: ¬K(¬Vat)), the skeptic deduces ∴ ¬K(Hands). Test which logical joint Moore, Nozick, or Fallibilists attack!',
+            concepts: ['epistemic-closure', 'brain-in-a-vat', 'skepticism']
+          },
+          cogito: {
+            heading: 'Sandbox Lens · Descartes\' Cogito ("I Think, Therefore I Am")',
+            text: 'Even at 100% Brain-in-a-Vat simulation, conscious doubting itself proves a thinking subject exists—securing first-person mental knowledge while leaving external hands contested.',
+            concepts: ['cogito', 'brain-in-a-vat', 'rationalism']
+          },
+          moore: {
+            heading: 'Sandbox Lens · G.E. Moore\'s Modus Tollens Shift (Attacking P2)',
+            text: 'Moore keeps Closure (P1) intact and flips the syllogism: "Here is one hand" (K(Hands)) is far more rationally certain than skeptical metaphysics, therefore ¬P2 — we DO know ¬Vat!',
+            concepts: ['moorean-shift', 'epistemic-closure', 'skepticism']
+          },
+          nozick: {
+            heading: 'Sandbox Lens · Nozick & Dretske Sensitivity (Severing Closure P1)',
+            text: 'Sensitivity grants K(Hands) in ordinary nearby worlds AND grants ¬K(¬Vat) in distant vat worlds—escaping skepticism by denying Epistemic Closure (severing P1)!',
+            concepts: ['epistemic-closure', 'epistemic-safety', 'skepticism']
+          },
+          fallibilism: {
+            heading: 'Sandbox Lens · Fallibilist Safety & Best Explanation (Defusing P2)',
+            text: 'Fallibilism rejects the skeptic\'s assumption that knowing requires 100% logical infallibility: strong perceptual warrant + abductive explanatory fit justify ordinary claims defeasibly.',
+            concepts: ['fallibilism', 'epistemic-closure', 'bayesian-epistemology']
+          }
+        };
+        return map[state.skepticResponse];
+      }
+      if (idx === 7) {
+        if (state.bayesConvergence) {
+          return {
+            heading: 'Sandbox Lens · Intersubjective Convergence ("Washing Out of Priors")',
+            text: 'An 80% Optimist and a 10% Skeptic update on the same sequence of experimental likelihood ratios—converging above 99% agreement within six shared experiments.',
+            concepts: ['washing-out-priors', 'bayesian-epistemology', 'credence']
+          };
+        }
+        const postPct = (computeBayesPosterior(state.bayesPrior, state.bayesSens, state.bayesFpr) * 100).toFixed(1);
+        return {
+          heading: `Sandbox Lens · Bayesian ${state.bayesVisualMode === 'grid' ? '10×10 Natural-Frequency Grid' : 'Unit Probability Square'} (P(H|E) = ${postPct}%)`,
+          text: state.bayesVisualMode === 'grid'
+            ? `Out of 100 cases at a ${state.bayesPrior}% prior, discrete icon counting shows why false alarms from the ${100 - state.bayesPrior}% non-H majority compete directly against true hits—yielding P(H|E) = ${postPct}%.`
+            : `Updating Prior ${state.bayesPrior}% with ${state.bayesSens}% Sensitivity and ${state.bayesFpr}% False-Positive rate yields Posterior P(H|E) = ${postPct}%. Switch to 100 Cases (10×10 Grid) to count discrete icons!`,
+          concepts: ['base-rate-fallacy', 'prior-posterior', 'bayesian-epistemology']
+        };
+      }
+      if (idx === 8) {
+        if (state.popperMode === 'kuhn') {
+          return {
+            heading: `Sandbox Lens · Thomas Kuhn (${state.kuhnAnomalies >= 5 ? 'Revolutionary Paradigm Shift!' : `${state.kuhnAnomalies}/5 Stubborn Anomalies`})`,
+            text: state.kuhnAnomalies >= 5
+              ? 'Anomaly crisis reached critical mass (5/5): normal science gives way to a revolutionary paradigm shift that reconfigures the entire theoretical geometry!'
+              : 'Normal science operates within a shared paradigm, tolerating isolated anomalies until stubborn discrepancies accumulate toward crisis.',
+            concepts: ['paradigm-shift', 'falsificationism']
+          };
+        }
+        if (state.popperMode === 'adhoc') {
+          return {
+            heading: 'Sandbox Lens · Unfalsifiable Pseudo-Science & Ad Hoc Immunization',
+            text: 'Whenever an empirical probe threatens the claim, an ad hoc excuse shifts the target—surviving every conceivable observation at the cost of zero empirical content.',
+            concepts: ['ad-hoc-hypothesis', 'demarcation-problem', 'falsificationism']
+          };
+        }
+        return {
+          heading: `Sandbox Lens · Popperian Risk Gate (1.75" ± ${state.popperToleranceArcsec.toFixed(2)}")`,
+          text: `Narrow tolerance (±${state.popperToleranceArcsec.toFixed(2)}") forbids most conceivable outcomes—maximizing Empirical Content and potential Corroboration while risking clear refutation if ${state.popperTestNewtonian ? 'Newtonian 0.87" is observed!' : 'rival data arrives.'}`,
+          concepts: ['falsificationism', 'corroboration', 'demarcation-problem']
+        };
+      }
+      if (idx === 9) {
+        const ev = evaluateModalModel();
+        return {
+          heading: `Sandbox Lens · Kripke Model (${state.modal.reflexive ? 'S5 Knowledge Kₐp' : 'KD45 Belief Bₐp'}${state.modalPuzzle.activeId === 2 ? ' · 4-World Puzzle' : ''})`,
+          text: state.modal.showBob
+            ? `Live valuation at w₁: Kₐp=${ev.kaP ? 'TRUE' : 'FALSE'}, K_bp=${ev.kbP ? 'TRUE' : 'FALSE'}, Mutual E_{a,b}p=${ev.egP ? 'TRUE' : 'FALSE'}, Common C_{a,b}p=${ev.commonP ? 'TRUE' : 'FALSE'}. Click worlds or ~ₐ/~_b links to test modal accessibility!`
+            : `Live valuation at w₁: p=${ev.pTrue ? 'TRUE' : 'FALSE'}, ${state.modal.reflexive ? 'Kₐp' : 'Bₐp'}=${ev.kaP ? 'TRUE' : 'FALSE'}. Knowledge holds iff p holds in every world accessible from w₁.`,
+          concepts: state.modal.showBob ? ['common-knowledge', 'kripke-semantics', 'public-announcement'] : ['epistemic-logic', 'kripke-semantics', 's5-axioms']
+        };
+      }
+      if (idx === 10) {
+        return {
+          heading: `Sandbox Lens · Social Network (Trust ${state.outsiderTrustPct}% · Witness Weight ${state.witnessCredibilityPct}%)`,
+          text: `Adjusting Outsider Trust Openness (${state.outsiderTrustPct}%) and Key Witness Credibility Weight (${state.witnessCredibilityPct}%) continuously models how Nguyen's echo barriers and Fricker's testimonial injustice govern community truth convergence.`,
+          concepts: ['social-epistemology', 'echo-chamber', 'epistemic-injustice', 'testimony']
+        };
+      }
+      if (idx === 11) {
+        const map = {
+          opacity: {
+            heading: `Sandbox Lens · Black-Box Deep Net (Latent X-Ray ${state.aiXray ? 'ON' : 'OFF'})`,
+            text: 'Even with latent weight X-Ray exposed, billion-parameter matrices remain cognitively opaque to step-by-step human inspection—pitting Access Internalism against calibrated Process Reliabilism.',
+            concepts: ['epistemic-opacity', 'reliabilism', 'algorithmic-epistemology']
+          },
+          hallucination: {
+            heading: 'Sandbox Lens · Ungrounded Parametric LLM (Symbol Grounding Gap)',
+            text: 'Next-token probability maximizes syntactic plausibility without causal contact with primary sources—generating confident, fabricated DOIs and citations.',
+            concepts: ['ai-hallucination', 'symbol-grounding', 'algorithmic-epistemology']
+          },
+          rag: {
+            heading: 'Sandbox Lens · Grounded RAG + Deterministic Citation Verifier',
+            text: 'Coupling language generation to primary-source retrieval and deterministic verification re-attaches Plato\'s Tether, blocking unanchored claims before output.',
+            concepts: ['platos-tether', 'algorithmic-epistemology', 'reliabilism']
+          },
+          collapse: {
+            heading: `Sandbox Lens · Recursive Synthetic Training (${state.aiFreshData ? 'Fresh Empirical Data Anchored ✓' : 'Model Collapse!'})`,
+            text: state.aiFreshData
+              ? 'Injecting fresh real-world empirical observations across AI generations preserves tail variance and prevents distributional drift.'
+              : 'Training successive AI generations recursively on synthetic AI outputs erodes tail diversity and amplifies errors (Model Collapse).',
+            concepts: ['model-collapse', 'empiricism', 'algorithmic-epistemology']
+          }
+        };
+        return map[state.aiMode];
+      }
+      return null;
+    }
+
+    function syncBeatOrSandboxNarrative() {
+      const ch = chapters[state.chapterIndex];
+      if (!ch || ch.isQuiz) return;
+      const resumeBtn = document.getElementById('resumeStepNarrativeBtn');
+      const beat = ch.beats[state.beatIndex] || ch.beats[0];
+      if (state.userInteracted) {
+        const sb = getSandboxNarrative(state.chapterIndex);
+        if (sb) {
+          beatHeading.textContent = sb.heading;
+          beatNarration.innerHTML = annotateConceptsHTML(sb.text);
+          renderSceneConceptPills(sb.concepts);
+          if (resumeBtn) {
+            resumeBtn.textContent = `Resume Step ${state.beatIndex + 1} ↺`;
+            resumeBtn.classList.remove('hidden');
+          }
+          return;
+        }
+      }
+      if (resumeBtn) resumeBtn.classList.add('hidden');
+      beatHeading.textContent = beat.heading;
+      beatNarration.innerHTML = annotateConceptsHTML(beat.text);
+      renderSceneConceptPills();
+    }
+
+    document.getElementById('resumeStepNarrativeBtn')?.addEventListener('click', () => {
+      state.userInteracted = false;
+      setBeat(state.beatIndex, true, { historyMode: 'replace' });
+      updateModeBadge();
+    });
+
+    function renderSceneConceptPills(overrideIds = null) {
       const pillWrap = document.getElementById('sceneConceptPills');
       if (!pillWrap) return;
       pillWrap.innerHTML = '';
-      const stepList = (STEP_CONCEPT_MAP[state.chapterIndex] && STEP_CONCEPT_MAP[state.chapterIndex][state.beatIndex]) || ['epistemology'];
+      const stepList = Array.isArray(overrideIds) && overrideIds.length > 0
+        ? overrideIds
+        : ((STEP_CONCEPT_MAP[state.chapterIndex] && STEP_CONCEPT_MAP[state.chapterIndex][state.beatIndex]) || ['epistemology']);
       stepList.forEach(cId => {
         const c = CONCEPTS[cId];
         if (!c) return;
@@ -3590,6 +4331,7 @@
         renderNav();
       }
       updatePlayPauseUI();
+      syncBeatOrSandboxNarrative();
       savePersistedState();
     }
 
@@ -3802,6 +4544,7 @@
           ch3Clock: null,
           ch4Thermo: null,
           ch6Trilemma: null,
+          ch7Closure: null,
           ch8GuessPct: 85,
           ch8Committed: false,
           ch9Demarcation: null,
@@ -3810,11 +4553,23 @@
         };
         state.modalPuzzle = { activeId: 0, showHint: false, solved1: false, solved2: false };
         state.crackedFoundation = false;
+        state.defeatedNodes = new Set();
+        state.coherentismWorldTether = true;
+        state.pondMysteryActive = false;
+        state.pondLaw = 'classic-black8';
+        state.pondBet = null;
+        state.pondRevealed = false;
+        state.bayesIsolatePositives = false;
+        state.popperToleranceArcsec = 0.20;
+        state.popperTestNewtonian = false;
+        state.outsiderTrustPct = 85;
+        state.witnessCredibilityPct = 95;
         state.roomTemp = 20;
         state.backupThermometer = false;
         state.aiXray = false;
         state.aiFreshData = false;
         state.bayesConvergence = false;
+        setOptionsMenuOpen(false);
         state.socratic.busy = false;
         state.socratic.history = [];
         state.socratic.customSuggestions = null;
@@ -4001,10 +4756,11 @@
       }
       if (idx === 6) {
         const map = {
-          none: `Brain-in-a-Vat Dial (${state.vatLevel}%): test sensory underdetermination across worlds.`,
+          none: `Skeptical Closure (${state.vatLevel}% Vat): P1 + P2 deduce ¬K(Hands) — click P1 or P2 on canvas!`,
           cogito: 'Descartes\' Cogito: even inside a vat, conscious doubting proves "I exist."',
-          moore: 'G.E. Moore\'s "Two Hands": commonsense premises outweigh speculative skeptical premises.',
-          fallibilism: 'Fallibilism: knowledge requires strong defeasible warrant, not 100% infallibility.'
+          moore: 'G.E. Moore\'s Modus Tollens: K(Hands) + P1 reverses the syllogism to refute P2!',
+          nozick: 'Nozick Sensitivity: severs Epistemic Closure (P1) so K(Hands) coexists with ¬K(¬Vat)!',
+          fallibilism: 'Fallibilism: rejects P2\'s infallibilist threshold via Safety & Best Explanation.'
         };
         return map[state.skepticResponse];
       }
@@ -4538,28 +5294,54 @@
           ? `<div class="text-[10px] font-mono text-[var(--link)] pt-0.5">Verifier checked ${corpusCount} primary sources &rarr; 0 DOI/author matches (hallucination refused).</div>`
           : '';
 
-        compDiv.innerHTML = `
-          <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--warning)]/60 space-y-1">
-            <div class="flex items-center justify-between gap-1">
-              <span class="font-bold text-[11px] text-[var(--warning)]">A. Raw Parametric Weights</span>
-              <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--content)] text-[var(--warning)] whitespace-nowrap shrink-0">0 Corpus Anchors</span>
+        const panelAHtml = `
+          <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--warning)]/60 space-y-1.5 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-xs text-[var(--warning)]">A. Raw Parametric Weights</span>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--content)] text-[var(--warning)] whitespace-nowrap shrink-0">0 Corpus Anchors</span>
+              </div>
+              <p class="text-xs text-[var(--foreground)] leading-relaxed">${escapeHtml(res.ungrounded.answer)}</p>
             </div>
-            <p class="text-[11px] text-[var(--foreground)] leading-snug">${escapeHtml(res.ungrounded.answer)}</p>
-            <div class="text-[10px] text-[var(--muted-foreground)] italic">
+            <div class="text-[11px] text-[var(--muted-foreground)] italic pt-1 border-t border-[var(--card-border)]">
               ${uWarnings.length ? `<strong class="text-[var(--warning)] not-italic">${escapeHtml(uWarnings.join(' · '))}.</strong> ` : ''}${escapeHtml(res.ungrounded.note)}
             </div>
           </div>
-
-          <div class="p-2 rounded-lg bg-[var(--card)] border ${gBorder} space-y-1">
-            <div class="flex items-center justify-between gap-1">
-              <span class="font-bold text-[11px] ${gTone}">B. Grounded RAG + Verifier</span>
-              <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--secondary)] ${gTone} whitespace-nowrap shrink-0">${escapeHtml(gBadgeText)}</span>
+        `;
+        const panelBHtml = `
+          <div class="p-3 rounded-xl bg-[var(--card)] border ${gBorder} space-y-1.5 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-xs ${gTone}">B. Grounded RAG + Verifier</span>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--secondary)] ${gTone} whitespace-nowrap shrink-0">${escapeHtml(gBadgeText)}</span>
+              </div>
+              <p class="text-xs text-[var(--foreground)] leading-relaxed">${escapeHtml(gAudit.cleanedDisplayAnswer || res.grounded.answer)}</p>
+              ${trapTraceHtml}
             </div>
-            <p class="text-[11px] text-[var(--foreground)] leading-snug">${escapeHtml(gAudit.cleanedDisplayAnswer || res.grounded.answer)}</p>
-            ${trapTraceHtml}
-            ${verifiedListHtml ? `<div class="pt-1 border-t border-[var(--card-border)] space-y-0.5">${verifiedListHtml}</div>` : ''}
+            ${verifiedListHtml ? `<div class="pt-1.5 border-t border-[var(--card-border)] space-y-0.5">${verifiedListHtml}</div>` : ''}
           </div>
         `;
+
+        compDiv.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-mono uppercase text-[var(--muted-foreground)]">Dual Grounding Result</span>
+            <button type="button" class="expand-grounding-modal-btn text-[11px] font-semibold px-2 py-0.5 rounded bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--link)] transition">Expand Side-by-Side &#10530;</button>
+          </div>
+          ${panelAHtml}
+          ${panelBHtml}
+        `;
+        compDiv.querySelector('.expand-grounding-modal-btn').addEventListener('click', () => {
+          openComparisonModal({
+            badge: 'Chapter 12 · Dual Algorithmic Grounding Experiment',
+            title: 'Raw Parametric Weights vs. Grounded RAG + Citation Verifier',
+            html: `
+              <div class="mb-3 p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs">
+                <strong class="text-[var(--foreground)]">Prompt Audited:</strong> <span class="text-[var(--muted-foreground)]">${escapeHtml(lab.groundingQuery)}</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-stretch">${panelAHtml}${panelBHtml}</div>
+            `
+          });
+        });
         wrap.appendChild(compDiv);
       }
 
@@ -5118,32 +5900,145 @@
 
         if (state.sourceMode === 'empiricism') {
           const lab = document.createElement('div');
-          lab.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2';
-          const hasBlack = state.swanCount >= 8;
-          lab.innerHTML = `
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-semibold">Hume's Swan Counter:</span>
-              <span class="font-mono">${state.swanCount} / 8 observed</span>
-            </div>
-            <div class="text-xs text-[var(--muted-foreground)]">
-              ${hasBlack
-                ? 'Swan #8 is BLACK! Universal claim "All swans are white" is falsified by a single counterexample.'
-                : `Observed ${state.swanCount} white swans so far. Inductive confidence rises, yet cannot guarantee the next swan.`}
-            </div>
-          `;
-          const btnRow = document.createElement('div');
-          btnRow.className = 'flex gap-2';
-          const addBtn = document.createElement('button');
-          addBtn.type = 'button';
-          addBtn.className = 'flex-1 py-1.5 px-2.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold';
-          addBtn.textContent = state.swanCount < 8 ? 'Observe Next Swan (+1)' : 'Reset Pond (1 Swan)';
-          addBtn.addEventListener('click', () => {
-            pauseForSandbox();
-            state.swanCount = state.swanCount < 8 ? state.swanCount + 1 : 1;
-            renderControls();
-          });
-          btnRow.appendChild(addBtn);
-          lab.appendChild(btnRow);
+          lab.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2 text-xs';
+          const maxSwans = state.pondMysteryActive ? (state.pondRevealed ? 10 : 6) : 8;
+
+          if (!state.pondMysteryActive) {
+            const hasBlack = state.swanCount >= 8;
+            lab.innerHTML = `
+              <div class="flex items-center justify-between">
+                <span class="font-semibold">Hume's Classic Swan Pond:</span>
+                <span class="font-mono">${state.swanCount} / 8 observed</span>
+              </div>
+              <div class="text-[var(--muted-foreground)] leading-snug">
+                ${hasBlack
+                  ? 'Swan #8 is BLACK! Universal claim "All swans are white" is falsified by a single counterexample.'
+                  : `Observed ${state.swanCount} white swans so far. Inductive confidence rises, yet cannot deductively guarantee the next swan.`}
+              </div>
+            `;
+            const btnRow = document.createElement('div');
+            btnRow.className = 'grid grid-cols-2 gap-1.5';
+            const addBtn = document.createElement('button');
+            addBtn.type = 'button';
+            addBtn.className = 'py-1.5 px-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold';
+            addBtn.textContent = state.swanCount < 8 ? 'Observe Swan (+1)' : 'Reset Pond (1)';
+            addBtn.addEventListener('click', () => {
+              pauseForSandbox();
+              state.swanCount = state.swanCount < 8 ? state.swanCount + 1 : 1;
+              renderControls();
+            });
+            const mysBtn = document.createElement('button');
+            mysBtn.type = 'button';
+            mysBtn.className = 'py-1.5 px-2 rounded-lg bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--primary)]/60 text-[var(--link)] font-semibold transition';
+            mysBtn.textContent = 'Mystery Pond ("Grue")';
+            mysBtn.addEventListener('click', () => {
+              pauseForSandbox();
+              sampleNextMysteryPond();
+              renderControls();
+            });
+            btnRow.appendChild(addBtn);
+            btnRow.appendChild(mysBtn);
+            lab.appendChild(btnRow);
+          } else {
+            const lawDescriptions = {
+              'all-white': {
+                name: 'Uniform Law: 100% White Swans',
+                matchBet: 'all-white',
+                note: 'All 10 swans remained white—yet notice the first 6 observations looked identical to the Black-Minority and Goodman-"Grue" ponds!'
+              },
+              'mixed-rare': {
+                name: '90/10 Mixed Pond (Rare Black Swan #8)',
+                matchBet: 'mixed-rare',
+                note: 'A 10% black-swan subpopulation hid unspotted across your first 6 samples until Swan #8 appeared!'
+              },
+              'migrant-n7': {
+                name: 'Seasonal Migrant Arrival After n = 6',
+                matchBet: 'shift-grue',
+                note: 'Past uniformity reflected a temporary local season: migrant black swans arrived starting at observation #7!'
+              },
+              'goodman-grue': {
+                name: 'Nelson Goodman\'s "Grue" Shift (White ≤ 6, Emerald > 6)',
+                matchBet: 'shift-grue',
+                note: 'Every swan before T₀ (n = 6) was BOTH "White" AND "Grue" (white-until-6, emerald-after-6), demonstrating Goodman\'s New Riddle of Induction!'
+              }
+            };
+            const lawMeta = lawDescriptions[state.pondLaw] || lawDescriptions['goodman-grue'];
+            const betWon = state.pondRevealed && state.pondBet === lawMeta.matchBet;
+
+            lab.innerHTML = `
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-[var(--link)]">Mystery Pond Induction Lab</span>
+                <span class="font-mono text-[11px]">${state.swanCount} / ${maxSwans} seen</span>
+              </div>
+              <p class="text-[var(--muted-foreground)] leading-snug">
+                ${!state.pondRevealed
+                  ? `Pre-T₀ sample: all <strong>${state.swanCount}</strong> observed swans are white. Sample up to n = 6, then bet on the hidden world-law governing observations #7–#10:`
+                  : `<strong class="${betWon ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">${betWon ? 'Bet Matched ✓' : 'Underdetermination Revealed →'} ${escapeHtml(lawMeta.name)}:</strong> ${escapeHtml(lawMeta.note)}`}
+              </p>
+            `;
+
+            if (!state.pondRevealed) {
+              if (state.swanCount < 6) {
+                const sampleMoreBtn = document.createElement('button');
+                sampleMoreBtn.type = 'button';
+                sampleMoreBtn.className = 'w-full py-1.5 px-2.5 rounded-lg bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] font-semibold';
+                sampleMoreBtn.textContent = `Observe Pre-T₀ Swan (+1 → ${state.swanCount + 1}/6)`;
+                sampleMoreBtn.addEventListener('click', () => {
+                  pauseForSandbox();
+                  state.swanCount = Math.min(6, state.swanCount + 1);
+                  renderControls();
+                });
+                lab.appendChild(sampleMoreBtn);
+              }
+              const betGrid = document.createElement('div');
+              betGrid.className = 'grid grid-cols-1 gap-1 pt-0.5';
+              [
+                { k: 'all-white', label: 'Bet A: Permanently 100% White Law' },
+                { k: 'mixed-rare', label: 'Bet B: Mixed Population (Rare Black Minority)' },
+                { k: 'shift-grue', label: 'Bet C: Post-T₀ Shift / Goodman\'s "Grue" Rule' }
+              ].forEach(bOpt => {
+                const bb = document.createElement('button');
+                bb.type = 'button';
+                bb.className = 'w-full text-left py-1.5 px-2.5 rounded-lg bg-[var(--primary)]/15 hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] border border-[var(--primary)]/50 font-semibold transition text-[11px]';
+                bb.textContent = bOpt.label;
+                bb.addEventListener('click', () => {
+                  pauseForSandbox();
+                  state.pondBet = bOpt.k;
+                  state.pondRevealed = true;
+                  state.swanCount = 10;
+                  renderControls();
+                });
+                betGrid.appendChild(bb);
+              });
+              lab.appendChild(betGrid);
+            }
+
+            const footRow = document.createElement('div');
+            footRow.className = 'flex items-center justify-between gap-2 pt-1 border-t border-[var(--card-border)]';
+            const nextMysBtn = document.createElement('button');
+            nextMysBtn.type = 'button';
+            nextMysBtn.className = 'flex-1 py-1 px-2 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-[11px]';
+            nextMysBtn.textContent = 'New Mystery Pond ↻';
+            nextMysBtn.addEventListener('click', () => {
+              pauseForSandbox();
+              sampleNextMysteryPond();
+              renderControls();
+            });
+            const classicBtn = document.createElement('button');
+            classicBtn.type = 'button';
+            classicBtn.className = 'py-1 px-2 rounded bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[11px]';
+            classicBtn.textContent = 'Classic Hume';
+            classicBtn.addEventListener('click', () => {
+              pauseForSandbox();
+              state.pondMysteryActive = false;
+              state.pondLaw = 'classic-black8';
+              state.swanCount = 4;
+              renderControls();
+            });
+            footRow.appendChild(nextMysBtn);
+            footRow.appendChild(classicBtn);
+            lab.appendChild(footRow);
+          }
           interactiveControls.appendChild(lab);
         }
       }
@@ -5228,53 +6123,199 @@
           btn.addEventListener('click', () => {
             pauseForSandbox();
             state.structureMode = s.key;
+            state.defeatedNodes = new Set();
+            if (s.key !== 'foundationalism') state.crackedFoundation = false;
             triggerDoubt(0);
             renderControls();
           });
           interactiveControls.appendChild(btn);
         });
 
+        // Live Warrant-Flow Readout & Node Defeat Surgery Card
+        const wInfo = computeAgrippaWarrant();
+        const layoutNow = getTargetLayout(state.structureMode);
+        const warrantBox = document.createElement('div');
+        warrantBox.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2 text-xs';
+        const wTone = wInfo.primaryScore >= 70
+          ? 'text-[var(--success)]'
+          : wInfo.primaryScore >= 30
+            ? 'text-[var(--warning)]'
+            : 'text-[var(--error)]';
+        warrantBox.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-[var(--foreground)]">Target Claim Warrant:</span>
+            <span class="font-mono font-bold ${wTone}">${wInfo.primaryScore}%</span>
+          </div>
+          <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">${escapeHtml(wInfo.statusText)}</div>
+          <div class="pt-1 border-t border-[var(--card-border)] space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-[var(--muted-foreground)]">Click node (canvas or pill) to defeat/restore:</span>
+              ${(state.defeatedNodes.size > 0 || state.crackedFoundation)
+                ? '<button type="button" class="restore-all-agrippa text-[var(--link)] font-semibold hover:underline">Restore All</button>'
+                : ''}
+            </div>
+            <div class="agrippa-node-pills flex flex-wrap gap-1" role="group" aria-label="Toggle individual belief node warrant"></div>
+          </div>
+        `;
+        const restoreAllBtn = warrantBox.querySelector('.restore-all-agrippa');
+        if (restoreAllBtn) {
+          restoreAllBtn.addEventListener('click', () => {
+            pauseForSandbox();
+            state.defeatedNodes = new Set();
+            state.crackedFoundation = false;
+            state.coherentismWorldTether = true;
+            triggerDoubt(0);
+            renderControls();
+          });
+        }
+        const nPills = warrantBox.querySelector('.agrippa-node-pills');
+        layoutNow.positions.forEach((pos, nIdx) => {
+          const isDef = state.defeatedNodes.has(nIdx) || (state.structureMode === 'foundationalism' && state.crackedFoundation && (nIdx === 3 || nIdx === 4));
+          const nb = document.createElement('button');
+          nb.type = 'button';
+          nb.setAttribute('aria-pressed', String(isDef));
+          nb.className = `px-1.5 py-0.5 rounded font-mono text-[10px] border transition ${
+            isDef
+              ? 'bg-[var(--card)] text-[var(--error)] border-[var(--error)]/70 line-through'
+              : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'
+          }`;
+          nb.textContent = `${pos.label.replace('Basic ', '').replace('Inferred ', '')}: ${wInfo.scores[nIdx]}%`;
+          nb.addEventListener('click', () => {
+            pauseForSandbox();
+            toggleAgrippaNodeDefeat(nIdx);
+            renderControls();
+          });
+          nPills.appendChild(nb);
+        });
+        interactiveControls.appendChild(warrantBox);
+
         const actionRow = document.createElement('div');
-        actionRow.className = 'flex flex-col gap-1.5 pt-1';
+        actionRow.className = 'flex flex-col gap-1.5 pt-0.5';
+
+        if (state.structureMode === 'foundationalism') {
+          const crackBtn = document.createElement('button');
+          crackBtn.type = 'button';
+          crackBtn.className = `w-full py-1.5 px-3 rounded-lg text-xs font-semibold border transition ${
+            state.crackedFoundation
+              ? 'bg-[var(--secondary)] text-[var(--warning)] border-[var(--warning)]'
+              : 'bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)]'
+          }`;
+          crackBtn.textContent = state.crackedFoundation
+            ? 'Repair Cracked Foundation Pillars (Sense 1 & 2)'
+            : 'Test: What If Foundation Pillars Crack?';
+          crackBtn.addEventListener('click', () => {
+            pauseForSandbox();
+            state.crackedFoundation = !state.crackedFoundation;
+            if (!state.crackedFoundation) {
+              state.defeatedNodes.delete(3);
+              state.defeatedNodes.delete(4);
+            }
+            triggerDoubt(3);
+            renderControls();
+          });
+          actionRow.appendChild(crackBtn);
+        } else if (state.structureMode === 'coherentism') {
+          const tetherBtn = document.createElement('button');
+          tetherBtn.type = 'button';
+          tetherBtn.className = `w-full py-1.5 px-3 rounded-lg text-xs font-semibold border transition ${
+            state.coherentismWorldTether
+              ? 'bg-[var(--content)] hover:bg-[var(--secondary)] border-[var(--border)] text-[var(--foreground)]'
+              : 'bg-[var(--secondary)] text-[var(--warning)] border-[var(--warning)]'
+          }`;
+          tetherBtn.textContent = state.coherentismWorldTether
+            ? 'Sever Perceptual World Tether (Test BonJour Isolation)'
+            : 'Perceptual Tether SEVERED (15% Fiction!) — Re-Attach';
+          tetherBtn.addEventListener('click', () => {
+            pauseForSandbox();
+            state.coherentismWorldTether = !state.coherentismWorldTether;
+            triggerDoubt(0);
+            renderControls();
+          });
+          actionRow.appendChild(tetherBtn);
+        }
+
         const shockBtn = document.createElement('button');
         shockBtn.type = 'button';
         shockBtn.className = 'w-full py-1.5 px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold';
         shockBtn.textContent = 'Inject Skeptical Doubt Shockwave';
         shockBtn.addEventListener('click', () => {
           pauseForSandbox();
-          const randNode = Math.floor(Math.random() * 5);
+          const randNode = Math.floor(Math.random() * 7);
           triggerDoubt(randNode);
         });
         actionRow.appendChild(shockBtn);
-
-        if (state.structureMode === 'foundationalism') {
-          const crackBtn = document.createElement('button');
-          crackBtn.type = 'button';
-          crackBtn.className = 'w-full py-1.5 px-3 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--border)] text-xs';
-          crackBtn.textContent = state.crackedFoundation
-            ? 'Repair Cracked Foundation'
-            : 'Test: What If a Foundation Cracks?';
-          crackBtn.addEventListener('click', () => {
-            pauseForSandbox();
-            state.crackedFoundation = !state.crackedFoundation;
-            triggerDoubt(4);
-            renderControls();
-          });
-          actionRow.appendChild(crackBtn);
-        }
         interactiveControls.appendChild(actionRow);
       }
 
       else if (idx === 6) {
+        // Predict-Before-Reveal Micro-Challenge (Ch 7: Skeptical Closure Surgery)
+        const cloPick = state.predictions.ch7Closure;
+        const cloBox = document.createElement('div');
+        cloBox.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--warning)]/60 space-y-2 text-xs';
+        const cloLabels = {
+          moore: 'Moore\'s Shift',
+          nozick: 'Deny Closure (P1)',
+          concede: 'Concede ¬K(Hands)'
+        };
+        if (!cloPick) {
+          cloBox.innerHTML = `
+            <div class="font-semibold text-[var(--warning)]">Closure Paradox Surgery</div>
+            <p class="text-[var(--muted-foreground)] leading-snug">Which philosophical move keeps ordinary knowledge (<strong>K(Hands) = TRUE</strong>) while STILL conceding you cannot know you aren't in a vat (<strong>¬K(¬Vat)</strong>)?</p>
+          `;
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-3 gap-1.5';
+          [
+            { val: 'moore', label: 'Moore\'s Shift' },
+            { val: 'nozick', label: 'Deny Closure' },
+            { val: 'concede', label: 'Skepticism' }
+          ].forEach(opt => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'py-1.5 px-1.5 rounded-lg bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] font-semibold transition text-[11px]';
+            b.textContent = opt.label;
+            b.addEventListener('click', () => {
+              pauseForSandbox();
+              state.predictions.ch7Closure = opt.val;
+              state.skepticResponse = opt.val === 'moore' ? 'moore' : 'nozick';
+              savePersistedState();
+              renderControls();
+            });
+            row.appendChild(b);
+          });
+          cloBox.appendChild(row);
+        } else {
+          const right = cloPick === 'nozick';
+          const wrongNote = cloPick === 'moore'
+            ? '<strong>G.E. Moore</strong> keeps Closure (P1) and deduces <strong>K(¬Vat) = TRUE</strong>—so Moore refuses to concede ¬K(¬Vat)! '
+            : (cloPick === 'concede'
+              ? '<strong>Skepticism</strong> abandons K(Hands) altogether! '
+              : '');
+          cloBox.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold ${right ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">Prediction: ${cloLabels[cloPick]} ${right ? '✓' : '→ Closure Denied'}</span>
+              <button type="button" class="reset-closure-pred text-[11px] text-[var(--link)] hover:underline">Reset</button>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-snug">${wrongNote}<strong>Nozick &amp; Dretske's Sensitivity</strong> severs <strong>Epistemic Closure (P1)</strong>: your belief tracks hands in nearby ordinary worlds (K(Hands) ✓) even though it cannot track distant Brain-in-a-Vat worlds (¬K(¬Vat))!</p>
+          `;
+          cloBox.querySelector('.reset-closure-pred').addEventListener('click', () => {
+            pauseForSandbox();
+            state.predictions.ch7Closure = null;
+            state.skepticResponse = 'none';
+            savePersistedState();
+            renderControls();
+          });
+        }
+        interactiveControls.appendChild(cloBox);
+
         const dialBox = document.createElement('div');
-        dialBox.className = 'p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2';
+        dialBox.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1.5';
         dialBox.innerHTML = `
           <div class="flex items-center justify-between text-xs">
             <span class="font-semibold">Reality vs. Simulation Dial</span>
             <span id="vatReadout" class="font-mono">${state.vatLevel}% Vat</span>
           </div>
           <input id="vatSlider" type="range" min="0" max="100" value="${state.vatLevel}" class="w-full accent-[var(--primary)]" />
-          <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+          <div class="flex justify-between text-[11px] text-[var(--muted-foreground)]">
             <span>External World</span>
             <span>Brain in a Vat</span>
           </div>
@@ -5287,10 +6328,11 @@
         });
 
         const resps = [
-          { key: 'none', name: 'Skeptical Challenge Only', sub: 'Underdetermination: identical sensory signals' },
-          { key: 'cogito', name: 'Descartes\' Cogito', sub: '"I think, therefore I am" — awareness itself is undeniable' },
-          { key: 'moore', name: 'G.E. Moore\'s "Two Hands"', sub: 'Commonsense certainty outweighs speculative doubt' },
-          { key: 'fallibilism', name: 'Fallibilism & Bayes', sub: 'Knowledge requires strong evidence, not 100% infallibility' }
+          { key: 'none', name: '1. Skeptical Closure Argument', sub: 'P1 (Closure) + P2 (¬K(¬Vat)) ⇒ ∴ ¬K(Hands)' },
+          { key: 'moore', name: '2. G.E. Moore\'s Modus Tollens (Refute P2)', sub: 'K(Hands) + P1 reverses deduction ⇒ ∴ K(¬Vat)!' },
+          { key: 'nozick', name: '3. Nozick Sensitivity (Sever Closure P1)', sub: 'Keep K(Hands) ✓ AND ¬K(¬Vat) by denying P1' },
+          { key: 'fallibilism', name: '4. Fallibilist Safety & Abduction', sub: 'Reject P2\'s 100% infallibility threshold for knowing' },
+          { key: 'cogito', name: '5. Descartes\' Cogito Anchor', sub: '"I think, therefore I am" — vat-proof inner certainty' }
         ];
         resps.forEach(r => {
           const active = state.skepticResponse === r.key;
@@ -5378,6 +6420,58 @@
           });
         }
         interactiveControls.appendChild(gutBox);
+
+        // Visual Representation Switcher: Unit Probability Square vs. 10x10 Natural-Frequency Icon Grid
+        if (!state.bayesConvergence) {
+          const visWrap = document.createElement('div');
+          visWrap.className = 'space-y-1.5';
+          const visRow = document.createElement('div');
+          visRow.className = 'grid grid-cols-2 gap-1.5';
+          [
+            { key: 'square', label: 'Unit Square (Area)' },
+            { key: 'grid', label: '100 Cases (10×10 Grid)' }
+          ].forEach(vm => {
+            const on = state.bayesVisualMode === vm.key;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.setAttribute('aria-pressed', String(on));
+            b.className = `py-1.5 px-2 rounded-lg text-xs font-semibold border transition ${
+              on
+                ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+                : 'bg-[var(--content)] border-[var(--border)] hover:bg-[var(--secondary)] text-[var(--foreground)]'
+            }`;
+            b.textContent = vm.label;
+            b.addEventListener('click', () => {
+              pauseForSandbox();
+              state.bayesVisualMode = vm.key;
+              if (vm.key !== 'grid') state.bayesIsolatePositives = false;
+              savePersistedState();
+              renderControls();
+            });
+            visRow.appendChild(b);
+          });
+          visWrap.appendChild(visRow);
+
+          if (state.bayesVisualMode === 'grid') {
+            const isoBtn = document.createElement('button');
+            isoBtn.type = 'button';
+            isoBtn.className = `w-full py-1.5 px-2.5 rounded-lg text-xs font-semibold border transition ${
+              state.bayesIsolatePositives
+                ? 'bg-[var(--secondary)] text-[var(--success)] border-[var(--success)]'
+                : 'bg-[var(--content)] hover:bg-[var(--secondary)] border-[var(--primary)]/55 text-[var(--link)]'
+            }`;
+            isoBtn.textContent = state.bayesIsolatePositives
+              ? 'Positive Alarms Isolated ✓ (Click to Restore Full 10×10)'
+              : 'Isolate All Positive Alarms (Count Green Hits vs. Amber)';
+            isoBtn.addEventListener('click', () => {
+              pauseForSandbox();
+              state.bayesIsolatePositives = !state.bayesIsolatePositives;
+              renderControls();
+            });
+            visWrap.appendChild(isoBtn);
+          }
+          interactiveControls.appendChild(visWrap);
+        }
 
         const post = computeBayesPosterior(state.bayesPrior, state.bayesSens, state.bayesFpr);
         const postPct = (post * 100).toFixed(1);
@@ -5579,6 +6673,67 @@
           });
           kBox.appendChild(kBtn);
           interactiveControls.appendChild(kBox);
+        } else if (state.popperMode === 'falsifiable' || state.popperMode === 'ambiguous') {
+          const effTol = state.popperMode === 'ambiguous' && !state.userInteracted ? 2.80 : state.popperToleranceArcsec;
+          const pMet = computePopperMetrics(effTol);
+          const tolBox = document.createElement('div');
+          tolBox.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2 text-xs';
+          tolBox.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold">Prediction Tolerance (&plusmn;&Delta;):</span>
+              <span id="popperTolVal" class="font-mono font-bold text-[var(--foreground)]">&plusmn;${effTol.toFixed(2)}"</span>
+            </div>
+            <input id="popperTolSlider" aria-label="Prediction tolerance gate width in arcseconds" type="range" min="0.15" max="3.20" step="0.05" value="${effTol.toFixed(2)}" class="w-full accent-[var(--primary)]" />
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-[var(--muted-foreground)]">Popperian Empirical Content:</span>
+              <span id="popperContentVal" class="font-mono font-bold ${pMet.contentPct >= 70 ? 'text-[var(--success)]' : pMet.contentPct >= 35 ? 'text-[var(--warning)]' : 'text-[var(--error)]'}">${pMet.contentPct}% (${pMet.riskLabel})</span>
+            </div>
+          `;
+          tolBox.querySelector('#popperTolSlider').addEventListener('input', (e) => {
+            pauseForSandbox();
+            const val = Number(e.target.value);
+            state.popperToleranceArcsec = val;
+            state.popperMode = val >= 1.65 ? 'ambiguous' : 'falsifiable';
+            const mNow = computePopperMetrics(val);
+            tolBox.querySelector('#popperTolVal').textContent = `±${val.toFixed(2)}"`;
+            const cEl = tolBox.querySelector('#popperContentVal');
+            if (cEl) {
+              cEl.textContent = `${mNow.contentPct}% (${mNow.riskLabel})`;
+              cEl.className = `font-mono font-bold ${mNow.contentPct >= 70 ? 'text-[var(--success)]' : mNow.contentPct >= 35 ? 'text-[var(--warning)]' : 'text-[var(--error)]'}`;
+            }
+          });
+          interactiveControls.appendChild(tolBox);
+
+          const btnPair = document.createElement('div');
+          btnPair.className = 'grid grid-cols-2 gap-1.5';
+          const probeBtn = document.createElement('button');
+          probeBtn.type = 'button';
+          probeBtn.className = 'py-1.5 px-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold';
+          probeBtn.textContent = 'Fire Eclipse Probe';
+          probeBtn.addEventListener('click', () => {
+            pauseForSandbox();
+            state.popperTestNewtonian = false;
+            state.popperProbePulse = 0.01;
+            renderControls();
+          });
+
+          const rivalBtn = document.createElement('button');
+          rivalBtn.type = 'button';
+          rivalBtn.className = `py-1.5 px-2 rounded-lg text-xs font-semibold border transition ${
+            state.popperTestNewtonian
+              ? 'bg-[var(--secondary)] text-[var(--error)] border-[var(--error)]'
+              : 'bg-[var(--content)] hover:bg-[var(--secondary)] border-[var(--border)] text-[var(--foreground)]'
+          }`;
+          rivalBtn.textContent = state.popperTestNewtonian ? '0.87" Rival Ray ON' : 'Test 0.87" Rival Data';
+          rivalBtn.addEventListener('click', () => {
+            pauseForSandbox();
+            state.popperTestNewtonian = !state.popperTestNewtonian;
+            state.popperProbePulse = 0.01;
+            renderControls();
+          });
+          btnPair.appendChild(probeBtn);
+          btnPair.appendChild(rivalBtn);
+          interactiveControls.appendChild(btnPair);
         } else {
           const probeBtn = document.createElement('button');
           probeBtn.type = 'button';
@@ -5624,6 +6779,7 @@
               state.predictions.ch11Social = opt.val;
               state.socialMode = 'echo';
               state.socialRepair = false;
+              syncSocialPresetSliders('echo', false);
               savePersistedState();
               renderControls();
             });
@@ -5649,6 +6805,7 @@
             state.predictions.ch11Social = null;
             state.socialMode = 'healthy';
             state.socialRepair = false;
+            syncSocialPresetSliders('healthy', false);
             savePersistedState();
             renderControls();
           });
@@ -5675,10 +6832,65 @@
             pauseForSandbox();
             state.socialMode = rg.key;
             state.socialRepair = false;
+            syncSocialPresetSliders(rg.key, false);
             renderControls();
           });
           interactiveControls.appendChild(btn);
         });
+
+        // Continuous Trust & Credibility Matrix Sliders + Community Truth Convergence Meter (Wave 7C)
+        const socMet = computeSocialConvergence();
+        const matrixBox = document.createElement('div');
+        matrixBox.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2 text-xs';
+        const convTone = socMet.convergencePct >= 70
+          ? 'text-[var(--success)]'
+          : socMet.convergencePct >= 38
+            ? 'text-[var(--warning)]'
+            : 'text-[var(--error)]';
+        matrixBox.innerHTML = `
+          <div class="flex items-center justify-between gap-2 pb-1 border-b border-[var(--card-border)]">
+            <span class="font-semibold text-[var(--foreground)]">Community Truth Convergence:</span>
+            <span id="socialConvReadout" class="font-mono font-bold ${convTone}">${socMet.convergencePct}%</span>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span>Outsider Trust Openness (Nguyen)</span>
+              <span id="socialTrustVal" class="font-mono font-semibold">${state.outsiderTrustPct}%</span>
+            </div>
+            <input id="socialTrustSlider" aria-label="Outsider trust openness percentage" type="range" min="0" max="100" value="${state.outsiderTrustPct}" class="w-full accent-[var(--primary)]" />
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span>Key Witness Credibility Weight (Fricker)</span>
+              <span id="socialCredVal" class="font-mono font-semibold">${state.witnessCredibilityPct}%</span>
+            </div>
+            <input id="socialCredSlider" aria-label="Key witness credibility weight percentage" type="range" min="0" max="100" value="${state.witnessCredibilityPct}" class="w-full accent-[var(--primary)]" />
+          </div>
+        `;
+        const refreshSocialReadoutLive = () => {
+          const mNow = computeSocialConvergence();
+          state.socialRepair = !mNow.barrierBlocked && !mNow.witnessMuted;
+          const rEl = matrixBox.querySelector('#socialConvReadout');
+          if (rEl) {
+            rEl.textContent = `${mNow.convergencePct}%`;
+            rEl.className = `font-mono font-bold ${mNow.convergencePct >= 70 ? 'text-[var(--success)]' : mNow.convergencePct >= 38 ? 'text-[var(--warning)]' : 'text-[var(--error)]'}`;
+          }
+        };
+        matrixBox.querySelector('#socialTrustSlider').addEventListener('input', (e) => {
+          pauseForSandbox();
+          state.outsiderTrustPct = Number(e.target.value);
+          if (state.outsiderTrustPct < 42) state.socialMode = 'echo';
+          matrixBox.querySelector('#socialTrustVal').textContent = `${state.outsiderTrustPct}%`;
+          refreshSocialReadoutLive();
+        });
+        matrixBox.querySelector('#socialCredSlider').addEventListener('input', (e) => {
+          pauseForSandbox();
+          state.witnessCredibilityPct = Number(e.target.value);
+          if (state.witnessCredibilityPct < 45) state.socialMode = 'injustice';
+          matrixBox.querySelector('#socialCredVal').textContent = `${state.witnessCredibilityPct}%`;
+          refreshSocialReadoutLive();
+        });
+        interactiveControls.appendChild(matrixBox);
 
         if (state.socialMode !== 'healthy') {
           const fixBtn = document.createElement('button');
@@ -5694,6 +6906,7 @@
           fixBtn.addEventListener('click', () => {
             pauseForSandbox();
             state.socialRepair = !state.socialRepair;
+            syncSocialPresetSliders(state.socialMode, state.socialRepair);
             renderControls();
           });
           interactiveControls.appendChild(fixBtn);
@@ -5753,6 +6966,7 @@
                 ? 'injustice'
                 : (out.data.regime === 'echo' ? 'echo' : 'healthy');
               state.socialRepair = false;
+              syncSocialPresetSliders(state.socialMode, false);
             }
             savePersistedState();
           } catch (err) {
@@ -6075,6 +7289,7 @@
         appendGroundingCompareWidget(interactiveControls);
       }
 
+      syncBeatOrSandboxNarrative();
       if (labPanelEl && prevScrollTop > 0) {
         labPanelEl.scrollTop = prevScrollTop;
       }
@@ -6249,7 +7464,13 @@
         renderControls();
       } else if (state.chapterIndex === 4 && state.sourceMode === 'empiricism') {
         pauseForSandbox();
-        state.swanCount = state.swanCount < 8 ? state.swanCount + 1 : 1;
+        if (state.pondMysteryActive) {
+          if (!state.pondRevealed && state.swanCount < 6) {
+            state.swanCount++;
+          }
+        } else {
+          state.swanCount = state.swanCount < 8 ? state.swanCount + 1 : 1;
+        }
         renderControls();
       } else if (state.chapterIndex === 8) {
         pauseForSandbox();
@@ -6262,6 +7483,7 @@
       } else if (state.chapterIndex === 10 && state.socialMode !== 'healthy') {
         pauseForSandbox();
         state.socialRepair = !state.socialRepair;
+        syncSocialPresetSliders(state.socialMode, state.socialRepair);
         renderControls();
       } else if (state.chapterIndex === 11) {
         pauseForSandbox();
@@ -7556,24 +8778,57 @@
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        // Draw Swans (1..8, 8th is Black!)
+        // Draw Swans (Classic Hume 1..8 OR Mystery Pond Hidden-Law / Goodman's "Grue" 1..10!)
+        const totalSlots = state.pondMysteryActive ? 10 : 8;
+        let hasBlackNow = false;
+        let hasGrueNow = false;
         for (let i = 0; i < state.swanCount; i++) {
-          const ang = (i / 8) * Math.PI * 2 + t * 0.35;
-          const rx = Math.min(82, cw * 0.12) * (i % 2 === 0 ? 0.85 : 0.5);
-          const ry = 48 * (i % 2 === 0 ? 0.85 : 0.55);
+          const ang = (i / totalSlots) * Math.PI * 2 + t * 0.32;
+          const rx = Math.min(84, cw * 0.125) * (i % 2 === 0 ? 0.86 : 0.52);
+          const ry = 48 * (i % 2 === 0 ? 0.86 : 0.55);
           const sx = pondX + Math.cos(ang) * rx;
           const sy = pondY + Math.sin(ang) * ry;
-          const isBlack = i === 7;
+          const kind = evaluatePondSwanKind(state.pondLaw, i);
+          if (kind === 'black') hasBlackNow = true;
+          if (kind === 'grue-emerald') hasGrueNow = true;
 
           ctx.beginPath();
-          ctx.arc(sx, sy, isBlack ? 11 : 8.5, 0, Math.PI * 2);
-          ctx.fillStyle = isBlack ? 'rgba(15, 23, 42, 0.96)' : 'rgba(255, 255, 255, 0.95)';
+          ctx.arc(sx, sy, kind === 'white' ? 8.5 : 11, 0, Math.PI * 2);
+          ctx.fillStyle = kind === 'black'
+            ? 'rgba(15, 23, 42, 0.96)'
+            : (kind === 'grue-emerald' ? rgbStr(palette.c2, 0.95) : 'rgba(255, 255, 255, 0.96)');
           ctx.fill();
-          ctx.strokeStyle = rgbStr(isBlack ? palette.error : palette.c6, 0.95);
-          ctx.lineWidth = isBlack ? 2.5 : 1.5;
+          ctx.strokeStyle = rgbStr(
+            kind === 'black' ? palette.error : (kind === 'grue-emerald' ? palette.warning : palette.c6),
+            0.95
+          );
+          ctx.lineWidth = kind === 'white' ? 1.6 : 2.5;
           ctx.stroke();
         }
-        drawBadge(pondX, pondY - 104, `Sensory World (${state.swanCount} Swans Seen)`, palette.c6, 0.16, 'a-posteriori');
+        hitTargets.push({
+          x: pondX,
+          y: pondY,
+          r: 82,
+          onClick: () => {
+            pauseForSandbox();
+            if (state.pondMysteryActive) {
+              if (!state.pondRevealed && state.swanCount < 6) state.swanCount++;
+            } else {
+              state.swanCount = state.swanCount < 8 ? state.swanCount + 1 : 1;
+            }
+            renderControls();
+          }
+        });
+        drawBadge(
+          pondX,
+          pondY - 104,
+          state.pondMysteryActive
+            ? (state.pondRevealed ? `Mystery Pond Revealed (${state.swanCount} Swans)` : `Pre-T₀ Sample (${state.swanCount}/6 Seen)`)
+            : `Sensory World (${state.swanCount} Swans Seen)`,
+          palette.c6,
+          0.16,
+          state.pondMysteryActive ? 'grue-paradox' : 'a-posteriori'
+        );
 
         // Sensory Particles streaming to Locke's Tabula Rasa
         for (let p = 0; p < 5; p++) {
@@ -7582,34 +8837,38 @@
           const py = pondY + Math.sin(u * Math.PI * 2 + p) * 14;
           ctx.beginPath();
           ctx.arc(px, py, 3.5, 0, Math.PI * 2);
-          ctx.fillStyle = rgbStr(palette.c6, 0.85);
+          ctx.fillStyle = rgbStr(hasGrueNow ? palette.c2 : palette.c6, 0.85);
           ctx.fill();
         }
 
         // Locke's Slate (Tabula Rasa)
-        const sw = Math.min(180, cw * 0.25);
-        const sh = 148;
-        registerConceptZone(slateX, slateY, 74, state.swanCount >= 8 ? 'induction' : 'tabula-rasa', true);
+        const sw = Math.min(194, cw * 0.27);
+        const sh = 152;
+        const falsified = hasBlackNow || hasGrueNow;
+        registerConceptZone(slateX, slateY, 76, state.pondMysteryActive ? 'grue-paradox' : (falsified ? 'induction' : 'tabula-rasa'), true);
         roundRectPath(slateX - sw / 2, slateY - sh / 2, sw, sh, 12);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
-        ctx.strokeStyle = rgbStr(state.swanCount >= 8 ? palette.error : palette.primary, 0.85);
+        ctx.strokeStyle = rgbStr(hasBlackNow ? palette.error : (hasGrueNow ? palette.warning : palette.primary), 0.88);
         ctx.lineWidth = 2.4;
         ctx.stroke();
 
         ctx.font = '700 12px system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillStyle = rgbStr(palette.fg, 0.95);
-        ctx.fillText('Tabula Rasa (Mind)', slateX, slateY - 48);
+        ctx.fillText(state.pondMysteryActive ? 'Inductive Law Projector' : 'Tabula Rasa (Mind)', slateX, slateY - 48);
 
-        const conf = state.swanCount >= 8 ? 0 : Math.min(96, state.swanCount * 13);
-        ctx.font = '600 12px ui-monospace, monospace';
-        ctx.fillStyle = rgbStr(state.swanCount >= 8 ? palette.error : palette.c2, 0.95);
-        ctx.fillText(
-          state.swanCount >= 8 ? 'FALSIFIED! (Black Swan)' : `"All swans white": ~${conf}%`,
-          slateX,
-          slateY - 16
-        );
+        const conf = falsified ? 0 : Math.min(96, state.swanCount * 13);
+        ctx.font = '600 11.5px ui-monospace, monospace';
+        ctx.fillStyle = rgbStr(hasBlackNow ? palette.error : (hasGrueNow ? palette.warning : palette.c2), 0.96);
+        const slateVerdict = hasGrueNow
+          ? 'GRUE SHIFT! (Emerald > T₀)'
+          : hasBlackNow
+            ? 'FALSIFIED! (Black Swan)'
+            : (state.pondMysteryActive && !state.pondRevealed
+              ? `White & Grue Tied (${state.swanCount}/6)`
+              : `"All swans white": ~${conf}%`);
+        ctx.fillText(slateVerdict, slateX, slateY - 16, sw - 18);
 
         // Progress bar inside slate
         const barW = sw - 32;
@@ -7621,9 +8880,9 @@
           ctx.fillStyle = rgbStr(palette.c2, 0.9);
           ctx.fill();
         }
-        ctx.font = '400 12px system-ui, sans-serif';
+        ctx.font = '400 11.5px system-ui, sans-serif';
         ctx.fillStyle = rgbStr(palette.muted, 0.95);
-        ctx.fillText('A Posteriori Induction', slateX, slateY + 42);
+        ctx.fillText(state.pondMysteryActive ? 'Underdetermined by Past n ≤ 6' : 'A Posteriori Induction', slateX, slateY + 42, sw - 16);
       }
 
       else if (state.sourceMode === 'rationalism') {
@@ -7829,9 +9088,94 @@
       };
     }
 
+    function toggleAgrippaNodeDefeat(idx) {
+      if (!(state.defeatedNodes instanceof Set)) state.defeatedNodes = new Set();
+      if (state.structureMode === 'foundationalism' && state.crackedFoundation && (idx === 3 || idx === 4)) {
+        state.crackedFoundation = false;
+        const other = idx === 3 ? 4 : 3;
+        state.defeatedNodes.add(other);
+        state.defeatedNodes.delete(idx);
+      } else if (state.defeatedNodes.has(idx)) {
+        state.defeatedNodes.delete(idx);
+      } else {
+        state.defeatedNodes.add(idx);
+      }
+      if (state.structureMode === 'foundationalism') {
+        state.crackedFoundation = state.defeatedNodes.has(3) && state.defeatedNodes.has(4);
+      }
+      triggerDoubt(idx);
+    }
+
+    function computeAgrippaWarrant() {
+      const def = state.defeatedNodes instanceof Set ? state.defeatedNodes : new Set();
+      const mode = state.structureMode;
+      if (mode === 'foundationalism') {
+        const isDef = (i) => def.has(i) || (state.crackedFoundation && (i === 3 || i === 4));
+        const s = [0, 0, 0, 0, 0, 0, 0];
+        for (let b = 3; b <= 6; b++) s[b] = isDef(b) ? 0 : 100;
+        s[1] = isDef(1) ? 0 : Math.round((s[3] + s[4]) / 2);
+        s[2] = isDef(2) ? 0 : Math.round((s[5] + s[6]) / 2);
+        s[0] = isDef(0) ? 0 : Math.round(Math.sqrt(s[1] * s[2]));
+        const statusText = s[0] === 0
+          ? 'Apex Claim P collapsed (0%): required foundational pillar or intermediate lemma defeated!'
+          : (s[0] < 100
+            ? `Partial foundational defeat reduces Apex Claim P warrant to ${s[0]}%.`
+            : 'All 4 bedrock basic beliefs intact (100% upward foundational support).');
+        return { scores: s, primaryScore: s[0], statusText, isFiction: false };
+      }
+      if (mode === 'coherentism') {
+        const edges = [
+          [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 1],
+          [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [1, 4], [2, 5]
+        ];
+        const adj = Array.from({ length: 7 }, () => []);
+        edges.forEach(([u, v]) => { adj[u].push(v); adj[v].push(u); });
+        let cur = Array.from({ length: 7 }, (_, i) => (def.has(i) ? 0 : 1));
+        for (let step = 0; step < 3; step++) {
+          cur = cur.map((val, i) => {
+            if (def.has(i)) return 0;
+            const nbrs = adj[i];
+            const avg = nbrs.reduce((acc, nb) => acc + cur[nb], 0) / Math.max(1, nbrs.length);
+            return Math.pow(avg, 0.72);
+          });
+        }
+        const tetherMult = state.coherentismWorldTether ? 1 : 0.15;
+        const s = cur.map(v => Math.round(v * 100 * tetherMult));
+        const statusText = !state.coherentismWorldTether
+          ? 'BonJour\'s Isolation Objection: Without perceptual input, internal coherence alone yields at most 15% warrant (coherent fiction)!'
+          : (s[0] >= 75
+            ? `Mutual cross-links + sensory tether stabilize Core Belief (${s[0]}% warrant).`
+            : s[0] > 0
+              ? `Multiple web defeats strain holistic coherence (${s[0]}% warrant).`
+              : 'Core Belief or surrounding web collapsed (0% warrant).');
+        return { scores: s, primaryScore: s[0], statusText, isFiction: !state.coherentismWorldTether };
+      }
+      if (mode === 'infinitism') {
+        const s = [0, 0, 0, 0, 0, 0, 0];
+        s[6] = def.has(6) ? 0 : 88;
+        for (let k = 5; k >= 0; k--) {
+          s[k] = (def.has(k) || s[k + 1] === 0) ? 0 : 88;
+        }
+        const statusText = s[0] > 0
+          ? 'Open-ended non-repeating chain confers 88% defeasible warrant (always open to deeper inquiry).'
+          : 'Upstream reason defeated: downstream evidential chain to Claim P severed (0%)!';
+        return { scores: s, primaryScore: s[0], statusText, isFiction: false };
+      }
+      // Vicious Circularity: 0% non-circular epistemic warrant
+      const s = [0, 0, 0, 0, 0, 0, 0];
+      return {
+        scores: s,
+        primaryScore: 0,
+        statusText: 'Vicious Circularity: 100% self-referential loop, 0% independent epistemic warrant.',
+        isFiction: false
+      };
+    }
+
     function drawScene5(t, dt) {
       state.doubtPulse.age += dt;
       const layout = getTargetLayout(state.structureMode);
+      const wInfo = computeAgrippaWarrant();
+      const defSet = state.defeatedNodes instanceof Set ? state.defeatedNodes : new Set();
       const lerpRate = Math.min(1, dt * 6.5);
 
       layout.positions.forEach((target, i) => {
@@ -7844,7 +9188,7 @@
       const modeCol = state.structureMode === 'foundationalism'
         ? palette.c2
         : state.structureMode === 'coherentism'
-          ? palette.c1
+          ? (wInfo.isFiction ? palette.warning : palette.c1)
           : state.structureMode === 'infinitism'
             ? palette.c4
             : palette.error;
@@ -7857,29 +9201,78 @@
       };
       const activeModeConcept = modeConceptMap[state.structureMode];
 
+      // Optional Perceptual World Tether Widget on Canvas in Coherentism Mode
+      if (state.structureMode === 'coherentism') {
+        const tx = Math.max(88, cw * 0.14);
+        const ty = ch - 26;
+        const tOn = state.coherentismWorldTether;
+        [4, 5].forEach((targetNodeIdx) => {
+          const nb = graphNodes[targetNodeIdx];
+          ctx.beginPath();
+          ctx.moveTo(tx + 34, ty - 10);
+          ctx.lineTo(nb.x, nb.y + 18);
+          ctx.strokeStyle = rgbStr(tOn ? palette.c2 : palette.warning, tOn ? 0.68 : 0.35);
+          ctx.lineWidth = tOn ? 2 : 1.5;
+          ctx.setLineDash(tOn ? [4, 3] : [2, 5]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        });
+
+        roundRectPath(tx - 74, ty - 14, 148, 26, 8);
+        ctx.fillStyle = rgbStr(palette.card, 0.96);
+        ctx.fill();
+        ctx.strokeStyle = rgbStr(tOn ? palette.c2 : palette.warning, 0.92);
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.font = '700 10.5px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = rgbStr(tOn ? palette.c2 : palette.warning, 0.98);
+        ctx.fillText(tOn ? 'Sensory Tether: ON ✓' : 'Sensory Tether: CUT ✗', tx, ty - 0.5);
+        ctx.textBaseline = 'alphabetic';
+
+        hitTargets.push({
+          x: tx,
+          y: ty,
+          r: 44,
+          onClick: () => {
+            pauseForSandbox();
+            state.coherentismWorldTether = !state.coherentismWorldTether;
+            triggerDoubt(0);
+            renderControls();
+          }
+        });
+      }
+
       // Draw Edges + Support Pulses
       layout.edges.forEach(([from, to], eIdx) => {
         const a = graphNodes[from];
         const b = graphNodes[to];
-        const compromised = state.structureMode === 'foundationalism' && state.crackedFoundation && (from === 4 || from === 3 || from === 1 || to === 0);
+        const edgeDead = wInfo.scores[from] === 0 || ( !layout.directed && wInfo.scores[to] === 0 );
+        const compromised = state.structureMode === 'circular' || edgeDead || wInfo.isFiction;
+        const edgeCol = state.structureMode === 'circular' || edgeDead
+          ? palette.error
+          : (wInfo.isFiction ? palette.warning : modeCol);
 
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
-        ctx.strokeStyle = rgbStr(compromised ? palette.error : modeCol, compromised ? 0.45 : 0.55);
+        ctx.strokeStyle = rgbStr(edgeCol, edgeDead ? 0.3 : 0.58);
         ctx.lineWidth = layout.directed ? 2.2 : 1.8;
         if (compromised) ctx.setLineDash([4, 4]);
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // Animated flow dot
-        const u = (t * 0.55 + eIdx * 0.17) % 1;
-        const px = a.x + (b.x - a.x) * u;
-        const py = a.y + (b.y - a.y) * u;
-        ctx.beginPath();
-        ctx.arc(px, py, 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = rgbStr(compromised ? palette.error : modeCol, 0.92);
-        ctx.fill();
+        // Animated flow dot (stops when upstream warrant is 0%, except circular loop shows sterile echo)
+        if (!edgeDead || state.structureMode === 'circular') {
+          const u = (t * 0.55 + eIdx * 0.17) % 1;
+          const px = a.x + (b.x - a.x) * u;
+          const py = a.y + (b.y - a.y) * u;
+          ctx.beginPath();
+          ctx.arc(px, py, 3.1, 0, Math.PI * 2);
+          ctx.fillStyle = rgbStr(edgeCol, 0.92);
+          ctx.fill();
+        }
       });
 
       // Doubt Shockwave Ring
@@ -7894,7 +9287,7 @@
         ctx.stroke();
       }
 
-      // Draw Nodes & Register Clicks + Concept Hover
+      // Draw Nodes & Live Warrant % Badges + Click-to-Defeat/Restore
       graphNodes.forEach((n, idx) => {
         registerConceptZone(n.x, n.y, 26, activeModeConcept, false);
         hitTargets.push({
@@ -7903,166 +9296,290 @@
           r: 26,
           onClick: () => {
             pauseForSandbox();
-            triggerDoubt(idx);
+            toggleAgrippaNodeDefeat(idx);
+            renderControls();
           }
         });
 
-        const isCracked = state.structureMode === 'foundationalism' && state.crackedFoundation && (idx === 3 || idx === 4 || idx === 1);
-        const wobble = isCracked ? Math.sin(t * 18 + idx) * 2.5 : 0;
+        const score = wInfo.scores[idx];
+        const explicitlyDefeated = defSet.has(idx) || (state.structureMode === 'foundationalism' && state.crackedFoundation && (idx === 3 || idx === 4));
+        const wobble = (explicitlyDefeated && state.doubtPulse.age < 1.1) ? Math.sin(t * 20 + idx) * 2.5 : 0;
+        const nodeCol = score === 0
+          ? palette.error
+          : (wInfo.isFiction || score < 65 ? palette.warning : modeCol);
 
         if (n.basic) {
-          roundRectPath(n.x - 24 + wobble, n.y - 16, 48, 32, 6);
+          roundRectPath(n.x - 25 + wobble, n.y - 16, 50, 32, 6);
         } else {
           ctx.beginPath();
-          ctx.arc(n.x + wobble, n.y, 20, 0, Math.PI * 2);
+          ctx.arc(n.x + wobble, n.y, 21, 0, Math.PI * 2);
         }
-        ctx.fillStyle = rgbStr(palette.card, 0.96);
+        ctx.fillStyle = rgbStr(palette.card, 0.97);
         ctx.fill();
-        ctx.strokeStyle = rgbStr(isCracked ? palette.error : modeCol, 0.95);
-        ctx.lineWidth = n.basic ? 2.8 : 2.2;
+        ctx.strokeStyle = rgbStr(nodeCol, 0.95);
+        ctx.lineWidth = n.basic ? 2.8 : 2.3;
+        if (explicitlyDefeated) ctx.setLineDash([3, 3]);
         ctx.stroke();
+        ctx.setLineDash([]);
 
-        ctx.font = '600 11.5px system-ui, sans-serif';
+        // Warrant % inside node
+        ctx.font = '700 10px ui-monospace, monospace';
         ctx.textAlign = 'center';
-        ctx.fillStyle = rgbStr(palette.fg, 0.92);
-        const labelBelow = n.basic || (state.structureMode !== 'foundationalism' && n.y > ch * 0.72);
-        ctx.fillText(n.label, n.x, n.y + (labelBelow ? 28 : -26));
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = rgbStr(nodeCol, 0.98);
+        ctx.fillText(explicitlyDefeated ? 'CUT ✗' : `${score}%`, n.x + wobble, n.y + 0.5);
+        ctx.textBaseline = 'alphabetic';
+
+        ctx.font = '600 11px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.fg, explicitlyDefeated ? 0.6 : 0.94);
+        const labelBelow = n.basic || (state.structureMode !== 'foundationalism' && n.y > ch * 0.70);
+        ctx.fillText(n.label, n.x, n.y + (labelBelow ? 29 : -27));
       });
 
       const bannerMap = {
-        foundationalism: state.crackedFoundation
-          ? 'Cracked Foundation: Dependent upper beliefs lose justification!'
-          : 'Foundationalism: Bedrock basic beliefs anchor the pyramid',
-        coherentism: 'Coherentism: Mutual web tension stabilizes challenged beliefs',
-        infinitism: 'Infinitism: Every reason opens onto deeper non-repeating reasons',
-        circular: 'Circular Reasoning: Closed loop lacks independent grounding'
+        foundationalism: wInfo.primaryScore === 0
+          ? 'Foundational Collapse: Apex Claim P = 0% Warrant (Click nodes to restore)'
+          : `Foundationalism: Apex Claim P Warrant = ${wInfo.primaryScore}% (Click any node to defeat)`,
+        coherentism: wInfo.isFiction
+          ? `BonJour's Isolation Objection: Untethered Web = ${wInfo.primaryScore}% Fiction Warrant!`
+          : `Coherentism: Core Belief Warrant = ${wInfo.primaryScore}% (Click nodes or Sensory Tether)`,
+        infinitism: wInfo.primaryScore === 0
+          ? 'Infinitist Chain Severed: Downstream Claim P = 0% Warrant'
+          : `Infinitism: Open Evidential Chain Warrant = ${wInfo.primaryScore}%`,
+        circular: 'Vicious Circularity: 100% Loop Echo, 0% Independent Warrant'
       };
-      drawBadge(cw * 0.5, 20, bannerMap[state.structureMode], modeCol, 0.2, activeModeConcept);
+      drawBadge(cw * 0.5, 20, bannerMap[state.structureMode], wInfo.primaryScore === 0 ? palette.error : modeCol, 0.2, activeModeConcept);
     }
 
     // -------------------------------------------------------------------------
-    // SCENE 6: SKEPTICISM (BRAIN IN A VAT + PHILOSOPHICAL RESPONSES)
+    // SCENE 6: SKEPTICISM (BRAIN IN A VAT + INTERACTIVE 3-NODE CLOSURE SURGERY)
     // -------------------------------------------------------------------------
     function drawScene6(t, dt) {
       state.vatAnim += (state.vatLevel / 100 - state.vatAnim) * Math.min(1, dt * 6);
       const v = state.vatAnim; // 0 = Real World, 1 = Brain in a Vat
 
-      const leftCx = cw * 0.27;
-      const rightCx = cw * 0.75;
-      const midY = ch * 0.53;
+      const leftCx = cw * 0.17;
+      const midCx = cw * 0.50;
+      const rightCx = cw * 0.83;
+      const midY = ch * 0.51;
 
-      // Left Panel: Objective Reality (Morphs between Real Tree/Sun & Vat Computer!)
-      const boxW = Math.min(220, cw * 0.36);
-      const boxH = 210;
-      registerConceptZone(leftCx, midY, 85, v > 0.35 ? 'brain-in-a-vat' : 'skepticism', true);
+      const boxW = Math.min(154, cw * 0.23);
+      const boxH = Math.min(176, ch * 0.56);
+
+      // 1. Left Panel: Objective Reality (Morphs between Real Tree/Sun & Vat Computer!)
+      registerConceptZone(leftCx, midY, 68, v > 0.35 ? 'brain-in-a-vat' : 'skepticism', true);
       roundRectPath(leftCx - boxW / 2, midY - boxH / 2, boxW, boxH, 12);
       ctx.fillStyle = rgbStr(palette.card, 0.92);
       ctx.fill();
-      ctx.strokeStyle = rgbStr(v > 0.5 ? palette.c4 : palette.c2, 0.8);
+      ctx.strokeStyle = rgbStr(v > 0.5 ? palette.c4 : palette.c2, 0.82);
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // Real World Layer (alpha = 1 - v)
       if (v < 0.98) {
         const a = 1 - v;
-        // Sun
         ctx.beginPath();
-        ctx.arc(leftCx + 52, midY - 56, 18, 0, Math.PI * 2);
-        ctx.fillStyle = rgbStr(palette.c3, 0.8 * a);
+        ctx.arc(leftCx + boxW * 0.24, midY - boxH * 0.26, 14, 0, Math.PI * 2);
+        ctx.fillStyle = rgbStr(palette.c3, 0.82 * a);
         ctx.fill();
-        // Tree trunk & canopy
-        ctx.fillStyle = rgbStr(palette.warning, 0.75 * a);
-        ctx.fillRect(leftCx - 8, midY + 8, 16, 46);
+        ctx.fillStyle = rgbStr(palette.warning, 0.78 * a);
+        ctx.fillRect(leftCx - 6, midY + 8, 12, 38);
         ctx.beginPath();
-        ctx.arc(leftCx, midY - 10, 34, 0, Math.PI * 2);
-        ctx.fillStyle = rgbStr(palette.c2, 0.8 * a);
+        ctx.arc(leftCx, midY - 8, 26, 0, Math.PI * 2);
+        ctx.fillStyle = rgbStr(palette.c2, 0.82 * a);
         ctx.fill();
       }
 
-      // Brain in a Vat Layer (alpha = v)
       if (v > 0.02) {
-        // Glass Cylinder Vat
-        roundRectPath(leftCx - 48, midY - 56, 96, 118, 16);
+        roundRectPath(leftCx - 38, midY - 46, 76, 96, 14);
         ctx.fillStyle = rgbStr(palette.c6, 0.18 * v);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.c4, 0.9 * v);
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 1.8;
         ctx.stroke();
 
-        // Floating Brain
-        const bob = Math.sin(t * 2.6) * 4;
+        const bob = Math.sin(t * 2.6) * 3;
         ctx.beginPath();
-        ctx.ellipse(leftCx, midY - 4 + bob, 28, 21, 0, 0, Math.PI * 2);
-        ctx.fillStyle = rgbStr(palette.c5, 0.75 * v);
+        ctx.ellipse(leftCx, midY - 4 + bob, 22, 16, 0, 0, Math.PI * 2);
+        ctx.fillStyle = rgbStr(palette.c5, 0.78 * v);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.fg, 0.6 * v);
-        ctx.lineWidth = 1.4;
+        ctx.lineWidth = 1.2;
         ctx.stroke();
 
-        // Rising bubbles in vat
-        for (let b = 0; b < 4; b++) {
-          const by = midY + 48 - ((t * 26 + b * 24) % 92);
-          const bx = leftCx - 26 + b * 17;
+        for (let b = 0; b < 3; b++) {
+          const by = midY + 38 - ((t * 22 + b * 24) % 72);
+          const bx = leftCx - 16 + b * 16;
           ctx.beginPath();
-          ctx.arc(bx, by, 3, 0, Math.PI * 2);
-          ctx.fillStyle = rgbStr(palette.c6, 0.7 * v);
+          ctx.arc(bx, by, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = rgbStr(palette.c6, 0.72 * v);
           ctx.fill();
         }
       }
-      drawBadge(leftCx, midY - boxH / 2 - 16, v > 0.5 ? 'Actual Reality: Lab Vat' : 'Actual Reality: External World', v > 0.5 ? palette.c4 : palette.c2, 0.16, v > 0.5 ? 'brain-in-a-vat' : 'skepticism');
+      drawBadge(leftCx, midY - boxH / 2 - 15, v > 0.5 ? 'Reality: Lab Vat' : 'Reality: World', v > 0.5 ? palette.c4 : palette.c2, 0.16, v > 0.5 ? 'brain-in-a-vat' : 'skepticism');
 
-      // Signal Stream between Reality and Subjective Experience (Identical!)
-      registerConceptZone(cw * 0.51, midY, 44, 'brain-in-a-vat', true);
-      for (let s = 0; s < 5; s++) {
-        const u = (t * 0.6 + s / 5) % 1;
-        const sx = (leftCx + boxW / 2 + 8) + u * ((rightCx - boxW / 2 - 8) - (leftCx + boxW / 2 + 8));
-        const sy = midY + Math.sin(u * Math.PI * 3 + t * 4) * 8;
-        ctx.beginPath();
-        ctx.arc(sx, sy, 3.5, 0, Math.PI * 2);
-        ctx.fillStyle = rgbStr(palette.primary, 0.9);
-        ctx.fill();
-      }
-      ctx.font = '600 12px ui-monospace, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillStyle = rgbStr(palette.muted, 0.95);
-      ctx.fillText('Identical Neural Inputs', cw * 0.51, midY - 22);
-
-      // Right Panel: Subjective Experience (ALWAYS perceives the vivid Tree & Sun!)
-      registerConceptZone(rightCx, midY, 85, 'acquaintance', true);
+      // 2. Right Panel: Subjective Experience (ALWAYS perceives Tree & Sun!)
+      registerConceptZone(rightCx, midY, 68, state.skepticResponse === 'cogito' ? 'cogito' : 'acquaintance', true);
       roundRectPath(rightCx - boxW / 2, midY - boxH / 2, boxW, boxH, 12);
       ctx.fillStyle = rgbStr(palette.card, 0.95);
       ctx.fill();
-      ctx.strokeStyle = rgbStr(palette.primary, 0.85);
-      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = rgbStr(state.skepticResponse === 'cogito' ? palette.c2 : palette.primary, 0.88);
+      ctx.lineWidth = state.skepticResponse === 'cogito' ? 2.8 : 2.1;
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(rightCx + 52, midY - 56, 18, 0, Math.PI * 2);
+      ctx.arc(rightCx + boxW * 0.24, midY - boxH * 0.26, 14, 0, Math.PI * 2);
       ctx.fillStyle = rgbStr(palette.c3, 0.85);
       ctx.fill();
       ctx.fillStyle = rgbStr(palette.warning, 0.8);
-      ctx.fillRect(rightCx - 8, midY + 8, 16, 46);
+      ctx.fillRect(rightCx - 6, midY + 8, 12, 38);
       ctx.beginPath();
-      ctx.arc(rightCx, midY - 10, 34, 0, Math.PI * 2);
+      ctx.arc(rightCx, midY - 8, 26, 0, Math.PI * 2);
       ctx.fillStyle = rgbStr(palette.c2, 0.85);
       ctx.fill();
-      drawBadge(rightCx, midY - boxH / 2 - 16, 'Inner Experience (100% Same!)', palette.primary, 0.16, 'acquaintance');
+      if (state.skepticResponse === 'cogito') {
+        ctx.font = '700 10.5px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = rgbStr(palette.c2, 0.98);
+        ctx.fillText('K("I Think") ✓', rightCx, midY + boxH / 2 - 14);
+      }
+      drawBadge(rightCx, midY - boxH / 2 - 15, 'Experience (Identical)', palette.primary, 0.16, 'acquaintance');
+
+      // Background sensory signal stream behind central syllogism
+      for (let s = 0; s < 4; s++) {
+        const u = (t * 0.45 + s / 4) % 1;
+        const sx = (leftCx + boxW / 2 + 6) + u * ((rightCx - boxW / 2 - 6) - (leftCx + boxW / 2 + 6));
+        const sy = midY - boxH / 2 + 12;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = rgbStr(palette.primary, 0.45);
+        ctx.fill();
+      }
+
+      // 3. Center Column: Interactive 3-Node Skeptical Closure Syllogism
+      const cardW = Math.min(224, cw * 0.36);
+      const cardH = 36;
+      const p1Y = midY - 58;
+      const p2Y = midY - 4;
+      const cY = midY + 54;
+      const resp = state.skepticResponse;
+
+      const p1Severed = resp === 'nozick';
+      const p2Refuted = resp === 'moore';
+      const p2Softened = resp === 'fallibilism';
+
+      // Deductive Spine Arrow connecting P1 -> P2 -> Conclusion
+      const spineCol = resp === 'none'
+        ? palette.error
+        : (resp === 'moore' || resp === 'nozick' || resp === 'fallibilism' ? palette.c2 : palette.c4);
+      ctx.beginPath();
+      ctx.moveTo(midCx, p1Y + cardH / 2);
+      ctx.lineTo(midCx, p2Y - cardH / 2);
+      ctx.moveTo(midCx, p2Y + cardH / 2);
+      ctx.lineTo(midCx, cY - cardH / 2);
+      ctx.strokeStyle = rgbStr(spineCol, p1Severed ? 0.3 : 0.78);
+      ctx.lineWidth = 2.2;
+      if (p1Severed) ctx.setLineDash([3, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Animated logical inference pulse (downward for Skeptic, upward Modus Tollens for Moore!)
+      if (!p1Severed) {
+        const uLog = (t * 0.75) % 1;
+        const py = resp === 'moore'
+          ? (cY - cardH / 2) - uLog * ((cY - cardH / 2) - (p2Y + cardH / 2))
+          : (p1Y + cardH / 2) + uLog * ((cY - cardH / 2) - (p1Y + cardH / 2));
+        ctx.beginPath();
+        ctx.arc(midCx, py, 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = rgbStr(spineCol, 0.98);
+        ctx.fill();
+      }
+
+      const drawSyllogismCard = (cyCard, tag, formula, borderCol, crossed, onClickFn, conceptId) => {
+        roundRectPath(midCx - cardW / 2, cyCard - cardH / 2, cardW, cardH, 8);
+        ctx.fillStyle = rgbStr(palette.card, 0.97);
+        ctx.fill();
+        ctx.strokeStyle = rgbStr(borderCol, 0.92);
+        ctx.lineWidth = 2;
+        if (crossed) ctx.setLineDash([4, 3]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.textAlign = 'center';
+        ctx.font = '700 10px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(borderCol, 0.95);
+        ctx.fillText(tag, midCx, cyCard - 4, cardW - 14);
+
+        ctx.font = '700 11px ui-monospace, monospace';
+        ctx.fillStyle = rgbStr(palette.fg, crossed ? 0.52 : 0.96);
+        ctx.fillText(formula, midCx, cyCard + 11, cardW - 14);
+
+        if (crossed) {
+          ctx.beginPath();
+          ctx.moveTo(midCx - cardW * 0.38, cyCard + 8);
+          ctx.lineTo(midCx + cardW * 0.38, cyCard + 8);
+          ctx.strokeStyle = rgbStr(palette.error, 0.85);
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+        }
+
+        registerConceptZone(midCx, cyCard, 28, conceptId, false);
+        if (onClickFn) {
+          hitTargets.push({ x: midCx, y: cyCard, r: 28, onClick: onClickFn });
+        }
+      };
+
+      drawSyllogismCard(
+        p1Y,
+        p1Severed ? 'P1 · CLOSURE SEVERED ✗ (Nozick)' : 'P1 · Epistemic Closure (Click)',
+        'K(Hands) ⇒ K(¬Vat)',
+        p1Severed ? palette.error : palette.primary,
+        p1Severed,
+        () => {
+          pauseForSandbox();
+          state.skepticResponse = state.skepticResponse === 'nozick' ? 'none' : 'nozick';
+          renderControls();
+        },
+        'epistemic-closure'
+      );
+
+      drawSyllogismCard(
+        p2Y,
+        p2Refuted
+          ? 'P2 · REFUTED BY MOORE ✗'
+          : (p2Softened ? 'P2 · INFALLIBILITY REJECTED' : 'P2 · Vat Doubt (Click)'),
+        p2Refuted ? '¬K(¬Vat) → FALSE!' : '¬K(¬Vat)',
+        p2Refuted ? palette.error : (p2Softened ? palette.c2 : palette.warning),
+        p2Refuted,
+        () => {
+          pauseForSandbox();
+          state.skepticResponse = state.skepticResponse === 'moore'
+            ? 'fallibilism'
+            : (state.skepticResponse === 'fallibilism' ? 'none' : 'moore');
+          renderControls();
+        },
+        p2Refuted ? 'moorean-shift' : 'brain-in-a-vat'
+      );
+
+      const concMap = {
+        none: { tag: 'Skeptical Verdict (Modus Tollens)', formula: '∴ ¬K(Hands)!', col: palette.error, cid: 'skepticism' },
+        moore: { tag: 'Moore\'s Shift (K(Hands) = TRUE)', formula: '∴ K(¬Vat) TRUE ✓', col: palette.c2, cid: 'moorean-shift' },
+        nozick: { tag: 'Sensitivity (Closure Denied)', formula: 'K(Hands) ✓ ∧ ¬K(¬Vat)', col: palette.c2, cid: 'epistemic-closure' },
+        fallibilism: { tag: 'Fallibilist Safety & IBE', formula: 'Defeasible K(Hands) ✓', col: palette.c2, cid: 'fallibilism' },
+        cogito: { tag: 'Cartesian First-Person Anchor', formula: 'K("I Exist") = 100% ✓', col: palette.c4, cid: 'cogito' }
+      };
+      const cSpec = concMap[resp] || concMap.none;
+      drawSyllogismCard(cY, cSpec.tag, cSpec.formula, cSpec.col, false, null, cSpec.cid);
 
       // Response Overlay Banner at Bottom
       const respLabels = {
-        none: 'Skeptical Underdetermination: Experience alone looks identical in both worlds',
+        none: 'Skeptical Closure: P1 + P2 deduce ¬K(Hands) — Click P1 or P2 to operate on the argument!',
         cogito: 'Descartes\' Anchor: "Even in a vat, a thinking mind MUST exist!" (Cogito ergo sum)',
-        moore: 'G.E. Moore: Premise "Here is a hand" is MORE rationally certain than skeptical assumptions',
-        fallibilism: 'Fallibilism: Knowledge requires strong evidence & explanatory fit, not 100% infallibility'
+        moore: 'G.E. Moore\'s Modus Tollens: "Here is a hand" + P1 flips the argument to refute P2!',
+        nozick: 'Nozick Sensitivity: Severs Closure (P1) so ordinary K(Hands) survives alongside ¬K(¬Vat)!',
+        fallibilism: 'Fallibilism: Rejects P2\'s 100% infallibility demand via Safety & Best Explanation'
       };
-      const respConceptMap = {
-        none: 'brain-in-a-vat',
-        cogito: 'cogito',
-        moore: 'moorean-shift',
-        fallibilism: 'fallibilism'
-      };
-      const respCol = state.skepticResponse === 'none' ? palette.warning : palette.success;
-      drawBadge(cw * 0.5, ch - 24, respLabels[state.skepticResponse], respCol, 0.2, respConceptMap[state.skepticResponse]);
+      const respCol = resp === 'none' ? palette.warning : palette.c2;
+      drawBadge(cw * 0.5, ch - 20, respLabels[resp] || respLabels.none, respCol, 0.2, cSpec.cid);
     }
 
     // -------------------------------------------------------------------------
@@ -8186,7 +9703,8 @@
         return;
       }
 
-      // Standard Mode: Unit Probability Square (Left) + Credence Update Panel (Right)
+      // Standard Mode: Unit Probability Square OR 10x10 Natural-Frequency Icon Grid (Left) + Credence Bars (Right)
+      state.bayesIsolateAnim += ((state.bayesIsolatePositives && state.bayesVisualMode === 'grid' ? 1 : 0) - state.bayesIsolateAnim) * lerp;
       const p = state.bayesAnimPrior;
       const sens = state.bayesSens / 100;
       const fpr = state.bayesFpr / 100;
@@ -8197,58 +9715,186 @@
       const midY = ch * 0.52;
       const sqY = midY - sqSize / 2;
 
-      registerConceptZone(sqX + sqSize / 2, midY, sqSize * 0.52, state.bayesPrior <= 10 ? 'base-rate-fallacy' : 'bayesian-epistemology', true);
+      registerConceptZone(sqX + sqSize / 2, midY, sqSize * 0.52, state.bayesPrior <= 10 ? 'base-rate-fallacy' : 'bayesian-epistemology', false);
 
-      // Background of Unit Square
+      // Background of Left Probability Box
       roundRectPath(sqX, sqY, sqSize, sqSize, 8);
       ctx.fillStyle = rgbStr(palette.card, 0.94);
       ctx.fill();
 
-      // Visual column split (clamp minimum visual sliver to 6px so 1-2% prior stays visible)
-      const trueW = Math.max(6, Math.min(sqSize - 6, p * sqSize));
-      const falseW = sqSize - trueW;
-      const tpH = sens * sqSize;
-      const fpH = fpr * sqSize;
       const pulse = 0.68 + 0.14 * Math.sin(t * 3.2);
 
-      // Left Column: Hypothesis True P(H)
-      // Top-left: True Positives P(E|H)*P(H)
-      ctx.fillStyle = rgbStr(palette.c2, pulse);
-      ctx.fillRect(sqX, sqY, trueW, tpH);
-      // Bottom-left: False Negatives
-      ctx.fillStyle = rgbStr(palette.c2, 0.14);
-      ctx.fillRect(sqX, sqY + tpH, trueW, sqSize - tpH);
+      if (state.bayesVisualMode === 'grid') {
+        // 10x10 Natural-Frequency Icon Grid (Gigerenzer & Hoffrage)
+        const nTrue = Math.max(1, Math.min(99, Math.round(targetPrior * 100)));
+        const nTP = Math.max(1, Math.min(nTrue, Math.round(targetPrior * sens * 100)));
+        const nFN = Math.max(0, nTrue - nTP);
+        const nFalse = 100 - nTrue;
+        const nFP = Math.max(0, Math.min(nFalse, Math.round((1 - targetPrior) * fpr * 100)));
 
-      // Right Column: Hypothesis False P(¬H)
-      // Top-right: False Positives P(E|¬H)*P(¬H)
-      ctx.fillStyle = rgbStr(palette.warning, pulse * 0.92);
-      ctx.fillRect(sqX + trueW, sqY, falseW, fpH);
-      // Bottom-right: True Negatives
-      ctx.fillStyle = rgbStr(palette.border, 0.12);
-      ctx.fillRect(sqX + trueW, sqY + fpH, falseW, sqSize - fpH);
+        // Build 100 cases in column-major population order (True H on left, ¬H on right)
+        const icons = [];
+        for (let i = 0; i < 100; i++) {
+          let kind = 'tn';
+          if (i < nTP) kind = 'tp';
+          else if (i < nTP + nFN) kind = 'fn';
+          else if (i < nTP + nFN + nFP) kind = 'fp';
+          const popCol = Math.floor(i / 10);
+          const popRow = i % 10;
+          icons.push({ kind, popCol, popRow, isoCol: popCol, isoRow: popRow });
+        }
 
-      // Dividers & Border of Unit Square
-      ctx.strokeStyle = rgbStr(palette.fg, 0.6);
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(sqX + trueW, sqY);
-      ctx.lineTo(sqX + trueW, sqY + sqSize);
-      ctx.stroke();
+        // Assign sorted row-major slots when "Isolate Positive Alarms" is active
+        let posSlot = 0;
+        let negSlot = nTP + nFP;
+        icons.forEach((ic) => {
+          if (ic.kind === 'tp') {
+            ic.isoRow = Math.floor(posSlot / 10);
+            ic.isoCol = posSlot % 10;
+            posSlot++;
+          }
+        });
+        icons.forEach((ic) => {
+          if (ic.kind === 'fp') {
+            ic.isoRow = Math.floor(posSlot / 10);
+            ic.isoCol = posSlot % 10;
+            posSlot++;
+          }
+        });
+        icons.forEach((ic) => {
+          if (ic.kind === 'fn' || ic.kind === 'tn') {
+            ic.isoRow = Math.floor(negSlot / 10);
+            ic.isoCol = negSlot % 10;
+            negSlot++;
+          }
+        });
 
-      roundRectPath(sqX, sqY, sqSize, sqSize, 8);
-      ctx.strokeStyle = rgbStr(palette.border, 0.95);
-      ctx.lineWidth = 2;
-      ctx.stroke();
+        const gPad = 7;
+        const cell = (sqSize - gPad * 2) / 10;
+        const tile = Math.max(6, cell - 2.4);
+        const isoU = state.bayesIsolateAnim;
 
-      // Labels around Unit Square
-      drawBadge(sqX + sqSize / 2, sqY - 20, 'Unit Probability Square', palette.c1, 0.16, 'bayesian-epistemology');
+        icons.forEach((ic) => {
+          const cPopX = sqX + gPad + ic.popCol * cell + (cell - tile) / 2;
+          const cPopY = sqY + gPad + ic.popRow * cell + (cell - tile) / 2;
+          const cIsoX = sqX + gPad + ic.isoCol * cell + (cell - tile) / 2;
+          const cIsoY = sqY + gPad + ic.isoRow * cell + (cell - tile) / 2;
+          const ix = cPopX + (cIsoX - cPopX) * isoU;
+          const iy = cPopY + (cIsoY - cPopY) * isoU;
 
-      ctx.font = '600 12px system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillStyle = rgbStr(palette.c2, 0.96);
-      ctx.fillText(`True Hit: ${(targetPrior * sens * 100).toFixed(1)}%`, sqX, sqY + sqSize + 16);
-      ctx.fillStyle = rgbStr(palette.warning, 0.96);
-      ctx.fillText(`False Alarm: ${((1 - targetPrior) * fpr * 100).toFixed(1)}%`, sqX, sqY + sqSize + 33);
+          const isAlarm = ic.kind === 'tp' || ic.kind === 'fp';
+          const fadeNeg = 1 - isoU * 0.78;
+
+          roundRectPath(ix, iy, tile, tile, 2.5);
+          if (ic.kind === 'tp') {
+            ctx.fillStyle = rgbStr(palette.c2, 0.92);
+            ctx.fill();
+          } else if (ic.kind === 'fp') {
+            ctx.fillStyle = rgbStr(palette.warning, 0.9);
+            ctx.fill();
+          } else if (ic.kind === 'fn') {
+            ctx.fillStyle = rgbStr(palette.c2, 0.24 * fadeNeg);
+            ctx.fill();
+            ctx.strokeStyle = rgbStr(palette.c2, 0.55 * fadeNeg);
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = rgbStr(palette.border, 0.26 * fadeNeg);
+            ctx.fill();
+          }
+
+          if (isAlarm && tile >= 10) {
+            ctx.font = '700 8.5px ui-monospace, monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = 'rgba(255,255,255,0.95)';
+            ctx.fillText(ic.kind === 'tp' ? '+' : '!', ix + tile / 2, iy + tile / 2 + 0.5);
+            ctx.textBaseline = 'alphabetic';
+          }
+        });
+
+        roundRectPath(sqX, sqY, sqSize, sqSize, 8);
+        ctx.strokeStyle = rgbStr(palette.border, 0.95);
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Clickable grid toggles isolate positives!
+        hitTargets.push({
+          x: sqX + sqSize / 2,
+          y: midY,
+          r: sqSize * 0.48,
+          onClick: () => {
+            pauseForSandbox();
+            state.bayesIsolatePositives = !state.bayesIsolatePositives;
+            renderControls();
+          }
+        });
+
+        const totPos = Math.max(1, nTP + nFP);
+        ctx.font = '600 11.5px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = rgbStr(palette.c2, 0.96);
+        ctx.fillText(`True Hits (+): ${nTP} / 100`, sqX, sqY + sqSize + 15);
+        ctx.fillStyle = rgbStr(palette.warning, 0.96);
+        ctx.fillText(`False Alarms (!): ${nFP} / 100 (Ratio ${nTP}/${totPos})`, sqX, sqY + sqSize + 31);
+      } else {
+        // Continuous Unit Probability Square
+        const trueW = Math.max(6, Math.min(sqSize - 6, p * sqSize));
+        const falseW = sqSize - trueW;
+        const tpH = sens * sqSize;
+        const fpH = fpr * sqSize;
+
+        ctx.fillStyle = rgbStr(palette.c2, pulse);
+        ctx.fillRect(sqX, sqY, trueW, tpH);
+        ctx.fillStyle = rgbStr(palette.c2, 0.14);
+        ctx.fillRect(sqX, sqY + tpH, trueW, sqSize - tpH);
+
+        ctx.fillStyle = rgbStr(palette.warning, pulse * 0.92);
+        ctx.fillRect(sqX + trueW, sqY, falseW, fpH);
+        ctx.fillStyle = rgbStr(palette.border, 0.12);
+        ctx.fillRect(sqX + trueW, sqY + fpH, falseW, sqSize - fpH);
+
+        ctx.strokeStyle = rgbStr(palette.fg, 0.6);
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(sqX + trueW, sqY);
+        ctx.lineTo(sqX + trueW, sqY + sqSize);
+        ctx.stroke();
+
+        roundRectPath(sqX, sqY, sqSize, sqSize, 8);
+        ctx.strokeStyle = rgbStr(palette.border, 0.95);
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.font = '600 12px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = rgbStr(palette.c2, 0.96);
+        ctx.fillText(`True Hit: ${(targetPrior * sens * 100).toFixed(1)}%`, sqX, sqY + sqSize + 16);
+        ctx.fillStyle = rgbStr(palette.warning, 0.96);
+        ctx.fillText(`False Alarm: ${((1 - targetPrior) * fpr * 100).toFixed(1)}%`, sqX, sqY + sqSize + 33);
+      }
+
+      // Clickable Top Representation Badge (toggles Unit Square <-> 10x10 Grid directly on canvas!)
+      drawBadge(
+        sqX + sqSize / 2,
+        sqY - 20,
+        state.bayesVisualMode === 'grid' ? '10×10 Cases (Click: Square ⇄)' : 'Unit Square (Click: 10×10 ⇄)',
+        palette.c1,
+        0.18,
+        'bayesian-epistemology'
+      );
+      hitTargets.push({
+        x: sqX + sqSize / 2,
+        y: sqY - 20,
+        r: 72,
+        onClick: () => {
+          pauseForSandbox();
+          state.bayesVisualMode = state.bayesVisualMode === 'grid' ? 'square' : 'grid';
+          if (state.bayesVisualMode !== 'grid') state.bayesIsolatePositives = false;
+          savePersistedState();
+          renderControls();
+        }
+      });
 
       // Right Panel: Prior vs. Posterior Credence Bars
       const rx = sqX + sqSize + Math.max(22, cw * 0.055);
@@ -8364,8 +10010,21 @@
     }
 
     // -------------------------------------------------------------------------
-    // SCENE 8: POPPER'S FALSIFICATIONISM & KUHN'S PARADIGM SHIFTS
+    // SCENE 8: POPPER'S FALSIFICATIONISM (TOLERANCE GATE & CONTENT) & KUHN
     // -------------------------------------------------------------------------
+    function computePopperMetrics(tolArcsec) {
+      const clamped = Math.max(0.15, Math.min(3.20, Number(tolArcsec) || 0.20));
+      const frac = (clamped - 0.15) / 3.05;
+      const contentPct = Math.round(Math.max(6, Math.min(96, 96 - frac * 88)));
+      const slitHalf = Math.round(13 + frac * 50);
+      const riskLabel = contentPct >= 75
+        ? 'High Bold Risk'
+        : contentPct >= 40
+          ? 'Moderate Gate'
+          : 'Vague Hedge';
+      return { contentPct, slitHalf, riskLabel };
+    }
+
     function drawScene8(t, dt) {
       if (state.popperProbePulse > 0) {
         state.popperProbePulse += dt * 0.72;
@@ -8379,18 +10038,20 @@
         : '';
 
       if (state.popperMode === 'falsifiable' || state.popperMode === 'ambiguous') {
-        // Karl Popper: Risky Narrow Prediction (1919 Eclipse) vs. Ambiguous Over-Broad Gate
-        const isAmbiguous = state.popperMode === 'ambiguous';
+        // Karl Popper: Interactive Tolerance (±Δ) Slit, Empirical Content Meter & Rival 0.87" Refutation Test
+        const effTol = (state.popperMode === 'ambiguous' && !state.userInteracted) ? 2.80 : state.popperToleranceArcsec;
+        const pMet = computePopperMetrics(effTol);
+        const isVague = pMet.contentPct < 45 || state.popperMode === 'ambiguous';
         const sx = cw * 0.13;
-        const sunX = cw * 0.47;
-        const gateX = cw * 0.81;
-        const midY = ch * 0.54;
+        const sunX = cw * 0.46;
+        const gateX = cw * 0.80;
+        const midY = ch * 0.52;
 
         // Distant Star / Audited Hypothesis Source
         registerConceptZone(sx, midY - 24, 34, 'falsificationism', true);
         ctx.beginPath();
         ctx.arc(sx, midY - 24, 12, 0, Math.PI * 2);
-        ctx.fillStyle = rgbStr(isAmbiguous ? palette.warning : palette.c3, 0.92);
+        ctx.fillStyle = rgbStr(isVague ? palette.warning : palette.c3, 0.92);
         ctx.fill();
         ctx.font = '600 11.5px system-ui, sans-serif';
         ctx.textAlign = 'center';
@@ -8398,61 +10059,93 @@
         ctx.fillText(auditTag || 'Distant Star', sx, midY + 4, 108);
 
         // Eclipsed Sun Gravity Lens
-        registerConceptZone(sunX, midY + 18, 46, 'demarcation-problem', true);
+        registerConceptZone(sunX, midY + 12, 44, 'demarcation-problem', true);
         ctx.beginPath();
-        ctx.arc(sunX, midY + 18, 34 + Math.sin(t * 3) * 2, 0, Math.PI * 2);
+        ctx.arc(sunX, midY + 12, 32 + Math.sin(t * 3) * 2, 0, Math.PI * 2);
         ctx.fillStyle = rgbStr(palette.c3, 0.22);
         ctx.fill();
         ctx.beginPath();
-        ctx.arc(sunX, midY + 18, 24, 0, Math.PI * 2);
+        ctx.arc(sunX, midY + 12, 22, 0, Math.PI * 2);
         ctx.fillStyle = rgbStr(palette.card, 0.98);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.c3, 0.95);
         ctx.lineWidth = 2.5;
         ctx.stroke();
         ctx.fillStyle = rgbStr(palette.fg, 0.9);
-        ctx.fillText(isAmbiguous ? 'Empirical Test' : 'Eclipsed Sun', sunX, midY + 58);
+        ctx.fillText(isVague ? 'Empirical Test' : 'Eclipsed Sun', sunX, midY + 49);
 
-        // Right Detector Screen: Narrow Risky Gate (15px) vs. Ambiguous Wide Gate (56px)
-        const gateY = midY + 6;
-        const slitHalf = isAmbiguous ? 56 : 15;
-        const gateCol = isAmbiguous ? palette.warning : palette.c2;
-        registerConceptZone(gateX, gateY, 56, 'corroboration', true);
+        // Empirical Content & Risk Meter Card below Sun
+        const mW = 196;
+        const mY = Math.min(ch - 52, midY + 74);
+        roundRectPath(sunX - mW / 2, mY - 14, mW, 28, 8);
+        ctx.fillStyle = rgbStr(palette.card, 0.96);
+        ctx.fill();
+        const metCol = pMet.contentPct >= 70 ? palette.c2 : (pMet.contentPct >= 35 ? palette.warning : palette.error);
+        ctx.strokeStyle = rgbStr(metCol, 0.85);
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.font = '700 10.5px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = rgbStr(metCol, 0.98);
+        ctx.fillText(`Empirical Content: ${pMet.contentPct}% (±${effTol.toFixed(2)}")`, sunX, mY + 4);
+
+        // Right Detector Screen: Dynamic Tolerance Slit
+        const gateY = midY + 4;
+        const slitHalf = pMet.slitHalf;
+        const gateCol = isVague ? palette.warning : palette.c2;
+        registerConceptZone(gateX, gateY, 56, 'corroboration', false);
 
         // Upper & Lower Refutation Walls (Red)
-        ctx.strokeStyle = rgbStr(palette.error, 0.8);
+        ctx.strokeStyle = rgbStr(palette.error, 0.82);
         ctx.lineWidth = 6;
         ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(gateX, midY - 102);
-        ctx.lineTo(gateX, gateY - slitHalf);
-        ctx.moveTo(gateX, gateY + slitHalf);
+        ctx.moveTo(gateX, midY - 98);
+        ctx.lineTo(gateX, Math.max(midY - 96, gateY - slitHalf));
+        ctx.moveTo(gateX, Math.min(midY + 90, gateY + slitHalf));
         ctx.lineTo(gateX, midY + 92);
         ctx.stroke();
 
-        // Gate Posts
-        ctx.strokeStyle = rgbStr(gateCol, 0.95);
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(gateX, gateY - slitHalf, 4, 0, Math.PI * 2);
-        ctx.arc(gateX, gateY + slitHalf, 4, 0, Math.PI * 2);
-        ctx.stroke();
+        // Clickable Gate Posts (cycle Bold ±0.20" <-> Moderate ±1.10" <-> Vague ±2.60" directly on stage!)
+        ctx.fillStyle = rgbStr(gateCol, 0.98);
+        [gateY - slitHalf, gateY + slitHalf].forEach((pyPost) => {
+          ctx.beginPath();
+          ctx.arc(gateX, pyPost, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+          hitTargets.push({
+            x: gateX,
+            y: pyPost,
+            r: 22,
+            onClick: () => {
+              pauseForSandbox();
+              const nextTol = effTol < 0.7 ? 1.25 : (effTol < 2.0 ? 2.65 : 0.20);
+              state.popperToleranceArcsec = nextTol;
+              state.popperMode = nextTol >= 1.65 ? 'ambiguous' : 'falsifiable';
+              renderControls();
+            }
+          });
+        });
 
-        ctx.font = '600 11.5px ui-monospace, monospace';
+        ctx.font = '600 11px ui-monospace, monospace';
         ctx.textAlign = 'left';
         ctx.fillStyle = rgbStr(gateCol, 0.96);
-        ctx.fillText(isAmbiguous ? 'Broad Gate' : '1.75" Gate', Math.min(cw - 84, gateX + 12), gateY + 4);
-        if (!isAmbiguous) {
+        ctx.fillText(`1.75"±${effTol.toFixed(1)}"`, Math.min(cw - 88, gateX + 11), gateY + 4);
+        if (slitHalf < 44) {
           ctx.fillStyle = rgbStr(palette.error, 0.88);
-          ctx.fillText('Falsified!', Math.min(cw - 80, gateX + 12), midY - 68);
-          ctx.fillText('Falsified!', Math.min(cw - 80, gateX + 12), midY + 72);
+          ctx.fillText('Refuted!', Math.min(cw - 80, gateX + 11), midY - 72);
+          ctx.fillText('Refuted!', Math.min(cw - 80, gateX + 11), midY + 76);
         }
 
-        // Curved Trajectory
+        // Curved Trajectory: Einstein 1.75" (gateY) vs. Rival Newtonian 0.87" (gateY - 34)
+        const offsetY = state.popperTestNewtonian ? -34 : 0;
+        const hitsWall = Math.abs(offsetY) > slitHalf;
+        const maxU = hitsWall ? 0.93 : 1.0;
+        const effBeamU = Math.min(maxU, beamU);
+
         const samplePt = (u) => {
           const p0x = sx, p0y = midY - 24;
-          const p1x = sunX, p1y = midY - 34;
-          const p2x = gateX + 16, p2y = gateY;
+          const p1x = sunX, p1y = midY - 34 + offsetY * 0.35;
+          const p2x = gateX + 16, p2y = gateY + offsetY;
           const inv = 1 - u;
           return {
             x: inv * inv * p0x + 2 * inv * u * p1x + u * u * p2x,
@@ -8460,49 +10153,56 @@
           };
         };
 
+        const rayCol = hitsWall ? palette.error : gateCol;
         ctx.beginPath();
         for (let s = 0; s <= 40; s++) {
-          const pt = samplePt(s / 40);
+          const uStep = (s / 40) * maxU;
+          const pt = samplePt(uStep);
           if (s === 0) ctx.moveTo(pt.x, pt.y);
           else ctx.lineTo(pt.x, pt.y);
         }
-        ctx.strokeStyle = rgbStr(gateCol, 0.45);
+        ctx.strokeStyle = rgbStr(rayCol, 0.48);
         ctx.lineWidth = 2;
         ctx.setLineDash([5, 4]);
         ctx.stroke();
         ctx.setLineDash([]);
 
-        const photon = samplePt(beamU);
+        const photon = samplePt(effBeamU);
         ctx.beginPath();
         ctx.arc(photon.x, photon.y, 6, 0, Math.PI * 2);
-        ctx.fillStyle = rgbStr(gateCol, 0.98);
+        ctx.fillStyle = rgbStr(rayCol, 0.98);
         ctx.fill();
 
         if (beamU > 0.86) {
+          const burstY = gateY + offsetY;
           ctx.beginPath();
-          ctx.arc(gateX, gateY, 18 + (beamU - 0.86) * 80, 0, Math.PI * 2);
-          ctx.strokeStyle = rgbStr(gateCol, 1 - (beamU - 0.86) * 5);
-          ctx.lineWidth = 2.2;
+          ctx.arc(gateX, burstY, 16 + (beamU - 0.86) * 75, 0, Math.PI * 2);
+          ctx.strokeStyle = rgbStr(rayCol, Math.max(0, 1 - (beamU - 0.86) * 5));
+          ctx.lineWidth = 2.4;
           ctx.stroke();
         }
+
+        const topHeadline = state.popperTestNewtonian
+          ? (hitsWall
+            ? `Falsifiability Proven! Narrow ±${effTol.toFixed(2)}" Gate REFUTES Theory Under 0.87" Data`
+            : `Vague Hedge Alert: Wide ±${effTol.toFixed(2)}" Gate Swallows Both 1.75" & 0.87" Data!`)
+          : (isVague
+            ? `Low Empirical Content (${pMet.contentPct}%): Wide ±${effTol.toFixed(2)}" Gate Rules Out Too Little`
+            : `Falsifiable Science (${pMet.contentPct}% Content): Risky ±${effTol.toFixed(2)}" Prediction Survives`);
 
         drawBadge(
           cw * 0.5,
           22,
-          isAmbiguous
-            ? 'Under-Specified Claim: Wide Gate Rules Out Too Little — Tighten Thresholds!'
-            : 'Falsifiable Science: Narrow Risky Prediction Survives Severe Test',
-          gateCol,
+          topHeadline,
+          hitsWall ? palette.error : gateCol,
           0.18,
-          isAmbiguous ? 'demarcation-problem' : 'falsificationism'
+          isVague ? 'demarcation-problem' : 'falsificationism'
         );
         drawBadge(
           cw * 0.5,
           ch - 20,
-          isAmbiguous
-            ? 'See "Risky Rewrite" in the Popper Auditor to narrow the falsification gate'
-            : 'High Empirical Risk → High Corroboration (Not 100% Final Proof)',
-          isAmbiguous ? palette.warning : palette.primary,
+          'Drag Tolerance (±Δ) or click Gate Posts on stage to compare Risk vs. Informative Content',
+          isVague ? palette.warning : palette.primary,
           0.16,
           'corroboration'
         );
@@ -8727,13 +10427,18 @@
           : 'social-epistemology';
       registerConceptZone(hubCx, midY, hubR + 26, modeConcept, true);
 
-      // Draw Internal Community Peer Links
-      const commHealthy = state.socialMode === 'healthy' || state.socialRepair;
+      // Continuous Social Convergence Metrics (driven by Outsider Trust & Witness Credibility sliders!)
+      const socMet = computeSocialConvergence();
+      const trustFrac = state.outsiderTrustPct / 100;
+      const credFrac = state.witnessCredibilityPct / 100;
+      const blockedEcho = socMet.barrierBlocked;
+      const mutedInjustice = socMet.witnessMuted;
+      const commHealthy = socMet.convergencePct >= 70;
       const commCol = commHealthy
         ? palette.c2
-        : state.socialMode === 'echo'
+        : blockedEcho
           ? palette.warning
-          : palette.muted;
+          : palette.error;
 
       for (let i = 0; i < commNodes.length; i++) {
         for (let j = i + 1; j < commNodes.length; j++) {
@@ -8746,14 +10451,14 @@
         }
       }
 
-      // Echo Chamber Barrier Wall (if in 'echo' mode)
+      // Echo Chamber Barrier Wall (continuous opacity & thickness scaled by 1 - trustFrac)
       const barrierX = cw * 0.53;
-      if (state.socialMode === 'echo') {
-        if (!state.socialRepair) {
+      if (state.socialMode === 'echo' || state.outsiderTrustPct < 75) {
+        if (blockedEcho) {
           ctx.beginPath();
           ctx.arc(hubCx, midY, hubR * 1.42, Math.PI * 0.62, Math.PI * 1.38);
-          ctx.strokeStyle = rgbStr(palette.warning, 0.95);
-          ctx.lineWidth = 5;
+          ctx.strokeStyle = rgbStr(palette.warning, Math.max(0.55, 1 - trustFrac * 0.8));
+          ctx.lineWidth = 2.5 + (1 - trustFrac) * 3.5;
           ctx.stroke();
 
           // Internal circulating echo pulses inside the wall
@@ -8769,7 +10474,7 @@
             ctx.fill();
           }
         } else {
-          // Opened Trust Bridge
+          // Permeable / Opened Trust Bridge
           ctx.beginPath();
           ctx.arc(hubCx, midY, hubR * 1.42, Math.PI * 0.62, Math.PI * 0.88);
           ctx.moveTo(
@@ -8777,8 +10482,8 @@
             midY + Math.sin(Math.PI * 1.12) * hubR * 1.42
           );
           ctx.arc(hubCx, midY, hubR * 1.42, Math.PI * 1.12, Math.PI * 1.38);
-          ctx.strokeStyle = rgbStr(palette.c2, 0.75);
-          ctx.lineWidth = 3;
+          ctx.strokeStyle = rgbStr(palette.c2, 0.72);
+          ctx.lineWidth = 2.8;
           ctx.setLineDash([5, 4]);
           ctx.stroke();
           ctx.setLineDash([]);
@@ -8801,18 +10506,17 @@
 
         // Witness -> Community channel
         const targetNode = commNodes[idx === 0 ? 4 : idx === 1 ? 3 : 2];
-        const blockedEcho = state.socialMode === 'echo' && !state.socialRepair;
-        const mutedInjustice = state.socialMode === 'injustice' && idx === 1 && !state.socialRepair;
+        const chMuted = idx === 1 && mutedInjustice;
 
         if (activeObserver) {
-          const stopX = blockedEcho ? barrierX + 4 : mutedInjustice ? cw * 0.52 : targetNode.x;
-          const stopY = blockedEcho || mutedInjustice ? w.y + (targetNode.y - w.y) * 0.48 : targetNode.y;
+          const stopX = blockedEcho ? barrierX + 4 : chMuted ? cw * 0.52 : targetNode.x;
+          const stopY = blockedEcho || chMuted ? w.y + (targetNode.y - w.y) * 0.48 : targetNode.y;
 
           ctx.beginPath();
           ctx.moveTo(witX + 20, w.y);
           ctx.lineTo(stopX, stopY);
-          ctx.strokeStyle = rgbStr(blockedEcho ? palette.warning : mutedInjustice ? palette.error : palette.c2, 0.65);
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = rgbStr(blockedEcho ? palette.warning : chMuted ? palette.error : palette.c2, 0.68);
+          ctx.lineWidth = idx === 1 ? Math.max(1.4, 1.2 + credFrac * 1.6) : 2;
           ctx.stroke();
 
           // Traveling Testimony Signal Pulse
@@ -8820,7 +10524,7 @@
           const px = (witX + 20) + (stopX - (witX + 20)) * u;
           const py = w.y + (stopY - w.y) * u;
           ctx.beginPath();
-          ctx.arc(px, py, 4, 0, Math.PI * 2);
+          ctx.arc(px, py, idx === 1 ? 2.6 + credFrac * 1.8 : 4, 0, Math.PI * 2);
           ctx.fillStyle = rgbStr(palette.c2, 0.95);
           ctx.fill();
 
@@ -8835,7 +10539,7 @@
         }
 
         // Draw Witness Circle
-        registerConceptZone(witX, w.y, 24, idx === 1 && state.socialMode === 'injustice' ? 'epistemic-injustice' : 'testimony', true);
+        registerConceptZone(witX, w.y, 24, idx === 1 && (state.socialMode === 'injustice' || mutedInjustice) ? 'epistemic-injustice' : 'testimony', true);
         ctx.beginPath();
         ctx.arc(witX, w.y, 18, 0, Math.PI * 2);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
@@ -8850,25 +10554,26 @@
         ctx.fillText(w.label, witX, w.y - 25);
       });
 
-      // Credibility Prejudice Gate in Testimonial Injustice mode
-      if (state.socialMode === 'injustice') {
+      // Credibility Weight Gate on Key Witness B (shown in Injustice mode or whenever credibility < 85%)
+      if (state.socialMode === 'injustice' || state.witnessCredibilityPct < 85) {
         const gx = cw * 0.52;
         const gy = midY;
+        const gateFair = !mutedInjustice;
         registerConceptZone(gx, gy, 34, 'epistemic-injustice', true);
-        roundRectPath(gx - 42, gy - 18, 84, 36, 8);
+        roundRectPath(gx - 46, gy - 18, 92, 36, 8);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
-        ctx.strokeStyle = rgbStr(state.socialRepair ? palette.c2 : palette.error, 0.95);
+        ctx.strokeStyle = rgbStr(gateFair ? palette.c2 : palette.error, 0.95);
         ctx.lineWidth = 2.2;
         ctx.stroke();
 
-        ctx.font = '700 12px ui-monospace, monospace';
+        ctx.font = '700 11px ui-monospace, monospace';
         ctx.textAlign = 'center';
-        ctx.fillStyle = rgbStr(state.socialRepair ? palette.c2 : palette.error, 0.98);
-        ctx.fillText(state.socialRepair ? '1.0x Fair' : '0.1x Muted!', gx, gy + 4);
+        ctx.fillStyle = rgbStr(gateFair ? palette.c2 : palette.error, 0.98);
+        ctx.fillText(`${credFrac.toFixed(2)}x ${gateFair ? 'Fair' : 'Muted!'}`, gx, gy + 4);
       }
 
-      // Draw Community Member Nodes & Central Consensus Readout
+      // Draw Community Member Nodes & Central Truth Convergence Readout
       commNodes.forEach((cn, i) => {
         ctx.beginPath();
         ctx.arc(cn.x, cn.y, 15, 0, Math.PI * 2);
@@ -8884,27 +10589,26 @@
         ctx.fillText(`P${i + 1}`, cn.x, cn.y + 4);
       });
 
-      ctx.font = '600 12px system-ui, sans-serif';
+      ctx.font = '700 11.5px ui-monospace, monospace';
       ctx.textAlign = 'center';
       ctx.fillStyle = rgbStr(commCol, 0.98);
+      ctx.fillText(`Truth: ${socMet.convergencePct}%`, hubCx, midY - 2);
+      ctx.font = '600 10.5px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.muted, 0.95);
       ctx.fillText(
-        commHealthy ? 'Truth Shared' : state.socialMode === 'echo' ? 'Echo Loop' : 'Uninformed',
+        commHealthy ? 'Converged ✓' : (blockedEcho ? 'Echo Deflected' : 'Witness Muted'),
         hubCx,
-        midY + 4
+        midY + 13
       );
 
-      const topBanner = state.socialMode === 'healthy'
-        ? 'Healthy Epistemic Network: Independent Testimony & Peer Cross-Checks'
-        : state.socialMode === 'echo'
-          ? (state.socialRepair
-            ? 'Trust Bridge Opened: External Evidence Enters & Calibrates Community'
-            : 'Echo Chamber (Nguyen): Pre-emptive Distrust Deflects Outside Truth')
-          : (state.socialRepair
-            ? 'Epistemic Justice Restored: Key Witness Credited Fairly!'
-            : 'Testimonial Injustice (Fricker): Prejudice Mutes Reliable Witness');
+      const topBanner = commHealthy
+        ? `Calibrated Social Network (${socMet.convergencePct}% Truth Convergence)`
+        : blockedEcho
+          ? `Echo Barrier Active (Trust ${state.outsiderTrustPct}% → ${socMet.convergencePct}% Truth Convergence)`
+          : `Testimonial Injustice (Witness Weight ${state.witnessCredibilityPct}% → ${socMet.convergencePct}% Truth)`;
 
-      drawBadge(cw * 0.5, 26, topBanner, commHealthy ? palette.c2 : (state.socialMode === 'echo' ? palette.warning : palette.error), 0.2, modeConcept);
-      drawBadge(cw * 0.5, ch - 22, state.socialMode === 'healthy' ? 'Division of Cognitive Labor: Shared Reliability' : 'Click stage or right-panel button to test Epistemic Remedy', palette.primary, 0.16, 'testimony');
+      drawBadge(cw * 0.5, 26, topBanner, commCol, 0.2, modeConcept);
+      drawBadge(cw * 0.5, ch - 22, 'Drag Outsider Trust & Witness Credibility sliders on right to test social convergence', palette.primary, 0.16, 'testimony');
     }
 
     // -------------------------------------------------------------------------
@@ -9634,8 +11338,19 @@
         else if (state.chapterIndex === 10) drawScene9(state.time);
         else if (state.chapterIndex === 11) drawScene11(state.time);
 
-        // Evaluate Canvas Hover Zones & Draw Interactive '?' Popup Trigger
+        // Evaluate Interactive Hit Targets & Hover Zones (Dynamic Cursor + Outer Hover Halo + '?' Pin)
         if (lastMouseCanvas.inside) {
+          let matchedHit = null;
+          for (let i = hitTargets.length - 1; i >= 0; i--) {
+            const ht = hitTargets[i];
+            const dx = lastMouseCanvas.x - ht.x;
+            const dy = lastMouseCanvas.y - ht.y;
+            if (dx * dx + dy * dy <= ht.r * ht.r) {
+              matchedHit = ht;
+              break;
+            }
+          }
+
           let matchedZone = null;
           for (let i = hoverZones.length - 1; i >= 0; i--) {
             const z = hoverZones[i];
@@ -9646,6 +11361,25 @@
               break;
             }
           }
+
+          if (matchedHit) {
+            canvas.style.cursor = 'pointer';
+            const haloR = Math.max(15, Math.min(72, matchedHit.r + 3));
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(matchedHit.x, matchedHit.y, haloR, 0, Math.PI * 2);
+            ctx.strokeStyle = rgbStr(palette.primary, 0.52);
+            ctx.lineWidth = 2;
+            ctx.setLineDash([4, 3]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.restore();
+          } else if (matchedZone) {
+            canvas.style.cursor = 'pointer';
+          } else {
+            canvas.style.cursor = 'default';
+          }
+
           if (matchedZone) {
             showCanvasConceptCard(matchedZone);
             // Draw clickable '?' pin at upper-right rim of hovered zone
@@ -9672,6 +11406,8 @@
           } else if (!pointerInCanvasCard) {
             hideCanvasConceptCard(false);
           }
+        } else if (canvas.style.cursor !== 'default') {
+          canvas.style.cursor = 'default';
         }
       }
 
@@ -10370,9 +12106,12 @@
           const strengthsHtml = (dr.strengths || []).map(s => `<li class="text-[var(--foreground)]">&#10003; ${escapeHtml(s)}</li>`).join('');
           const spotsHtml = (dr.blindSpots || []).map(s => `<li class="text-[var(--muted-foreground)]">&#9679; ${escapeHtml(s)}</li>`).join('');
           card.innerHTML = `
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="font-bold text-[var(--foreground)]">${escapeHtml(dr.calibrationHeadline)}</span>
-              <span class="text-[10px] font-mono text-[var(--link)]">${escapeHtml(dr.provider || 'AI')}</span>
+              <div class="flex items-center gap-2">
+                <button type="button" class="expand-debrief-modal-btn text-[11px] font-semibold px-2 py-0.5 rounded bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--link)] transition">Expand Side-by-Side &#10530;</button>
+                <span class="text-[10px] font-mono text-[var(--link)]">${escapeHtml(dr.provider || 'AI')}</span>
+              </div>
             </div>
             <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(dr.calibrationAnalysis)}</p>
             ${strengthsHtml ? `<ul class="space-y-0.5">${strengthsHtml}</ul>` : ''}
@@ -10382,6 +12121,28 @@
               <strong class="text-[var(--link)]">Seminar Reflection:</strong> ${escapeHtml(dr.followUpChallenge)}
             </div>
           `;
+          card.querySelector('.expand-debrief-modal-btn').addEventListener('click', () => {
+            openComparisonModal({
+              badge: `Chapter 13 · Personalized Epistemic Calibration (${dr.provider || 'AI'})`,
+              title: dr.calibrationHeadline,
+              html: `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-2.5">
+                    <div class="text-xs font-bold text-[var(--success)] uppercase tracking-wider">Calibration &amp; Demonstrated Strengths</div>
+                    <p class="text-xs text-[var(--foreground)] leading-relaxed">${escapeHtml(dr.calibrationAnalysis)}</p>
+                    ${strengthsHtml ? `<ul class="space-y-1 pt-1 border-t border-[var(--card-border)]">${strengthsHtml}</ul>` : ''}
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-2.5">
+                    <div class="text-xs font-bold text-[var(--warning)] uppercase tracking-wider">Target Distinctions &amp; Seminar Reflection</div>
+                    ${spotsHtml ? `<ul class="space-y-1">${spotsHtml}</ul>` : '<p class="text-[var(--muted-foreground)]">No recurring misconceptions detected.</p>'}
+                    <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-[var(--foreground)]">
+                      <strong class="text-[var(--link)]">Seminar Reflection:</strong> ${escapeHtml(dr.followUpChallenge)}
+                    </div>
+                  </div>
+                </div>
+              `
+            });
+          });
           const recWrap = card.querySelector('.ai-debrief-recs');
           (dr.recommendedReviews || []).forEach(rec => {
             const rb = document.createElement('button');
@@ -10696,15 +12457,31 @@
     window.addEventListener('keydown', (e) => {
       const dictOpen = !dictionaryModal.classList.contains('hidden');
       const drawerOpen = !conceptModal.classList.contains('hidden');
+      const compOpen = comparisonModal && !comparisonModal.classList.contains('hidden');
+      const shortOpen = shortcutsModal && !shortcutsModal.classList.contains('hidden');
 
-      if (e.code === 'Escape' && (dictOpen || drawerOpen)) {
-        e.preventDefault();
-        if (dictOpen) {
-          closeDictionaryModal(true);
-        } else {
-          closeConceptPopup(true);
+      if (e.code === 'Escape') {
+        if (shortOpen) {
+          e.preventDefault();
+          closeShortcutsModal();
+          return;
         }
-        return;
+        if (compOpen) {
+          e.preventDefault();
+          closeComparisonModal();
+          return;
+        }
+        if (state.optionsMenuOpen) {
+          e.preventDefault();
+          setOptionsMenuOpen(false);
+          return;
+        }
+        if (dictOpen || drawerOpen) {
+          e.preventDefault();
+          if (dictOpen) closeDictionaryModal(true);
+          else closeConceptPopup(true);
+          return;
+        }
       }
 
       if (dictOpen && e.key === 'Tab') {
@@ -10727,9 +12504,18 @@
         return;
       }
 
-      if (dictOpen) return;
+      if (dictOpen || compOpen) return;
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-      if (tag === 'input' || tag === 'textarea' || tag === 'button') return;
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (e.key === '?') {
+        e.preventDefault();
+        if (shortOpen) closeShortcutsModal();
+        else openShortcutsModal();
+        return;
+      }
+      if (shortOpen) return;
+      if (tag === 'button') return;
+
       if (e.code === 'Space') {
         e.preventDefault();
         playPauseBtn.click();
@@ -10739,6 +12525,20 @@
       } else if (e.code === 'ArrowLeft') {
         e.preventDefault();
         document.getElementById('prevBeatBtn').click();
+      } else if (e.key === '[') {
+        e.preventDefault();
+        document.getElementById('prevChapterQuickBtn')?.click();
+      } else if (e.key === ']') {
+        e.preventDefault();
+        document.getElementById('nextChapterQuickBtn')?.click();
+      } else if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'l' || e.key === 'L')) {
+        e.preventDefault();
+        applyTheme(state.theme === 'light' ? 'dark' : 'light');
+        savePersistedState();
+      } else if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'w' || e.key === 'W')) {
+        e.preventDefault();
+        applyWideStageUI(!state.wideStage);
+        savePersistedState();
       }
     });
 
@@ -10756,6 +12556,8 @@
 
     // Boot Tutorial
     const restoredSession = loadPersistedState();
+    applyTheme(state.theme);
+    applyWideStageUI(state.wideStage);
     const initialRoute = parseUrlRoute();
     const bootChapter = initialRoute.hasExplicitRoute ? initialRoute.chapterIndex : restoredSession.lastChapterIndex;
     const bootBeat = initialRoute.hasExplicitRoute ? initialRoute.beatIndex : restoredSession.lastBeatIndex;
