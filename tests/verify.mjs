@@ -23,7 +23,7 @@ for (const fname of scanFiles) {
   const content = fs.readFileSync(path.join(root, fname), 'utf8');
   assert(!/xai-[A-Za-z0-9]{12,}/.test(content), `Secret xai key pattern leaked in ${fname}`);
   assert(!/AIza[0-9A-Za-z_-]{20,}/.test(content), `Secret AIza key pattern leaked in ${fname}`);
-  assert(!/gstatic\.com\/_/i.test(content), `Internal gstatic dev URL in ${fname}`);
+  assert(!/gstatic\.com\/(?:_|antigravity)/i.test(content), `Internal gstatic dev URL in ${fname}`);
   assert(!/Users[\\/]+mount/i.test(content), `Local machine path leaked in ${fname}`);
 }
 assert(!/role="menu"/.test(html), 'Invalid role="menu" found on #headerOptionsMenu');
@@ -412,7 +412,20 @@ for (const theme of ['dark', 'light']) {
   }
 }
 
-// 5. Ephemeral HTTP route tests (127.0.0.1:0, self-closing)
+// 5. Companion retrospective-answerability.html syntax & manuscript alignment check
+const raPath = path.join(root, 'retrospective-answerability.html');
+if (fs.existsSync(raPath)) {
+  const raHtml = fs.readFileSync(raPath, 'utf8');
+  const raScript = [...raHtml.matchAll(/<script>([\s\S]*?)<\/script>/gi)].pop();
+  assert(raScript, 'No inline script in retrospective-answerability.html');
+  new vm.Script(raScript[1], { filename: 'retrospective-answerability.html' });
+  for (const tok of ['P2c', 'P3c', 'P3d', 'ρ_T', 'Table 3', 'Nellore', 'Deng', 'Fricker', 'Kripke', 'Star & Griesemer']) {
+    assert(raHtml.includes(tok), `Missing expanded manuscript element "${tok}" in retrospective-answerability.html`);
+  }
+  assert(!/Yang–Mills|AlphaProof|Kotliar|Zuzul/i.test(raHtml), 'Stale draft reference remained in retrospective-answerability.html');
+}
+
+// 6. Ephemeral HTTP route tests (127.0.0.1:0, self-closing)
 function httpRequest({ port, method = 'GET', reqPath = '/', headers = {}, body = null }) {
   return new Promise((resolve, reject) => {
     const req = http.request({ host: '127.0.0.1', port, method, path: reqPath, headers }, (res) => {
