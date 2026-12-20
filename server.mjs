@@ -691,7 +691,7 @@ async function handleEpistemologyTask(body, signal) {
       '  "luckProfile": "Safe & Apt | Double Luck (Gettier) | Environmental Luck (Fake-Barn) | Benign Epistemic Luck | Unreliable / Defeated",',
       '  "verdict": "Genuine Knowledge | Gettierized JTB | Unsafe True Belief | Justified False Belief | Mere True Belief (Lucky Hunch) | False & Unjustified",',
       '  "nearbyWorldTest": "1-2 sentences testing what happens in nearby possible worlds (Safety/Sensitivity/Aptness)",',
-      '  "relatedConceptIds": ["subset of exact IDs: jtb, gettier-problem, epistemic-luck, opportunity-luck, fake-barns, epistemic-safety, epistemic-closure, virtue-epistemology, aptness, fallible-justification, no-false-lemmas, reliabilism"]',
+      '  "relatedConceptIds": ["subset of exact IDs: jtb, gettier-problem, epistemic-luck, opportunity-luck, fake-barns, epistemic-safety, epistemic-closure, virtue-epistemology, aptness, fallible-justification, no-false-lemmas, reliabilism, second-person-epistemology, recognition, partial-opacity, the-look, face-alterity"]',
       '}'
     ].join('\n');
 
@@ -700,7 +700,7 @@ async function handleEpistemologyTask(body, signal) {
       preferredProvider
     );
     const p = extractJsonObject(llm.text);
-    const allowedConcepts = new Set(['jtb', 'gettier-problem', 'epistemic-luck', 'opportunity-luck', 'fake-barns', 'epistemic-safety', 'epistemic-closure', 'virtue-epistemology', 'aptness', 'fallible-justification', 'no-false-lemmas', 'reliabilism']);
+    const allowedConcepts = new Set(['jtb', 'gettier-problem', 'epistemic-luck', 'opportunity-luck', 'fake-barns', 'epistemic-safety', 'epistemic-closure', 'virtue-epistemology', 'aptness', 'fallible-justification', 'no-false-lemmas', 'reliabilism', 'second-person-epistemology', 'recognition', 'partial-opacity', 'the-look', 'face-alterity']);
     const mappedConcepts = Array.isArray(p.relatedConceptIds)
       ? p.relatedConceptIds
           .map(id => (id === 'safety-sensitivity' ? 'epistemic-safety' : id))
@@ -856,6 +856,61 @@ async function handleEpistemologyTask(body, signal) {
         mechanism: strOr(p.mechanism, 'Analyzed information flow and credibility weights across speakers.', 320),
         reidHumeNote: strOr(p.reidHumeNote, 'Weighs speaker track records against social trust structure.', 240),
         remedy: strOr(p.remedy, 'Restore independent cross-checking and fair credibility attribution.', 280)
+      }
+    };
+  }
+
+  if (task === 'other_audit') {
+    const scenario = strOr(input.scenario, '', 700);
+    if (scenario.length < 10) {
+      throw Object.assign(new Error('Describe an interpersonal, institutional, or relational encounter to diagnose.'), { status: 400 });
+    }
+
+    const systemPrompt = [
+      'You are an epistemologist synthesizing Hegel (Anerkennung), Heidegger (Mitsein / das Man), Sartre (The Look), Levinas (The Face), Deleuze (Other-Structure), and Manuel DeLanda (Relations of Exteriority).',
+      'Diagnose which intersubjective regime best captures the scenario:',
+      '- "mitsein": Shared practical world / frame prior (or Tournier collapse when isolated from Others).',
+      '- "look": Asymmetric second-personal exposure, Sartre\'s Look/objectification, OR Levinas\'s Face resisting totalizing stereotypes.',
+      '- "recognition": Hegel\'s Master-Servant coerced impasse vs. uncoerced Common Knowledge Anerkennung.',
+      '- "assemblage": DeLanda\'s relations of exteriority (detachable autonomy vs. rigid Hegelian interiority / over-territorialized das Man).',
+      'Return strictly valid JSON:',
+      '{',
+      '  "mode": "mitsein | look | recognition | assemblage",',
+      '  "encounterLens": "sartre | levinas",',
+      '  "topology": "exterior | interior",',
+      '  "coercionPct": 70,',
+      '  "mutualSignal": false,',
+      '  "territorializationPct": 45,',
+      '  "headline": "Concise regime label (max 70 chars)",',
+      '  "epistemicAxis": "Kind of knowing & stratum (e.g., 2nd-Personal Acquaintance · Token Encounter Update)",',
+      '  "diagnosis": "2 concise sentences reconciling the thinkers involved through modern epistemology (Safety, Common Knowledge, Partial Opacity, or Capacities).",',
+      '  "remedy": "1 concise sentence stating how to preserve autonomy, humility (P < 1), or symmetric warrant."',
+      '}'
+    ].join('\n');
+
+    const llm = await invokeLLMWithFailover(
+      { systemPrompt, userPrompt: `Interpersonal/social scenario:\n${scenario}`, jsonMode: true, temperature: 0.25, maxTokens: 480, signal },
+      preferredProvider
+    );
+    const p = extractJsonObject(llm.text);
+    const rawMode = String(p.mode || '').toLowerCase();
+    const mode = ['mitsein', 'look', 'recognition', 'assemblage'].includes(rawMode) ? rawMode : 'recognition';
+    return {
+      ok: true,
+      provider: llm.provider,
+      model: llm.model,
+      failoverUsed: llm.failoverUsed,
+      data: {
+        mode,
+        encounterLens: String(p.encounterLens || '').toLowerCase() === 'levinas' ? 'levinas' : 'sartre',
+        topology: String(p.topology || '').toLowerCase() === 'interior' ? 'interior' : 'exterior',
+        coercionPct: clampInt(p.coercionPct, 0, 100, 60),
+        mutualSignal: Boolean(p.mutualSignal),
+        territorializationPct: clampInt(p.territorializationPct, 0, 100, 45),
+        headline: strOr(p.headline, 'Intersubjectivity Regime Diagnosis', 85),
+        epistemicAxis: strOr(p.epistemicAxis, 'Modern Epistemological Stratum', 95),
+        diagnosis: strOr(p.diagnosis, 'Analyzed frame prior, second-personal address, modal equilibrium, and network topology.', 360),
+        remedy: strOr(p.remedy, 'Preserve uncoerced mutual signaling, partial opacity (P < 1), and open exteriority.', 280)
       }
     };
   }

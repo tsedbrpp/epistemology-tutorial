@@ -20,9 +20,9 @@ An interactive, zero-build 14-module philosophy seminar and simulation lab explo
 - **Arc IV · Social, AI & Intersubjectivity (Ch 11–13)**
   11. *Social & Testimony* — Reid vs. Hume, **Continuous Outsider Trust & Witness Credibility Sliders + Live Community Truth Convergence (%)** unifying C. Thi Nguyen's Echo Chambers and Miranda Fricker's Testimonial Injustice, plus **AI Testimony & Echo-Chamber Auditor**
   12. *AI & Algorithms* — Black-Box Opacity vs. Process Reliabilism, Symbol Grounding, Model Collapse, and **Live Dual AI Grounding Experiment** (*Raw Parametric Weights vs. Corpus-Grounded RAG + Deterministic Citation Verifier* with 2-Column Side-by-Side Comparison Sheet)
-  13. *The Other & Intersubjectivity* — Interactive reconciliation of **Deleuze's *Other-Structure*** (*Tournier's Island* toggle), **Heidegger's *Mitsein***, **Sartre's *The Look* vs. Levinas's *Face*** (*Partial Opacity* `P < 1`), **Hegel's *Anerkennung* vs. Master–Servant** (*Coercion* slider + `[!Recip]` Common Knowledge), and **DeLanda's *Relations of Exteriority* vs. Hegelian *Totality*** (*Detachable Agent* + *Territorialization* slider)
+  13. *The Other & Intersubjectivity* — Interactive reconciliation of **Deleuze's *Other-Structure*** (*Tournier's Island* toggle), **Heidegger's *Mitsein***, **Sartre's *The Look* vs. Levinas's *Face*** (*Partial Opacity* `P < 1`), **Hegel's *Anerkennung* vs. Master–Servant** (*Coercion* slider + `[!Recip]` Common Knowledge), **DeLanda's *Relations of Exteriority* vs. Hegelian *Totality*** (*Detachable Agent* + *Territorialization* slider), Predict-Before-Reveal challenge, and **AI Intersubjectivity Lens**
 - **Capstone · Mastery Lab (Ch 14)**
-  14. *Mastery Lab* — Four Footbridge Diagnostic Cases, **Infinite AI Transfer Case Generator**, 16-Question Scenario Diagnostic with `50%–100%` Credence Calibration, **AI Epistemic Calibration & Mastery Debrief**, **14-Module Footbridge Continuity Lens**, and 74-Term Concept Inspector Guide
+  14. *Mastery Lab* — Five Footbridge Diagnostic Cases (A–E), **Infinite AI Transfer Case Generator**, 16-Question Scenario Diagnostic with `50%–100%` Credence Calibration, **AI Epistemic Calibration & Mastery Debrief**, **14-Module Footbridge Continuity Lens**, and 74-Term Concept Inspector Guide
 
 ## Seminar UI & Classroom Features
 
@@ -41,6 +41,9 @@ cp .env.example .env
 
 # 2. Start the server (defaults to http://localhost:5177)
 npm start
+
+# 3. Run the automated verification & security audit suite
+npm test
 ```
 
 Open **http://localhost:5177/** in your browser.

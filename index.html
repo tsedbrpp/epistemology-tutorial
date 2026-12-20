@@ -424,12 +424,12 @@
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
           <div>
             <span class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Guided Case Diagnostic</span>
-            <h2 class="text-lg font-bold mt-0.5">Practice Applying the Distinctions: Four Footbridge Cases (A–D)</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">For each scenario, ask: What is the target belief? Is it justified? Is it true? And what explains the match or mismatch between evidence and reality?</p>
+            <h2 class="text-lg font-bold mt-0.5">Practice Applying the Distinctions: Five Footbridge Cases (A–E)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">For each scenario, ask: What is the target belief? Is it justified? Is it true? And what explains the match, mismatch, or intersubjective relation?</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <span id="bridgeScoreBadge" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">
-              Cases Solved: 0 / 4
+              Cases Solved: 0 / 5
             </span>
             <button id="generateAiCaseBtn" type="button" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
               + Generate AI Transfer Case &#10022;
@@ -2081,7 +2081,8 @@
         ch8Committed: false,
         ch9Demarcation: null,
         ch11Social: null,
-        ch12Grounding: null
+        ch12Grounding: null,
+        ch13Recognition: null
       },
       modalPuzzle: {
         activeId: 0,
@@ -2129,6 +2130,10 @@
         socialBusy: false,
         socialResult: null,
         socialError: '',
+        otherInput: '',
+        otherBusy: false,
+        otherResult: null,
+        otherError: '',
         groundingQuery: 'Compare Edmund Gettier (1963) and Alvin Goldman (1976) on why justified true belief fails.',
         groundingBusy: false,
         groundingResult: null,
@@ -3308,7 +3313,7 @@
             statusHint = 'Completed ✓';
           } else if (seen) {
             statusHint = ch.isQuiz
-              ? `Visited — solve all 4 Footbridge Cases & ${Math.ceil(quizData.length / 2)}+ Quiz questions to complete`
+              ? `Visited — solve all ${bridgePracticeData.length} Footbridge Cases & ${Math.ceil(quizData.length / 2)}+ Quiz questions to complete`
               : `Visited (${stepsCount}/${ch.beats.length} steps viewed — view all 4 steps or run the lab experiment to complete)`;
           }
           const trackHint = isCoreTrack
@@ -4858,7 +4863,8 @@
           ch8Committed: false,
           ch9Demarcation: null,
           ch11Social: null,
-          ch12Grounding: null
+          ch12Grounding: null,
+          ch13Recognition: null
         };
         state.modalPuzzle = { activeId: 0, showHint: false, solved1: false, solved2: false };
         state.crackedFoundation = false;
@@ -4910,6 +4916,10 @@
           socialBusy: false,
           socialResult: null,
           socialError: '',
+          otherInput: '',
+          otherBusy: false,
+          otherResult: null,
+          otherError: '',
           groundingQuery: 'Compare Edmund Gettier (1963) and Alvin Goldman (1976) on why justified true belief fails.',
           groundingBusy: false,
           groundingResult: null,
@@ -5138,7 +5148,7 @@
       return null;
     }
 
-    const CHAPTERS_WITH_EMBEDDED_AI = new Set([2, 3, 7, 8, 10, 11]);
+    const CHAPTERS_WITH_EMBEDDED_AI = new Set([2, 3, 7, 8, 10, 11, 12]);
 
     function pauseTourOnInputFocus(el) {
       if (!el) return;
@@ -7637,6 +7647,61 @@
       }
 
       else if (idx === 12) {
+        // Predict-Before-Reveal Micro-Challenge (Ch 13: Coerced Recognition Warrant)
+        const recPick = state.predictions.ch13Recognition;
+        const recBox = document.createElement('div');
+        recBox.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--warning)]/60 space-y-2 text-xs';
+        const recLabels = {
+          high: 'Strong Warrant',
+          hollow: 'Hollow (0% Safety)',
+          solipsism: 'Solipsism'
+        };
+        if (!recPick) {
+          recBox.innerHTML = `
+            <div class="font-semibold text-[var(--warning)]">Predict Before Testing: Coerced Praise</div>
+            <p class="text-[var(--muted-foreground)] leading-snug">A powerful manager demands applause from subordinates who fear retaliation. How much <strong>independent epistemic warrant</strong> does that recognition carry?</p>
+          `;
+          const pRow = document.createElement('div');
+          pRow.className = 'grid grid-cols-3 gap-1.5';
+          [
+            { val: 'high', label: 'Strong Warrant' },
+            { val: 'hollow', label: 'Hollow / Unsafe' },
+            { val: 'solipsism', label: 'Solipsism' }
+          ].forEach(opt => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'py-1.5 px-1.5 rounded-lg bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] font-semibold transition text-[11px]';
+            b.textContent = opt.label;
+            b.addEventListener('click', () => {
+              pauseForSandbox();
+              state.predictions.ch13Recognition = opt.val;
+              state.otherMode = 'recognition';
+              state.otherCoercionPct = 82;
+              state.otherMutualSignal = false;
+              savePersistedState();
+              renderControls();
+            });
+            pRow.appendChild(b);
+          });
+          recBox.appendChild(pRow);
+        } else {
+          const right = recPick === 'hollow';
+          recBox.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold ${right ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">Prediction: ${recLabels[recPick]} ${right ? '✓' : '→ Coerced Impasse Shown'}</span>
+              <button type="button" class="reset-other-pred text-[11px] text-[var(--link)] hover:underline">Reset</button>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-snug">Hegel\'s Master–Servant lesson in modern modal epistemology: because coerced praise occurs whether or not authority is genuine, it fails <strong>Sensitivity &amp; Safety</strong>—conferring hollow warrant until uncoerced <strong>[!Recip]</strong> restores Common Knowledge <strong>C<sub>a,b</sub></strong>.</p>
+          `;
+          recBox.querySelector('.reset-other-pred').addEventListener('click', () => {
+            pauseForSandbox();
+            state.predictions.ch13Recognition = null;
+            savePersistedState();
+            renderControls();
+          });
+        }
+        interactiveControls.appendChild(recBox);
+
         const modes = [
           { key: 'mitsein', name: '1. Frame & Shared World', sub: 'Deleuze Other-Structure & Heidegger Mitsein' },
           { key: 'look', name: '2. Asymmetric Encounter', sub: 'Sartre\'s Look vs. Levinas\'s Face' },
@@ -7863,6 +7928,93 @@
           <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Guard:</span><span class="font-semibold text-right">${escapeHtml(rc.guard)}</span></div>
         `;
         interactiveControls.appendChild(rCard);
+
+        // Embedded AI Intersubjectivity Lens Analyzer
+        const aiWrap = document.createElement('div');
+        aiWrap.className = 'ai-embedded-lab-card p-2.5 rounded-lg bg-[var(--content)] border border-[var(--primary)]/45 space-y-2 text-xs';
+        const lab = state.aiLabs;
+        const res = lab.otherResult;
+        aiWrap.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-[var(--link)]">&#10022; AI Intersubjectivity Lens</span>
+            <span class="text-[10px] font-mono text-[var(--muted-foreground)]">Syncs Stage</span>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            <button type="button" data-osample="boss" class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] transition">Coerced Praise</button>
+            <button type="button" data-osample="label" class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] transition">Stereotype Box</button>
+            <button type="button" data-osample="leave" class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] transition">Exit Clique</button>
+          </div>
+          <textarea rows="3" aria-label="Interpersonal encounter to diagnose" maxlength="600" placeholder="Describe a real interaction (hierarchy, gaze, stereotype, group exit, or mutual trust)..." class="other-ai-input w-full px-2 py-1.5 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] resize-y">${escapeHtml(lab.otherInput)}</textarea>
+          <button type="button" class="other-ai-btn w-full py-1.5 px-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition disabled:opacity-45" ${lab.otherBusy ? 'disabled' : ''}>
+            ${lab.otherBusy ? 'Diagnosing Epistemic Stratum…' : 'Diagnose Encounter &amp; Sync Stage ✦'}
+          </button>
+        `;
+        const oSamples = {
+          boss: 'An executive only promotes staff who publicly agree with every strategic forecast, then cites unanimous team applause as proof the forecast is sound.',
+          label: 'A clinician interrupts a patient after 30 seconds assuming a single textbook label explains everything, never asking what the patient actually experiences.',
+          leave: 'A researcher leaves a rigid insular lab clique and joins an open interdisciplinary seminar, keeping her own judgment intact while gaining new collaborative capacities.'
+        };
+        aiWrap.querySelectorAll('[data-osample]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            lab.otherInput = oSamples[btn.getAttribute('data-osample')] || '';
+            const ta = aiWrap.querySelector('.other-ai-input');
+            if (ta) ta.value = lab.otherInput;
+          });
+        });
+        const oTa = aiWrap.querySelector('.other-ai-input');
+        pauseTourOnInputFocus(oTa);
+        oTa.addEventListener('input', (e) => { lab.otherInput = e.target.value; });
+        aiWrap.querySelector('.other-ai-btn').addEventListener('click', async () => {
+          if (lab.otherBusy) return;
+          const originCh = state.chapterIndex;
+          const originEpoch = state.resetEpoch;
+          lab.otherError = '';
+          lab.otherBusy = true;
+          renderControls();
+          try {
+            const out = await callEpistemologyAI('other_audit', { scenario: lab.otherInput });
+            if (state.resetEpoch !== originEpoch) return;
+            lab.otherResult = out.data;
+            if (state.chapterIndex === originCh) {
+              pauseForSandbox();
+              state.otherMode = out.data.mode;
+              state.otherEncounterLens = out.data.encounterLens;
+              state.otherTopology = out.data.topology;
+              state.otherCoercionPct = out.data.coercionPct;
+              state.otherMutualSignal = out.data.mutualSignal;
+              state.otherTerritorializationPct = out.data.territorializationPct;
+            }
+            savePersistedState();
+          } catch (err) {
+            if (state.resetEpoch !== originEpoch) return;
+            lab.otherError = err.message;
+          } finally {
+            lab.otherBusy = false;
+            if (state.chapterIndex === originCh) {
+              renderControls();
+              scrollAiResultIntoView();
+            }
+          }
+        });
+        if (lab.otherError) {
+          const errDiv = document.createElement('div');
+          errDiv.className = 'ai-embedded-result p-2 rounded bg-[var(--card)] border border-[var(--error)] text-[var(--error)]';
+          errDiv.setAttribute('role', 'alert');
+          errDiv.textContent = lab.otherError;
+          aiWrap.appendChild(errDiv);
+        } else if (res) {
+          const resDiv = document.createElement('div');
+          resDiv.className = 'ai-embedded-result p-2 rounded-lg bg-[var(--card)] border border-[var(--card-border)] space-y-1';
+          resDiv.setAttribute('aria-live', 'polite');
+          resDiv.innerHTML = `
+            <div class="font-bold text-[var(--link)]">${escapeHtml(res.headline)}</div>
+            <div class="text-[10px] font-mono text-[var(--muted-foreground)]">${escapeHtml(res.epistemicAxis)}</div>
+            <p class="text-[11px] text-[var(--foreground)] leading-snug">${escapeHtml(res.diagnosis)}</p>
+            <p class="text-[11px] text-[var(--muted-foreground)] leading-snug"><strong class="text-[var(--success)]">Repair:</strong> ${escapeHtml(res.remedy)}</p>
+          `;
+          aiWrap.appendChild(resDiv);
+        }
+        interactiveControls.appendChild(aiWrap);
       }
 
       syncBeatOrSandboxNarrative();
@@ -12091,9 +12243,9 @@
           const dstX = rev ? rightX : leftX;
           const dir = dstX > srcX ? 1 : -1;
           ctx.beginPath();
-          ctx.moveTo(srcX + dir * 28, midY);
-          ctx.lineTo(dstX - dir * 32, midY - 50);
-          ctx.lineTo(dstX - dir * 32, midY + 50);
+          ctx.moveTo(srcX + dir * 39, midY);
+          ctx.lineTo(dstX - dir * 42, midY - 52);
+          ctx.lineTo(dstX - dir * 42, midY + 52);
           ctx.closePath();
           ctx.fillStyle = rgbStr(palette.error, palette.isLight ? 0.16 : 0.18);
           ctx.fill();
@@ -12103,7 +12255,7 @@
 
           // Pulse moving down gaze cone
           const u = (t * 0.72) % 1;
-          const px = (srcX + dir * 28) + ((dstX - dir * 32) - (srcX + dir * 28)) * u;
+          const px = (srcX + dir * 39) + ((dstX - dir * 42) - (srcX + dir * 39)) * u;
           ctx.beginPath();
           ctx.arc(px, midY, 4.2, 0, Math.PI * 2);
           ctx.fillStyle = rgbStr(palette.error, 0.96);
@@ -12112,7 +12264,7 @@
           // Left: Self
           const selfFixed = !rev;
           ctx.beginPath();
-          ctx.arc(leftX, midY, 31, 0, Math.PI * 2);
+          ctx.arc(leftX, midY, 39, 0, Math.PI * 2);
           ctx.fillStyle = rgbStr(palette.card, 0.97);
           ctx.fill();
           ctx.strokeStyle = rgbStr(selfFixed ? palette.error : palette.c1, 0.95);
@@ -12121,16 +12273,16 @@
           ctx.textAlign = 'center';
           ctx.font = '700 12px system-ui, sans-serif';
           ctx.fillStyle = rgbStr(palette.fg, 0.96);
-          ctx.fillText('Self', leftX, midY - 3);
-          ctx.font = '600 10px ui-monospace, monospace';
+          ctx.fillText('Self', leftX, midY - 5, 68);
+          ctx.font = '600 9.5px ui-monospace, monospace';
           ctx.fillStyle = rgbStr(selfFixed ? palette.error : palette.c1, 0.96);
-          ctx.fillText(selfFixed ? 'Objectified' : 'Subject', leftX, midY + 12);
-          drawBadge(leftX, midY + 52, selfFixed ? 'Being-for-Others' : 'Pour-Soi (Free)', selfFixed ? palette.error : palette.c1, 0.16, 'the-look');
+          ctx.fillText(selfFixed ? 'Objectified' : 'Subject', leftX, midY + 11, 66);
+          drawBadge(leftX, midY + 60, selfFixed ? 'Being-for-Others' : 'Pour-Soi (Free)', selfFixed ? palette.error : palette.c1, 0.16, 'the-look');
 
           // Right: Other
           const otherFixed = rev;
           ctx.beginPath();
-          ctx.arc(rightX, midY, 31, 0, Math.PI * 2);
+          ctx.arc(rightX, midY, 39, 0, Math.PI * 2);
           ctx.fillStyle = rgbStr(palette.card, 0.97);
           ctx.fill();
           ctx.strokeStyle = rgbStr(otherFixed ? palette.error : palette.warning, 0.95);
@@ -12138,11 +12290,11 @@
           ctx.stroke();
           ctx.font = '700 12px system-ui, sans-serif';
           ctx.fillStyle = rgbStr(palette.fg, 0.96);
-          ctx.fillText('Other', rightX, midY - 3);
-          ctx.font = '600 10px ui-monospace, monospace';
+          ctx.fillText('Other', rightX, midY - 5, 68);
+          ctx.font = '600 9.5px ui-monospace, monospace';
           ctx.fillStyle = rgbStr(otherFixed ? palette.error : palette.warning, 0.96);
-          ctx.fillText(otherFixed ? 'Objectified' : 'The Look', rightX, midY + 12);
-          drawBadge(rightX, midY + 52, otherFixed ? 'Transcended' : 'Drain Hole', otherFixed ? palette.error : palette.warning, 0.16, 'the-look');
+          ctx.fillText(otherFixed ? 'Objectified' : 'The Look', rightX, midY + 11, 66);
+          drawBadge(rightX, midY + 60, otherFixed ? 'Transcended' : 'Drain Hole', otherFixed ? palette.error : palette.warning, 0.16, 'the-look');
 
           // Center Modal Label
           drawBadge(cw * 0.5, midY - 58, rev ? 'Counter-Gaze: K_b(Seen_a) · ¬C_{a,b}' : 'Keyhole Shock: K_a(Seen_b) · ¬C_{a,b}', palette.error, 0.18, 'second-person-epistemology');
@@ -12175,14 +12327,14 @@
           ctx.setLineDash([4, 4]);
           ctx.strokeStyle = rgbStr(palette.warning, 0.88);
           ctx.lineWidth = 1.8;
-          ctx.strokeRect(rightX - 38, midY - 38, 76, 76);
+          ctx.strokeRect(rightX - 44, midY - 44, 88, 88);
           ctx.setLineDash([]);
           ctx.font = '600 9.5px ui-monospace, monospace';
           ctx.fillStyle = rgbStr(palette.warning, 0.98);
-          ctx.fillText('Concept Box (Overflows!)', rightX, midY - 46, 150);
+          ctx.fillText('Concept Box (Overflows!)', rightX, midY - 52, 154);
 
           ctx.beginPath();
-          ctx.arc(rightX, midY, 31, 0, Math.PI * 2);
+          ctx.arc(rightX, midY, 38, 0, Math.PI * 2);
           ctx.fillStyle = rgbStr(palette.card, 0.97);
           ctx.fill();
           ctx.strokeStyle = rgbStr(palette.c4, 0.95);
@@ -12190,10 +12342,10 @@
           ctx.stroke();
           ctx.font = '700 12px system-ui, sans-serif';
           ctx.fillStyle = rgbStr(palette.fg, 0.96);
-          ctx.fillText('The Face', rightX, midY - 3);
-          ctx.font = '600 10px ui-monospace, monospace';
+          ctx.fillText('The Face', rightX, midY - 5, 66);
+          ctx.font = '600 9.5px ui-monospace, monospace';
           ctx.fillStyle = rgbStr(palette.c4, 0.96);
-          ctx.fillText('P < 1 Open', rightX, midY + 12);
+          ctx.fillText('P < 1 Open', rightX, midY + 11, 64);
 
           // Ethical Summons Arrow (Right -> Left)
           ctx.beginPath();
@@ -12225,15 +12377,15 @@
 
         // Bidirectional Recognition Links
         ctx.beginPath();
-        ctx.moveTo(leftX + 34, midY - 12);
-        ctx.lineTo(rightX - 34, midY - 12);
+        ctx.moveTo(leftX + 41, midY - 12);
+        ctx.lineTo(rightX - 41, midY - 12);
         ctx.strokeStyle = rgbStr(rMet.isMasterServant ? palette.error : palette.primary, 0.85);
         ctx.lineWidth = rMet.isMasterServant ? 3 : 2.2;
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.moveTo(rightX - 34, midY + 12);
-        ctx.lineTo(leftX + 34, midY + 12);
+        ctx.moveTo(rightX - 41, midY + 12);
+        ctx.lineTo(leftX + 41, midY + 12);
         ctx.strokeStyle = rgbStr(topCol, rMet.isMasterServant ? 0.55 : 0.9);
         ctx.lineWidth = 2.2;
         if (rMet.isMasterServant) ctx.setLineDash([4, 4]);
@@ -12242,14 +12394,14 @@
 
         // Animated pulses along top & bottom channels
         const u1 = (t * 0.65) % 1;
-        const px1 = (leftX + 34) + ((rightX - 34) - (leftX + 34)) * u1;
+        const px1 = (leftX + 41) + ((rightX - 41) - (leftX + 41)) * u1;
         ctx.beginPath();
         ctx.arc(px1, midY - 12, 4, 0, Math.PI * 2);
         ctx.fillStyle = rgbStr(rMet.isMasterServant ? palette.error : palette.primary, 0.98);
         ctx.fill();
 
         const u2 = (t * 0.65 + 0.5) % 1;
-        const px2 = (rightX - 34) + ((leftX + 34) - (rightX - 34)) * u2;
+        const px2 = (rightX - 41) + ((leftX + 41) - (rightX - 41)) * u2;
         ctx.beginPath();
         ctx.arc(px2, midY + 12, 4, 0, Math.PI * 2);
         ctx.fillStyle = rgbStr(topCol, 0.98);
@@ -12264,11 +12416,11 @@
 
         // Agent Circles
         [
-          { x: leftX, lbl: leftLabel, sub: rMet.isMasterServant ? 'Hollow Warrant' : 'Autonomous', col: palette.c1 },
+          { x: leftX, lbl: leftLabel, sub: rMet.isMasterServant ? 'Hollow' : 'Autonomous', col: palette.c1 },
           { x: rightX, lbl: rightLabel, sub: rMet.isMasterServant ? 'Coerced' : 'Autonomous', col: topCol }
         ].forEach(n => {
           ctx.beginPath();
-          ctx.arc(n.x, midY, 32, 0, Math.PI * 2);
+          ctx.arc(n.x, midY, 40, 0, Math.PI * 2);
           ctx.fillStyle = rgbStr(palette.card, 0.97);
           ctx.fill();
           ctx.strokeStyle = rgbStr(n.col, 0.95);
@@ -12276,10 +12428,10 @@
           ctx.stroke();
           ctx.font = '700 12px system-ui, sans-serif';
           ctx.fillStyle = rgbStr(palette.fg, 0.96);
-          ctx.fillText(n.lbl, n.x, midY - 3);
-          ctx.font = '600 10px ui-monospace, monospace';
+          ctx.fillText(n.lbl, n.x, midY - 5, 68);
+          ctx.font = '600 9.5px ui-monospace, monospace';
           ctx.fillStyle = rgbStr(n.col, 0.96);
-          ctx.fillText(n.sub, n.x, midY + 12, 60);
+          ctx.fillText(n.sub, n.x, midY + 11, 68);
         });
 
         // Warrant Gauge Pill at Center-Bottom
@@ -12596,6 +12748,21 @@
         justified: 'Yes (inferred validly from supported report)',
         isTrue: 'Yes (second bridge makes broader claim true!)',
         analysis: 'Gettier-style JTB! Keep the two propositions separate: "The named bridge is usable" is FALSE, whereas "Some usable bridge crosses the creek along this trail" is TRUE — yet made true by a second bridge outside your evidential route. (Extension: if you hike farther and inspect that second bridge firsthand, you acquire genuine knowledge of the same true proposition!)'
+      },
+      {
+        title: 'Case E — Passing a Hiker Mid-Span (The Other)',
+        scenario: 'You meet a stranger halfway across a single-file footbridge. Both see the green safety pin, yet neither signals intent until one waves and steps into a turnout, and both acknowledge each other safely without pressure or stereotypes.',
+        targetBelief: '"We mutually recognize each other\'s freedom and safe right-of-way (C_{a,b})."',
+        options: [
+          'Mill\'s analogical inference (n = 1) alone creates mutual trust',
+          'Master–Servant coerced praise (hollow warrant failing Safety)',
+          'Transition from asymmetric encounter (¬C_{a,b}) to uncoerced Common Knowledge Anerkennung + Open Exteriority',
+          'Tournier\'s island collapse (loss of the possible-world horizon)'
+        ],
+        answer: 2,
+        justified: 'Yes (uncoerced public signal [!Recip] + shared practical cues)',
+        isTrue: 'Yes (symmetric mutual crossing achieved)',
+        analysis: 'This single crossing layers Ch 13\'s synthesis: Deleuze\'s virtual vantage prior, Heidegger\'s shared path know-how, Sartre\'s sudden encounter, and the decisive uncoerced wave [!Recip] that upgrades Mutual Knowledge to Hegel\'s symmetric Common Knowledge C_{a,b}(Free_a ∧ Free_b) — while both hikers retain DeLanda\'s detachable autonomy once across!'
       }
     ];
 
@@ -12815,6 +12982,11 @@
         reviewCh: 2,
         reviewBeat: 1,
         nudge: 'Notice the broader proposition ("somewhere along this trail") is TRUE and supported by a dependable report — yet what bridge actually makes it true?'
+      },
+      {
+        reviewCh: 12,
+        reviewBeat: 2,
+        nudge: 'Ask what the uncoerced wave adds beyond both hikers merely seeing the pin privately: how does it move from ¬C_{a,b} to symmetric recognition?'
       }
     ];
 
@@ -12879,7 +13051,8 @@
 
           const btnStack = document.createElement('div');
           btnStack.className = 'space-y-1.5 pt-1';
-          bridgePracticeChoices.forEach((chLabel, oIdx) => {
+          const choices = Array.isArray(cItem.options) ? cItem.options : bridgePracticeChoices;
+          choices.forEach((chLabel, oIdx) => {
             const triedWrong = wrongTries.includes(oIdx);
             const b = document.createElement('button');
             b.type = 'button';
