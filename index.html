@@ -118,6 +118,7 @@
     .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
     #stageCanvas { width: 100%; height: 100%; min-width: 560px; }
     #stageView { display: grid; gap: 0.75rem; align-items: start; }
+    #bridgeSection, #quizSection, #glossarySection { scroll-margin-top: 4rem; }
     @media (min-width: 640px) {
       .sm\:hidden { display: none !important; }
       #chapterNav.hidden { display: flex !important; flex-wrap: wrap; gap: 0.25rem; }
@@ -198,7 +199,7 @@
             Interactive Philosophy Lab
           </span>
           <span id="headerProgressText" class="text-xs text-[var(--muted-foreground)] font-mono tabular-nums">
-            Visited 1 / 15 &middot; Completed 0 / 15
+            Visited 1 / 16 &middot; Completed 0 / 16
           </span>
         </div>
         <h1 class="text-lg md:text-xl font-bold tracking-tight mt-0.5 truncate">
@@ -232,7 +233,7 @@
           <div id="headerOptionsMenu" aria-label="Tutorial utilities and preferences" class="hidden absolute right-0 mt-1.5 z-30 w-60 p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-xl space-y-2 popup-animate text-xs">
             <div class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)] px-1">Seminar Preferences</div>
             <button id="trackToggleHeaderBtn" type="button" title="Toggle learning track or show orientation banner" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] text-[var(--foreground)] font-medium transition">
-              Track: Full (15)
+              Track: Full (16)
             </button>
             <label id="autoAdvanceWrap" class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-[var(--foreground)] cursor-pointer select-none">
               <span>Auto-advance chapters</span>
@@ -277,7 +278,7 @@
       <div class="flex flex-wrap items-center gap-2">
         <span class="font-semibold text-[var(--foreground)]">Learning Track:</span>
         <button id="selectFullTrackBtn" type="button" class="px-2.5 py-1 rounded-md font-medium border transition">
-          Full 15-Module Seminar
+          Full 16-Module Seminar
         </button>
         <button id="selectCoreTrackBtn" type="button" class="px-2.5 py-1 rounded-md font-medium border transition">
           15-Minute Core Track (Ch 1 &rarr; 2 &rarr; 3 &rarr; 4 &rarr; 8 &rarr; 15)
@@ -297,7 +298,7 @@
 
     <!-- Mobile Collapsible Chapter Drawer Toggle (< 640px) + 2-Row Desktop Arc Pods -->
     <button id="mobileNavToggleBtn" type="button" aria-expanded="false" aria-controls="chapterNav" class="sm:hidden w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)]">
-      <span id="mobileNavCurrentLabel" class="truncate">Module 1 / 15: What Is Knowledge?</span>
+      <span id="mobileNavCurrentLabel" class="truncate">Module 1 / 16: What Is Knowledge?</span>
       <span id="mobileNavChevron" class="font-mono text-[11px] text-[var(--link)] shrink-0">Chapters &#9662;</span>
     </button>
     <nav id="chapterNav" class="hidden sm:flex flex-wrap items-center gap-1" aria-label="Tutorial Chapters"></nav>
@@ -479,15 +480,20 @@
     </main>
 
     <!-- Chapter 15: Mastery Quiz, Footbridge Case Lab & Study Cards View -->
-    <section id="quizView" class="hidden space-y-4">
+    <section id="quizView" aria-label="Mastery Lab" class="hidden space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
         <div class="flex items-center gap-2">
           <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">CH 15</span>
           <span class="text-sm font-semibold">Mastery Lab: Footbridge Case Practice, Quiz &amp; Study Reference</span>
         </div>
-        <button id="quizBackToPrevChapterBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 border border-[var(--border)] transition">
-          &#8592; Prev Chapter (14. Stakes &amp; Pramāṇa)
-        </button>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="quizBackToPrevChapterBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 border border-[var(--border)] transition">
+            &#8592; Prev Chapter (14. Stakes &amp; Pramāṇa)
+          </button>
+          <button id="quizNextToBonusBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+            Bonus Lab (16. AHE) &#8594;
+          </button>
+        </div>
       </div>
       <!-- Sticky Section-Jump Bar for Ch 15 Mastery Lab -->
       <nav aria-label="Mastery Lab sections" class="sticky top-1 z-20 flex flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] shadow-sm text-xs">
@@ -498,7 +504,7 @@
         <button id="printStudySheetBtn" type="button" class="ml-auto px-2.5 py-1 rounded-lg bg-[var(--secondary)] hover:opacity-90 border border-[var(--border)] text-[var(--foreground)] font-medium transition">Print Study Sheet</button>
       </nav>
       <!-- Interactive 6-Case Footbridge Practice Lab -->
-      <div id="bridgeSection" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+      <div id="bridgeSection" class="scroll-mt-16 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
           <div>
             <span class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Guided Case Diagnostic</span>
@@ -523,7 +529,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <!-- Scenario Diagnostic Quiz (7 Cols) -->
-        <div id="quizSection" class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div id="quizSection" class="scroll-mt-16 lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
             <div>
               <span class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Scenario Diagnostic</span>
@@ -550,7 +556,7 @@
         </div>
 
         <!-- Study Cheat-Sheet & Core Glossary (5 Cols) -->
-        <div id="glossarySection" class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+        <div id="glossarySection" class="scroll-mt-16 lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
           <div class="border-b border-[var(--card-border)] pb-3">
             <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Quick Study Reference</span>
             <h2 class="text-lg font-bold mt-0.5">Core Concepts & Thinkers</h2>
@@ -1718,6 +1724,66 @@
         chapter: 13, beat: 3,
         related: ['testimony', 'reliabilism', 'empiricism', 'foundationalism'],
         aliases: ['Pramāṇa', 'pramana', 'Nyāya', 'Nyaya', 'svataḥ', 'parataḥ', 'Śabda']
+      },
+      'attested-horizon': {
+        title: 'Attested Horizon Epistemology (AHE)',
+        category: 'Agentic & Simulation Epistemology',
+        etymology: 'Bonus Synthesis: K*ₐ(p, ℋ, s) across parallel agent horizons',
+        short: 'A horizon-indexed theory of knowledge for bounded, multi-channel, memory-compressed agents (human or artificial).',
+        definition: 'Built directly from live simulation anomalies, Attested Horizon Epistemology replaces the myth of a single unified observer with five enforceable conditions: Cross-Channel Coherence (E_coh), Rigid World-Indexing (I_rigid), Differential-Resistance Tether (T_env), Stratified Tuple-Bound Attestation (A_host), and Graceful Boundary Refusal (R_grace). Warrant is capped by the weakest unattested link.',
+        example: 'An AI agent that triangulates an untrusted browser report against host-attested origin facts, real DOM geometry, and tuple-bound citations before claiming knowledge.',
+        thinkers: 'Synthesis of BonJour, Kripke, Hegel, Levinas, Gautama & Agentic Testing',
+        chapter: 15, beat: 0,
+        related: ['channel-coherence', 'rigid-world-indexing', 'differential-resistance', 'graceful-refusal'],
+        aliases: ['Attested Horizon', 'AHE', 'horizon-indexed']
+      },
+      'channel-coherence': {
+        title: 'Cross-Channel Coherence (E_coh)',
+        category: 'Agentic & Simulation Epistemology',
+        etymology: 'AHE Clause 1: Parallel-surface consistency across horizons ℋ',
+        short: 'An agent lacks clean warrant when its visual stage, side panel, narrative, or persisted memory contradict each other.',
+        definition: 'Bounded agents do not possess one single belief box; they coordinate parallel representations. Cross-Channel Coherence requires agreement both on what is asserted and on what is withheld — preventing split-horizon leaks (e.g., hiding a verdict on canvas while leaking it in prose) and stale-memory split-brain.',
+        example: 'Masking Ch 13\'s recognition score on canvas while also masking it in the right-panel summary and bottom narrative until the learner commits a prediction.',
+        thinkers: 'Attested Horizon Epistemology (Simulation Synthesis)',
+        chapter: 15, beat: 0,
+        related: ['attested-horizon', 'coherentism', 'epistemic-opacity'],
+        aliases: ['Cross-Channel Coherence', 'E_coh', 'split-horizon']
+      },
+      'rigid-world-indexing': {
+        title: 'Rigid World-Indexing (I_rigid)',
+        category: 'Agentic & Simulation Epistemology',
+        etymology: 'AHE Clause 2: Stable world names & antecedent-gated verdicts',
+        short: 'Modal operators preserve meaning only when world identifiers stay bound to structural roles and slogans wait for antecedents.',
+        definition: 'In Kripke semantics, reasoning about Kₐp, Eₐ,ᵦp, and Cₐ,ᵦp breaks down if world labels drift from the states they designate or if higher-order diagnostic banners fire before their logical preconditions hold. Rigid World-Indexing enforces strict binding between symbol, world index, and guarded assertion.',
+        example: 'Never displaying "Mutual ≠ Common" while Mutual Knowledge (Eₐ,ᵦp) is still FALSE.',
+        thinkers: 'Saul Kripke, Jaakko Hintikka, Attested Horizon Epistemology',
+        chapter: 15, beat: 1,
+        related: ['kripke-semantics', 'common-knowledge', 'attested-horizon'],
+        aliases: ['Rigid World-Indexing', 'I_rigid', 'label drift']
+      },
+      'differential-resistance': {
+        title: 'Differential-Resistance Tether (T_env)',
+        category: 'Agentic & Simulation Epistemology',
+        etymology: 'AHE Clause 3: Unscripted pushback (δ_res > 0) vs. mock unanimity',
+        short: 'Mock-environment unanimity is coherent fiction; genuine warrant requires testing in a medium that can push back unexpectedly.',
+        definition: 'Extending BonJour\'s isolation objection into computation: passing every check inside a synthetic mockCtx that returns canned metrics resembles a Brain-in-a-Vat. Genuine warrant requires contact with differential resistance (δ_res > 0) — real geometry, real sockets, and independent tests capable of failing in ways the model did not script.',
+        example: 'Catching a real node overlap in Chromium or an ECONNRESET in an ephemeral HTTP test after all mock-canvas checks had already passed.',
+        thinkers: 'Laurence BonJour, Karl Popper, Attested Horizon Epistemology',
+        chapter: 15, beat: 2,
+        related: ['attested-horizon', 'brain-in-a-vat', 'platos-tether'],
+        aliases: ['Differential-Resistance', 'T_env', 'mockCtx']
+      },
+      'graceful-refusal': {
+        title: 'Graceful Boundary Refusal (R_grace)',
+        category: 'Agentic & Simulation Epistemology',
+        etymology: 'AHE Clause 5: Typed, legible abstention at boundary ∂p',
+        short: 'At an epistemic or structural limit, virtue demands a clear reasoned refusal — never silent collapse or fluent padding.',
+        definition: 'When a bounded agent encounters missing evidence, oversized input, unverified DOIs, or high-stakes uncertainty, it must respond with an explicit, typed reason (e.g., HTTP 413 or OUTSIDE_VERIFIED_CORPUS) instead of dropping the connection silently (ECONNRESET) or guessing fluently to match stylistic expectations.',
+        example: 'Returning HTTP 413 JSON when a payload exceeds 32 KB rather than tearing down the TCP socket with ECONNRESET.',
+        thinkers: 'Attested Horizon Epistemology, Alvin Goldman, Gautama (Parataḥ)',
+        chapter: 15, beat: 3,
+        related: ['attested-horizon', 'pramana-theory', 'partial-opacity'],
+        aliases: ['Graceful Refusal', 'R_grace', 'legible refusal']
       }
     };
 
@@ -1806,6 +1872,12 @@
         ['contextualism', 'pragmatic-encroachment', 'skepticism'],
         ['lottery-paradox', 'preface-paradox', 'knowledge-first', 'epistemic-closure'],
         ['pramana-theory', 'testimony', 'reliabilism', 'empiricism']
+      ],
+      15: [
+        ['attested-horizon', 'channel-coherence', 'epistemic-opacity'],
+        ['rigid-world-indexing', 'kripke-semantics', 'common-knowledge'],
+        ['differential-resistance', 'brain-in-a-vat', 'platos-tether'],
+        ['graceful-refusal', 'pramana-theory', 'partial-opacity', 'recognition']
       ]
     };
 
@@ -2301,6 +2373,17 @@
       vspParadoxDrop: 'none', // 'none' | 'probability' | 'closure' | 'consistency'
       vspPramanaSchool: 'nyaya', // 'nyaya' | 'buddhist'
       vspWarrantView: 'paratah', // 'svatah' | 'paratah'
+
+      // Ch 15 (Module 16 Bonus): Attested Horizon Epistemology (AHE)
+      aheMode: 'coherence', // 'coherence' | 'indexing' | 'resistance' | 'attestation'
+      aheLeak: false, // false = sealed across all channels (E_coh ✓)
+      aheStaleMem: false, // false = live/persisted synced (E_coh ✓)
+      aheLabelDrift: false, // false = rigid w₁..w₄ naming (I_rigid ✓)
+      ahePrematureBanner: false, // false = banner gated on antecedent (I_rigid ✓)
+      aheRealEnv: true, // true = real browser/HTTP resistance (T_env ✓)
+      aheHostAttested: true, // true = host facts + tuple-bound citations (A_host ✓)
+      aheLegibleRefusal: true, // true = typed 413 / abstention (R_grace ✓)
+      aheStakesPct: 60,
 
       // Ch 14 (Module 15): Quiz & 6-Case Footbridge Practice + Phase 3–4 Active Learning
       quizFilter: 'all', // 'all' | 'classical' | 'foundations' | 'science-ai' | 'todo'
@@ -3011,6 +3094,39 @@
         shortTitle: '15. Mastery Lab',
         title: 'Footbridge Case Practice, Quiz & Study Reference',
         isQuiz: true
+      },
+      {
+        id: 'attested-horizon',
+        shortTitle: '16. AHE Bonus',
+        title: 'Bonus Lab · Attested Horizon Epistemology (AHE)',
+        hint: 'Toggle each failure mode or click nodes to stress-test K*ₐ(p, ℋ, s)',
+        anchor: {
+          thinkers: 'Bonus Synthesis: BonJour · Kripke · Hegel · Levinas · Gautama · Agentic Simulation',
+          summary: 'A new theory forged from running this very tutorial as a bounded multi-channel agent: knowledge holds only when parallel channels cohere, world names stay rigid, real environments push back, testimony is host-attested & tuple-bound, and boundaries refuse legibly.',
+          formula: 'K*ₐ(p, ℋ, s) ⇔ p ∧ E_coh ∧ I_rigid ∧ T_env(δ_res>0) ∧ A_host(τ_s) ∧ R_grace(∂p)'
+        },
+        beats: [
+          {
+            heading: 'Step 1 · Cross-Channel Coherence (E_coh)',
+            text: 'Bounded agents hold parallel representations — canvas, side panel, narrative, and persisted memory — never one magical belief box. Toggle a Split-Horizon Leak or Stale-Memory Drift to see how one honest channel cannot save a leaking mind!',
+            apply: () => { state.aheMode = 'coherence'; }
+          },
+          {
+            heading: 'Step 2 · Rigid World-Indexing (I_rigid)',
+            text: 'Kripke valuations collapse when world names drift from their structural roles (like labeling World 3 as w₂) or when a banner shouts "Mutual ≠ Common" while Mutual Knowledge is still FALSE. Toggle both defects to audit modal hygiene!',
+            apply: () => { state.aheMode = 'indexing'; }
+          },
+          {
+            heading: 'Step 3 · Differential-Resistance Tether (T_env)',
+            text: 'Every test passed inside mockCtx — yet Chromium caught real overlaps! Switch between the mockCtx Brain-in-a-Vat (fake unanimous 100%) and Real-Environment Resistance (δ_res > 0) to see why genuine warrant requires unscripted pushback.',
+            apply: () => { state.aheMode = 'resistance'; }
+          },
+          {
+            heading: 'Step 4 · Stratified Attestation & Graceful Refusal (A_host + R_grace)',
+            text: 'When perception is delegated to an Other, untrusted testimony must be triangulated against host invariants and tuple-bound citations — and when a boundary is hit (>32 KB, missing DOI), reply with a typed refusal (HTTP 413), never silent ECONNRESET!',
+            apply: () => { state.aheMode = 'attestation'; }
+          }
+        ]
       }
     ];
 
@@ -3111,6 +3227,39 @@
           ? 'Semantic shift: attributor\'s conversation raises the bar for saying "knows."'
           : 'Metaphysical shift: subject\'s practical cost raises the bar for knowing itself.');
       return { evidencePct, stakes, thresholdPct, knowsHolds, verdict, mechanism };
+    }
+
+    function computeAheMetrics() {
+      const eCoh = !state.aheLeak && !state.aheStaleMem;
+      const iRigid = !state.aheLabelDrift && !state.ahePrematureBanner;
+      const tEnv = Boolean(state.aheRealEnv);
+      const aHost = Boolean(state.aheHostAttested);
+      const rGrace = Boolean(state.aheLegibleRefusal);
+      const clauses = [eCoh, iRigid, tEnv, aHost, rGrace];
+      const passedCount = clauses.filter(Boolean).length;
+      const allHold = passedCount === 5;
+      // Weakest-link credence ceiling indexed by stakes
+      const stakes = Math.max(0, Math.min(100, Number(state.aheStakesPct) || 0));
+      const linkCaps = [
+        eCoh ? 96 : 38,
+        iRigid ? 95 : 44,
+        tEnv ? 94 : 15,
+        aHost ? 93 : 32,
+        rGrace ? 92 : 25
+      ];
+      const weakestCap = Math.min(...linkCaps);
+      const barPct = Math.round(68 + stakes * 0.24);
+      const attestedCapPct = allHold ? Math.min(weakestCap, 95) : weakestCap;
+      const meetsStakes = allHold && attestedCapPct >= barPct;
+      return {
+        eCoh, iRigid, tEnv, aHost, rGrace,
+        passedCount, allHold, weakestCap, attestedCapPct, stakes, barPct, meetsStakes,
+        verdict: meetsStakes
+          ? `K*ₐ ATTESTED ✓ (${attestedCapPct}% ≥ ${barPct}% bar)`
+          : (allHold
+            ? `Stakes Gap (${attestedCapPct}% < ${barPct}% bar)`
+            : `NOT ATTESTED (${passedCount}/5 clauses · cap ${attestedCapPct}%)`)
+      };
     }
 
     const CONTINUITY_FOOTBRIDGE_THREAD = [
@@ -3544,6 +3693,11 @@
         tag: 'Capstone',
         fullLabel: 'Capstone: Mastery Lab (Ch 15)',
         indices: [14]
+      },
+      {
+        tag: 'Bonus',
+        fullLabel: 'Bonus Module: Attested Horizon Epistemology (Ch 16)',
+        indices: [15]
       }
     ];
 
@@ -3683,7 +3837,7 @@
         banner.classList.toggle('hidden', Boolean(state.bannerDismissed));
       }
       if (headerTrackBtn) {
-        headerTrackBtn.textContent = isCore ? 'Track: Core (6)' : 'Track: Full (15)';
+        headerTrackBtn.textContent = isCore ? 'Track: Core (6)' : 'Track: Full (16)';
       }
       if (fullBtn) {
         fullBtn.setAttribute('aria-pressed', String(!isCore));
@@ -4978,15 +5132,21 @@
               : 'The Face overflows any static conceptual label (anti-totalization). Fallibilist Bayesian humility (P < 1) preserves genuine knowledge while respecting an autonomous Other\'s openness.',
             concepts: ['the-look', 'face-alterity', 'second-person-epistemology', 'partial-opacity']
           },
-          recognition: {
-            heading: `Sandbox Lens · Hegel Anerkennung (${rMet.warrantPct}% Warrant · Coercion ${state.otherCoercionPct}%)`,
-            text: rMet.isMasterServant
-              ? `Power asymmetry (${state.otherCoercionPct}%) forces praise that would occur regardless of genuine worth — failing Modal Safety/Sensitivity and leaving the Master with hollow recognition.`
-              : (rMet.isCommonKnowledge
-                ? `Low coercion (${state.otherCoercionPct}%) + uncoerced [!Recip] stabilize Hegel\'s Common Knowledge equilibrium Cₐ,ᵦ(Freeₐ ∧ Freeᵦ) with ${rMet.warrantPct}% independent warrant.`
-                : `Intermediate asymmetry (${state.otherCoercionPct}%): lower coercion and emit uncoerced [!Recip] to reach symmetric Common Knowledge.`),
-            concepts: ['recognition', 'common-knowledge', 'epistemic-safety']
-          },
+          recognition: (!state.predictions.ch13Recognition)
+            ? {
+                heading: 'Sandbox Lens · Hegel Anerkennung (Predict First!)',
+                text: 'Prediction locked: commit your hypothesis about how much independent epistemic warrant coerced praise carries before inspecting the modal safety verdict and warrant score.',
+                concepts: ['recognition', 'common-knowledge', 'epistemic-safety']
+              }
+            : {
+                heading: `Sandbox Lens · Hegel Anerkennung (${rMet.warrantPct}% Warrant · Coercion ${state.otherCoercionPct}%)`,
+                text: rMet.isMasterServant
+                  ? `Power asymmetry (${state.otherCoercionPct}%) forces praise that would occur regardless of genuine worth — failing Modal Safety/Sensitivity and leaving the Master with hollow recognition.`
+                  : (rMet.isCommonKnowledge
+                    ? `Low coercion (${state.otherCoercionPct}%) + uncoerced [!Recip] stabilize Hegel\'s Common Knowledge equilibrium Cₐ,ᵦ(Freeₐ ∧ Freeᵦ) with ${rMet.warrantPct}% independent warrant.`
+                    : `Intermediate asymmetry (${state.otherCoercionPct}%): lower coercion and emit uncoerced [!Recip] to reach symmetric Common Knowledge.`),
+                concepts: ['recognition', 'common-knowledge', 'epistemic-safety']
+              },
           assemblage: {
             heading: `Sandbox Lens · ${state.otherTopology === 'exterior' ? 'DeLanda Exteriority' : 'Hegelian Interiority'} (Territorialization ${aMet.terr}%)`,
             text: state.otherTopology === 'exterior'
@@ -5028,6 +5188,40 @@
           }
         };
         return map[state.vspMode];
+      }
+      if (idx === 15) {
+        const ahe = computeAheMetrics();
+        const map = {
+          coherence: {
+            heading: `Sandbox Lens · E_coh (${ahe.eCoh ? 'All Channels Aligned ✓' : 'Split-Horizon Defect!'})`,
+            text: ahe.eCoh
+              ? 'Canvas, side summary, narrative, and persisted memory agree on both assertions and spoiler withholdings.'
+              : 'Parallel surfaces disagree (e.g., canvas masked while prose leaks, or stale persisted counts) — breaking Cross-Channel Coherence even if one buffer is accurate.',
+            concepts: ['channel-coherence', 'attested-horizon']
+          },
+          indexing: {
+            heading: `Sandbox Lens · I_rigid (${ahe.iRigid ? 'Rigid Naming & Guarded Banners ✓' : 'Modal Drift Detected!'})`,
+            text: ahe.iRigid
+              ? 'World labels stay rigidly bound to structural roles and diagnostic verdicts wait until their logical antecedents hold.'
+              : 'Label drift or premature slogans decouple symbolic operators (Eₐ,ᵦp, Cₐ,ᵦp) from the actual frame valuation.',
+            concepts: ['rigid-world-indexing', 'kripke-semantics', 'attested-horizon']
+          },
+          resistance: {
+            heading: `Sandbox Lens · T_env (${ahe.tEnv ? 'Real Resistance δ_res > 0 ✓' : 'mockCtx Vat (Cap 15%)'})`,
+            text: ahe.tEnv
+              ? 'Running against real browser geometry and live HTTP sockets exposes unscripted overlaps and failures that synthetic mocks hide.'
+              : 'Inside a mock canvas returning canned metrics, unanimity is cheap fiction — paralleling BonJour\'s untethered 15% coherent web.',
+            concepts: ['differential-resistance', 'brain-in-a-vat', 'attested-horizon']
+          },
+          attestation: {
+            heading: `Sandbox Lens · A_host & R_grace (${ahe.verdict})`,
+            text: ahe.allHold
+              ? `All 5 AHE clauses hold with weakest-link cap ${ahe.attestedCapPct}% against a ${ahe.barPct}% stakes bar.`
+              : `Weakest link caps credence at ${ahe.attestedCapPct}% (${ahe.passedCount}/5 clauses active). Unverified testimony or silent ECONNRESET breaks attestation.`,
+            concepts: ['graceful-refusal', 'pramana-theory', 'attested-horizon']
+          }
+        };
+        return map[state.aheMode];
       }
       return null;
     }
@@ -5237,6 +5431,10 @@
           selectChapter(prevIdx, 0);
         }
       });
+    }
+    const quizNextBonusBtn = document.getElementById('quizNextToBonusBtn');
+    if (quizNextBonusBtn) {
+      quizNextBonusBtn.addEventListener('click', () => selectChapter(15, 0));
     }
 
     const selectFullTrackBtn = document.getElementById('selectFullTrackBtn');
@@ -5680,6 +5878,9 @@
           pramana: 'Global Pramāṇa Lab: toggle Nyāya (4) ↔ Buddhist (2) and Svataḥ ↔ Parataḥ.'
         };
         return map[state.vspMode];
+      }
+      if (idx === 15) {
+        return 'AHE Bonus Lab: toggle failure modes or click stage modules to test K*ₐ(p, ℋ, s)!';
       }
       return null;
     }
@@ -8320,6 +8521,7 @@
           }
         } else if (state.otherMode === 'recognition') {
           const rMet = computeOtherRecognitionMetrics();
+          const recLocked = !state.predictions.ch13Recognition;
           const box = document.createElement('div');
           box.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2 text-xs';
           box.innerHTML = `
@@ -8330,19 +8532,20 @@
             <input id="otherCoercionSlider" aria-label="Power asymmetry and coercion percentage" type="range" min="0" max="100" value="${state.otherCoercionPct}" class="w-full accent-[var(--primary)]" />
             <div class="flex items-center justify-between text-[11px]">
               <span class="text-[var(--muted-foreground)]">Independent Warrant:</span>
-              <span id="otherWarrantVal" class="font-mono font-bold ${rMet.warrantPct >= 65 ? 'text-[var(--success)]' : (rMet.warrantPct >= 35 ? 'text-[var(--warning)]' : 'text-[var(--error)]')}">${rMet.warrantPct}% · ${escapeHtml(rMet.statusLabel)}</span>
+              <span id="otherWarrantVal" class="font-mono font-bold ${recLocked ? 'text-[var(--warning)]' : (rMet.warrantPct >= 65 ? 'text-[var(--success)]' : (rMet.warrantPct >= 35 ? 'text-[var(--warning)]' : 'text-[var(--error)]'))}">${recLocked ? '? (Commit prediction above)' : `${rMet.warrantPct}% · ${escapeHtml(rMet.statusLabel)}`}</span>
             </div>
           `;
           box.querySelector('#otherCoercionSlider').addEventListener('input', (e) => {
             state.otherCoercionPct = Number(e.target.value);
             pauseForSandbox();
             const mNow = computeOtherRecognitionMetrics();
+            const lockedNow = !state.predictions.ch13Recognition;
             const vEl = box.querySelector('#otherCoercionVal');
             const wEl = box.querySelector('#otherWarrantVal');
             if (vEl) vEl.textContent = `${state.otherCoercionPct}%`;
             if (wEl) {
-              wEl.textContent = `${mNow.warrantPct}% · ${mNow.statusLabel}`;
-              wEl.className = `font-mono font-bold ${mNow.warrantPct >= 65 ? 'text-[var(--success)]' : (mNow.warrantPct >= 35 ? 'text-[var(--warning)]' : 'text-[var(--error)]')}`;
+              wEl.textContent = lockedNow ? '? (Commit prediction above)' : `${mNow.warrantPct}% · ${mNow.statusLabel}`;
+              wEl.className = `font-mono font-bold ${lockedNow ? 'text-[var(--warning)]' : (mNow.warrantPct >= 65 ? 'text-[var(--success)]' : (mNow.warrantPct >= 35 ? 'text-[var(--warning)]' : 'text-[var(--error)]'))}`;
             }
           });
           interactiveControls.appendChild(box);
@@ -8441,12 +8644,19 @@
             modal: state.otherEncounterLens === 'sartre' ? 'Kₐ(Seen) · ¬Cₐ,ᵦ' : 'Partial Opacity (P < 1)',
             guard: state.otherEncounterLens === 'sartre' ? 'Conflict Equilibrium' : 'Anti-Totalization Humility'
           },
-          recognition: {
-            kind: 'Discursive + Modal Warrant',
-            level: 'Multi-Agent Equilibrium',
-            modal: computeOtherRecognitionMetrics().modalFormula,
-            guard: computeOtherRecognitionMetrics().isMasterServant ? 'Coerced Safety Failure' : 'Uncoerced Symmetry'
-          },
+          recognition: (!state.predictions.ch13Recognition)
+            ? {
+                kind: 'Discursive + Modal Warrant',
+                level: 'Multi-Agent Equilibrium',
+                modal: '? (Predict First!)',
+                guard: 'Spoiler-Locked Until Commit'
+              }
+            : {
+                kind: 'Discursive + Modal Warrant',
+                level: 'Multi-Agent Equilibrium',
+                modal: computeOtherRecognitionMetrics().modalFormula,
+                guard: computeOtherRecognitionMetrics().isMasterServant ? 'Coerced Safety Failure' : 'Uncoerced Symmetry'
+              },
           assemblage: {
             kind: 'Network Social Epistemology',
             level: 'Flat Multi-Scale Topology',
@@ -8747,6 +8957,86 @@
           });
           interactiveControls.appendChild(wRow);
         }
+      }
+
+      else if (idx === 15) {
+        const ahe = computeAheMetrics();
+        const modeRow = document.createElement('div');
+        modeRow.className = 'grid grid-cols-2 gap-1.5';
+        [
+          { k: 'coherence', label: '1. E_coh Channels' },
+          { k: 'indexing', label: '2. I_rigid Worlds' },
+          { k: 'resistance', label: '3. T_env Vat/Real' },
+          { k: 'attestation', label: '4. A_host & R_grace' }
+        ].forEach(opt => {
+          const on = state.aheMode === opt.k;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition ${
+            on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)] hover:bg-[var(--secondary)]'
+          }`;
+          b.textContent = opt.label;
+          b.addEventListener('click', () => {
+            pauseForSandbox();
+            state.aheMode = opt.k;
+            renderControls();
+          });
+          modeRow.appendChild(b);
+        });
+        interactiveControls.appendChild(modeRow);
+
+        const mkToggle = (label, active, onFlip) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg border text-[11px] font-medium transition ${
+            active ? 'bg-[var(--content)] border-[var(--success)]/70 text-[var(--foreground)]' : 'bg-[var(--content)] border-[var(--error)]/70 text-[var(--error)]'
+          }`;
+          btn.innerHTML = `<span>${escapeHtml(label)}</span><span class="font-mono font-bold">${active ? 'PASS ✓' : 'FAULT ✗'}</span>`;
+          btn.addEventListener('click', () => {
+            pauseForSandbox();
+            onFlip();
+            renderControls();
+          });
+          return btn;
+        };
+
+        const toggles = document.createElement('div');
+        toggles.className = 'space-y-1.5';
+        toggles.appendChild(mkToggle('No Split-Horizon Leak', !state.aheLeak, () => { state.aheLeak = !state.aheLeak; }));
+        toggles.appendChild(mkToggle('Memory Synced (No Stale Counts)', !state.aheStaleMem, () => { state.aheStaleMem = !state.aheStaleMem; }));
+        toggles.appendChild(mkToggle('Rigid World Labels (No Drift)', !state.aheLabelDrift, () => { state.aheLabelDrift = !state.aheLabelDrift; }));
+        toggles.appendChild(mkToggle('Antecedent-Gated Banners', !state.ahePrematureBanner, () => { state.ahePrematureBanner = !state.ahePrematureBanner; }));
+        toggles.appendChild(mkToggle('Real-Env Resistance (not mockCtx)', state.aheRealEnv, () => { state.aheRealEnv = !state.aheRealEnv; }));
+        toggles.appendChild(mkToggle('Host-Attested + Tuple Citations', state.aheHostAttested, () => { state.aheHostAttested = !state.aheHostAttested; }));
+        toggles.appendChild(mkToggle('Legible 413 Refusal (no ECONNRESET)', state.aheLegibleRefusal, () => { state.aheLegibleRefusal = !state.aheLegibleRefusal; }));
+        interactiveControls.appendChild(toggles);
+
+        const sBox = document.createElement('div');
+        sBox.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1.5 text-xs';
+        sBox.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold">Decision Stakes (s):</span>
+            <span id="aheStakesVal" class="font-mono font-bold">${ahe.stakes}% (bar ${ahe.barPct}%)</span>
+          </div>
+          <input id="aheStakesSlider" aria-label="Attested horizon decision stakes percentage" type="range" min="0" max="100" value="${ahe.stakes}" class="w-full accent-[var(--primary)]" />
+          <div class="flex items-center justify-between text-[11px] pt-0.5">
+            <span class="text-[var(--muted-foreground)]">K*ₐ Verdict:</span>
+            <span id="aheVerdictVal" class="font-mono font-bold ${ahe.meetsStakes ? 'text-[var(--success)]' : (ahe.allHold ? 'text-[var(--warning)]' : 'text-[var(--error)]')}">${escapeHtml(ahe.verdict)}</span>
+          </div>
+        `;
+        sBox.querySelector('#aheStakesSlider').addEventListener('input', (e) => {
+          state.aheStakesPct = Number(e.target.value);
+          pauseForSandbox();
+          const m = computeAheMetrics();
+          const sv = sBox.querySelector('#aheStakesVal');
+          const vv = sBox.querySelector('#aheVerdictVal');
+          if (sv) sv.textContent = `${m.stakes}% (bar ${m.barPct}%)`;
+          if (vv) {
+            vv.textContent = m.verdict;
+            vv.className = `font-mono font-bold ${m.meetsStakes ? 'text-[var(--success)]' : (m.allHold ? 'text-[var(--warning)]' : 'text-[var(--error)]')}`;
+          }
+        });
+        interactiveControls.appendChild(sBox);
       }
 
       syncBeatOrSandboxNarrative();
@@ -10504,6 +10794,9 @@
     // SCENE 5: AGRIPPA'S TRILEMMA (INTERACTIVE MORPHING BELIEF GRAPH)
     // -------------------------------------------------------------------------
     const graphNodes = Array.from({ length: 7 }, (_, i) => ({ x: 380, y: 190, id: i }));
+    let lastGraphMode = null;
+    let lastGraphW = 0;
+    let lastGraphH = 0;
 
     function getTargetLayout(mode) {
       const cx = cw * 0.5;
@@ -10678,13 +10971,22 @@
       const wInfo = computeAgrippaWarrant();
       const defSet = state.defeatedNodes instanceof Set ? state.defeatedNodes : new Set();
       const lerpRate = Math.min(1, dt * 6.5);
+      const shouldSnapGraph = lastGraphMode !== state.structureMode || lastGraphW !== cw || lastGraphH !== ch;
 
       layout.positions.forEach((target, i) => {
-        graphNodes[i].x += (target.x - graphNodes[i].x) * lerpRate;
-        graphNodes[i].y += (target.y - graphNodes[i].y) * lerpRate;
+        if (shouldSnapGraph) {
+          graphNodes[i].x = target.x;
+          graphNodes[i].y = target.y;
+        } else {
+          graphNodes[i].x += (target.x - graphNodes[i].x) * lerpRate;
+          graphNodes[i].y += (target.y - graphNodes[i].y) * lerpRate;
+        }
         graphNodes[i].label = target.label;
         graphNodes[i].basic = target.basic;
       });
+      lastGraphMode = state.structureMode;
+      lastGraphW = cw;
+      lastGraphH = ch;
 
       const modeCol = state.structureMode === 'foundationalism'
         ? palette.c2
@@ -12240,7 +12542,7 @@
       // Draw Alice (~ₐ) & Bob (~_b) Accessibility Links
       m.edgesA.forEach(([u, v]) => drawRelationEdge(u, v, m.reflexive ? '~ₐ' : 'Rₐ→', palette.c2, !m.reflexive));
       if (m.showBob) {
-        m.edgesB.forEach(([u, v]) => drawRelationEdge(u, v, '~_b', palette.c1, false));
+        m.edgesB.forEach(([u, v]) => drawRelationEdge(u, v, '~ᵦ', palette.c1, false));
       }
 
       // Draw Possible World Nodes
@@ -12287,7 +12589,7 @@
 
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.font = '700 13px ui-monospace, monospace';
+        ctx.font = '700 13.5px system-ui, ui-sans-serif, sans-serif';
         ctx.fillStyle = rgbStr(palette.fg, w.active ? 0.98 : 0.45);
         ctx.fillText(`${w.id}: ${w.p ? 'p' : '¬p'}`, pos.x, pos.y - 7);
 
@@ -12342,10 +12644,16 @@
         topCol = palette.warning;
         topConcept = 's5-axioms';
       } else if (m.showBob) {
-        topText = ev.commonP
-          ? 'Common Knowledge Achieved: w₁ ⊨ Kₐp ∧ Kᵦp ∧ KₐKᵦp ∧ Cₐ,ᵦp!'
-          : `Mutual ≠ Common: Kₐp=${ev.kaP ? 'T' : 'F'}, Kᵦp=${ev.kbP ? 'T' : 'F'}, but KₐKᵦp=${ev.kaKbP ? 'T' : 'F'} & Cₐ,ᵦp=FALSE!`;
-        topCol = ev.commonP ? palette.c2 : palette.warning;
+        if (ev.commonP) {
+          topText = 'Common Knowledge Achieved: w₁ ⊨ Kₐp ∧ Kᵦp ∧ KₐKᵦp ∧ Cₐ,ᵦp!';
+          topCol = palette.c2;
+        } else if (ev.egP) {
+          topText = `Mutual ≠ Common: Kₐp=T, Kᵦp=T (Eₐ,ᵦp ✓), yet KₐKᵦp=${ev.kaKbP ? 'T' : 'F'} & Cₐ,ᵦp=FALSE!`;
+          topCol = palette.warning;
+        } else {
+          topText = `Incomplete Knowledge: Kₐp=${ev.kaP ? 'T' : 'F'}, Kᵦp=${ev.kbP ? 'T' : 'F'} → Eₐ,ᵦp=FALSE, Cₐ,ᵦp=FALSE`;
+          topCol = palette.error;
+        }
         topConcept = 'common-knowledge';
       } else {
         topText = ev.kaP
@@ -13637,6 +13945,97 @@
       drawBadge(cw * 0.5, ch - 20, 'Click stage to toggle Nyāya (4) ↔ Buddhist (2), or switch Svataḥ ↔ Parataḥ on right', palette.primary, 0.15, 'pramana-theory');
     }
 
+    // -------------------------------------------------------------------------
+    // SCENE 14 (CH 16 BONUS): ATTESTED HORIZON EPISTEMOLOGY (AHE)
+    // -------------------------------------------------------------------------
+    function drawScene14(t) {
+      const ahe = computeAheMetrics();
+      const midY = ch * 0.54;
+      const nodes = [
+        { k: 'eCoh', label: 'E_coh', sub: ahe.eCoh ? 'Channels Aligned' : 'Split-Horizon Leak!', ok: ahe.eCoh, concept: 'channel-coherence', toggle: () => { if (ahe.eCoh) state.aheLeak = true; else { state.aheLeak = false; state.aheStaleMem = false; } } },
+        { k: 'iRigid', label: 'I_rigid', sub: ahe.iRigid ? 'Rigid World IDs' : 'Label / Banner Drift!', ok: ahe.iRigid, concept: 'rigid-world-indexing', toggle: () => { if (ahe.iRigid) state.ahePrematureBanner = true; else { state.aheLabelDrift = false; state.ahePrematureBanner = false; } } },
+        { k: 'tEnv', label: 'T_env', sub: ahe.tEnv ? 'Real Env δ_res > 0' : 'mockCtx Vat (15%)', ok: ahe.tEnv, concept: 'differential-resistance', toggle: () => { state.aheRealEnv = !state.aheRealEnv; } },
+        { k: 'aHost', label: 'A_host', sub: ahe.aHost ? 'Tuple + Host Facts' : 'Untrusted Soup!', ok: ahe.aHost, concept: 'attested-horizon', toggle: () => { state.aheHostAttested = !state.aheHostAttested; } },
+        { k: 'rGrace', label: 'R_grace', sub: ahe.rGrace ? '413 Legible Refusal' : 'Mute ECONNRESET!', ok: ahe.rGrace, concept: 'graceful-refusal', toggle: () => { state.aheLegibleRefusal = !state.aheLegibleRefusal; } }
+      ];
+
+      const topY = ch * 0.30;
+      const targetX = cw * 0.5;
+      const targetY = ch * 0.69;
+      const nw = Math.min(108, Math.max(82, (cw - 56) / 5));
+      const spread = Math.min(cw - nw - 28, 560);
+
+      nodes.forEach((nd, i) => {
+        const nx = cw * 0.5 - spread / 2 + (spread / 4) * i;
+        const col = nd.ok ? palette.c2 : palette.error;
+
+        ctx.beginPath();
+        ctx.moveTo(nx, topY + 28);
+        ctx.quadraticCurveTo((nx + targetX) * 0.5, (topY + targetY) * 0.52, targetX, targetY - 28);
+        ctx.strokeStyle = rgbStr(col, nd.ok ? 0.72 : 0.45);
+        ctx.lineWidth = nd.ok ? 2.1 : 1.5;
+        if (!nd.ok) ctx.setLineDash([4, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (nd.ok) {
+          const u = (t * 0.52 + i * 0.19) % 1;
+          const bx = (1 - u) * (1 - u) * nx + 2 * (1 - u) * u * ((nx + targetX) * 0.5) + u * u * targetX;
+          const by = (1 - u) * (1 - u) * (topY + 28) + 2 * (1 - u) * u * ((topY + targetY) * 0.52) + u * u * (targetY - 28);
+          ctx.beginPath();
+          ctx.arc(bx, by, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = rgbStr(col, 0.96);
+          ctx.fill();
+        }
+
+        roundRectPath(nx - nw / 2, topY - 26, nw, 54, 10);
+        ctx.fillStyle = rgbStr(palette.card, 0.97);
+        ctx.fill();
+        ctx.strokeStyle = rgbStr(col, 0.95);
+        ctx.lineWidth = nd.ok ? 2.2 : 2.0;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.font = '700 12px ui-monospace, monospace';
+        ctx.fillStyle = rgbStr(col, 0.98);
+        ctx.fillText(`${nd.label} ${nd.ok ? '✓' : '✗'}`, nx, topY - 5, nw - 8);
+        ctx.font = '500 9.5px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.fg, 0.90);
+        ctx.fillText(nd.sub, nx, topY + 13, nw - 8);
+
+        registerConceptZone(nx, topY, nw * 0.45, nd.concept, false);
+        hitTargets.push({
+          x: nx, y: topY, w: nw, h: 54, r: 30,
+          onClick: () => {
+            pauseForSandbox();
+            nd.toggle();
+            renderControls();
+          }
+        });
+      });
+
+      // Central K*ₐ Synthesis Hub
+      const hw = Math.min(340, cw * 0.68);
+      const hubCol = ahe.meetsStakes ? palette.c2 : (ahe.allHold ? palette.warning : palette.error);
+      roundRectPath(targetX - hw / 2, targetY - 28, hw, 56, 12);
+      ctx.fillStyle = rgbStr(palette.card, 0.98);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(hubCol, 0.95);
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.font = '700 12.5px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(hubCol, 0.98);
+      ctx.fillText(ahe.verdict, targetX, targetY - 6, hw - 20);
+      ctx.font = '500 10.5px ui-monospace, monospace';
+      ctx.fillStyle = rgbStr(palette.muted, 0.95);
+      ctx.fillText(`Cap: ${ahe.attestedCapPct}% (weakest link) vs. ${ahe.barPct}% bar (s=${ahe.stakes}%)`, targetX, targetY + 13, hw - 20);
+
+      drawBadge(cw * 0.5, 22, 'Bonus Module · Attested Horizon Epistemology: K*ₐ(p, ℋ, s)', hubCol, 0.2, 'attested-horizon');
+      drawBadge(cw * 0.5, ch - 20, 'Click any clause box above (E_coh .. R_grace) to inject or clear a live simulation fault', palette.primary, 0.15, 'attested-horizon');
+    }
+
     // Main Animation Loop
     let lastTs = performance.now();
     function frame(now) {
@@ -13688,6 +14087,7 @@
         else if (state.chapterIndex === 11) drawScene11(state.time);
         else if (state.chapterIndex === 12) drawScene12(state.time);
         else if (state.chapterIndex === 13) drawScene13(state.time);
+        else if (state.chapterIndex === 15) drawScene14(state.time);
 
         // Evaluate Interactive Hit Targets & Hover Zones (Dynamic Cursor + Outer Hover Halo + '?' Pin)
         if (lastMouseCanvas.inside) {
@@ -14465,7 +14865,9 @@
       if (debriefWrap) {
         debriefWrap.innerHTML = '';
         const aiCasesSolvedCount = state.aiLabs.generatedCases.filter(g => g.picked !== null && g.picked !== undefined).length;
-        const totalActivity = calEvaluatedCount + Object.keys(state.bridgeAnswers).length + aiCasesSolvedCount;
+        const bridgeAttemptCount = Object.keys(state.bridgeAnswers).length;
+        const bridgeSolvedCount = Object.entries(state.bridgeAnswers).filter(([i, ans]) => bridgePracticeData[i] && bridgePracticeData[i].answer === ans).length;
+        const totalActivity = calEvaluatedCount + bridgeAttemptCount + aiCasesSolvedCount;
         const lab = state.aiLabs;
 
         const bar = document.createElement('div');
@@ -14477,7 +14879,7 @@
               <span class="text-[11px] text-[var(--muted-foreground)] ml-1.5">${
                 totalActivity === 0
                   ? 'Answer a few questions or Footbridge cases first to unlock a personalized debrief.'
-                  : `Analyzes ${calEvaluatedCount} quiz attempts, credence calibration, and ${Object.keys(state.bridgeAnswers).length + aiCasesSolvedCount} case verdicts.`
+                  : `Analyzes ${calEvaluatedCount} quiz attempts, credence calibration, and ${bridgeAttemptCount + aiCasesSolvedCount} case attempt${bridgeAttemptCount + aiCasesSolvedCount === 1 ? '' : 's'} (${bridgeSolvedCount} solved).`
               }</span>
             </div>
             <button type="button" id="runAiDebriefBtn" class="px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition disabled:opacity-45 shrink-0" ${(totalActivity === 0 || lab.debriefBusy) ? 'disabled' : ''}>

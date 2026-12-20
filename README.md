@@ -1,6 +1,6 @@
 # Epistemology: How Do We Know What We Know?
 
-An interactive, zero-build 15-module philosophy seminar and simulation lab exploring classical, contemporary, intersubjective, and global epistemology through live HTML5 Canvas models, Predict-Before-Reveal experiments, formal possible-worlds and Bayesian engines, and optional source-grounded AI labs.
+An interactive, zero-build 16-module philosophy seminar and simulation lab (15 core/mastery chapters + **Bonus Module Ch 16: Attested Horizon Epistemology**) exploring classical, contemporary, intersubjective, global, and agentic epistemology through live HTML5 Canvas models, Predict-Before-Reveal experiments, formal possible-worlds and Bayesian engines, and optional source-grounded AI labs.
 
 ## Curriculum Overview (5 Thematic Arcs)
 
@@ -23,7 +23,9 @@ An interactive, zero-build 15-module philosophy seminar and simulation lab explo
   13. *The Other & Intersubjectivity* — Interactive reconciliation of **Deleuze's *Other-Structure*** (*Tournier's Island* toggle), **Heidegger's *Mitsein***, **Sartre's *The Look* vs. Levinas's *Face*** (*Partial Opacity* `P < 1`), **Hegel's *Anerkennung* vs. Master–Servant** (*Coercion* slider + `[!Recip]` Common Knowledge), **DeLanda's *Relations of Exteriority* vs. Hegelian *Totality*** (*Detachable Agent* + *Territorialization* slider), Predict-Before-Reveal challenge, and **AI Intersubjectivity Lens**
   14. *Value, Stakes, Paradoxes & Global Pramāṇa* — **Meno's Value & Zagzebski's Swamping Problem**, **DeRose's Bank Cases** (*Invariantism / Contextualism / Pragmatic Encroachment* live threshold slider), **Lottery & Preface Paradoxes** (*Williamson's Knowledge-First `E = K`* triad), and **Classical Indian *Pramāṇa* Theory** (*Nyāya 4 vs. Buddhist 2 sources* & *Svataḥ vs. Parataḥ* warrant)
 - **Capstone · Mastery Lab (Ch 15)**
-  15. *Mastery Lab* — Six Footbridge Diagnostic Cases (A–F), **Infinite AI Transfer Case Generator**, 18-Question Scenario Diagnostic with `50%–100%` Credence Calibration, **AI Epistemic Calibration & Mastery Debrief**, **14-Module Footbridge Continuity Lens**, **Print Study Sheet**, and 82-Term Concept Inspector Guide
+  15. *Mastery Lab* — Six Footbridge Diagnostic Cases (A–F), **Infinite AI Transfer Case Generator**, 18-Question Scenario Diagnostic with `50%–100%` Credence Calibration, **AI Epistemic Calibration & Mastery Debrief**, **14-Module Footbridge Continuity Lens**, **Print Study Sheet**, and 87-Term Concept Inspector Guide
+- **Bonus · Agentic Synthesis (Ch 16)**
+  16. *Attested Horizon Epistemology (`AHE`)* — Interactive 5-clause epistemic harness forged from live simulation anomalies: **Cross-Channel Coherence (`E_coh`)**, **Rigid World-Indexing (`I_rigid`)**, **Differential-Resistance Tether (`T_env`, `mockCtx` vat vs. real pushback)**, **Stratified Tuple-Bound Attestation (`A_host`)**, and **Graceful Boundary Refusal (`R_grace`, `HTTP 413` vs. `ECONNRESET`)**, with live weakest-link credence cap and stakes threshold slider
 
 ## Seminar UI & Classroom Features
 

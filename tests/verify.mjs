@@ -77,8 +77,8 @@ const instrumentedJs = appJs.replace(
     selectChapter, setBeat, renderControls, applyTheme, applyWideStageUI,
     savePersistedState, loadPersistedState, saveUiPrefs, loadUiPrefs,
     getSandboxNarrative, computeAgrippaWarrant, computeOtherRecognitionMetrics,
-    computeOtherAssemblageMetrics, computeBankStakesMetrics, pointInZone, drawBadge, frame,
-    foldDiacritics, renderDictionaryGrid,
+    computeOtherAssemblageMetrics, computeBankStakesMetrics, computeAheMetrics, pointInZone, drawBadge, frame,
+    foldDiacritics, renderDictionaryGrid, applyModalPreset, evaluateModalModel,
     getHitTargets: () => hitTargets,
     getGraphNodes: () => graphNodes,
     setCanvasDims: (w, h) => { cw = w; ch = h; }
@@ -220,11 +220,12 @@ vm.runInContext(instrumentedJs, sandbox);
 const T = sandbox.__TEST__;
 
 // Structural assertions
-assert.equal(T.chapters.length, 15);
+assert.equal(T.chapters.length, 16);
 assert.equal(T.chapters[12].id, 'the-other');
 assert.equal(T.chapters[13].id, 'value-stakes-pramana');
 assert.equal(T.chapters[14].isQuiz, true);
-assert.equal(Object.keys(T.CONCEPTS).length, 82);
+assert.equal(T.chapters[15].id, 'attested-horizon');
+assert.equal(Object.keys(T.CONCEPTS).length, 87);
 assert.equal(T.bridgePracticeData.length, 6);
 assert.equal(T.bridgePracticeMeta.length, 6);
 assert.equal(T.quizData.length, 18);
@@ -252,6 +253,12 @@ T.selectChapter(5, 1);
 T.setCanvasDims(560, 312);
 let ts = 2000;
 for (let f = 1; f <= 12; f++) { ts += 40; T.frame(ts); }
+// Ch 6 Step 2 initial snap (no overlap between Web B6 and Core Belief on frame 1)
+const ch6Core = T.getGraphNodes()[0];
+const ch6B6 = T.getGraphNodes()[6];
+const ch6Dist = Math.hypot(ch6B6.x - ch6Core.x, ch6B6.y - ch6Core.y);
+assert(ch6Dist >= 60, `Expected Ch 6 Web B6 separated from Core Belief on frame 1, got ${ch6Dist.toFixed(1)}px`);
+
 const webB1 = T.getGraphNodes()[1];
 stageCanvas.dispatchEvent({ type: 'click', clientX: webB1.x, clientY: webB1.y });
 assert.equal(conceptModal.classList.contains('hidden'), true);
@@ -264,8 +271,12 @@ assert.equal(T.computeAgrippaWarrant().primaryScore, 15);
 T.state.coherentismWorldTether = true;
 
 // Ch 13 Recognition & Assemblage zero-lag sync + UI prefs persistence
+T.state.predictions.ch13Recognition = null;
 T.selectChapter(12, 2);
 assert.equal(T.computeOtherRecognitionMetrics().isMasterServant, true);
+elementsById.get('otherCoercionSlider').dispatchEvent({ type: 'input', target: { value: '10' } });
+assert(elementsById.get('beatHeading').textContent.includes('Predict First!'), 'beatHeading must stay spoiler-locked before commit');
+T.state.predictions.ch13Recognition = 'hollow';
 elementsById.get('otherCoercionSlider').dispatchEvent({ type: 'input', target: { value: '10' } });
 assert(elementsById.get('beatHeading').textContent.includes('10%'));
 T.state.otherMutualSignal = true;
@@ -305,7 +316,40 @@ assert(!/frozen|stuck/i.test(T.getSandboxNarrative(3).text));
 T.state.predictions.ch13Recognition = null;
 T.selectChapter(12, 2);
 const ch13ControlsHtml = elementsById.get('interactiveControls').innerHTML;
-assert(!/Master:\s*Hollow|11%|Safety Fails!/i.test(ch13ControlsHtml), 'Ch 13 Step 3 spoiled recognition verdict before prediction commit');
+assert(!/Master:\s*Hollow|Master–Servant|11%|Safety Fails!/i.test(ch13ControlsHtml), 'Ch 13 Step 3 spoiled recognition verdict in controls before prediction commit');
+const ch13Narr = T.getSandboxNarrative(12);
+assert(!/11%|Master–Servant|Hollow|Safety\/Sensitivity/i.test(`${ch13Narr.heading} ${ch13Narr.text}`), 'Ch 13 Step 3 spoiled recognition verdict in sandbox narrative before prediction commit');
+
+// Ch 15 sticky jump-bar scroll margin check
+assert(/id="quizSection"[^>]*scroll-mt-16/.test(html), 'Ch 15 #quizSection missing scroll-mt-16 offset');
+assert(/scroll-margin-top:\s*4rem/.test(html), 'Offline scroll-margin-top rule missing');
+
+// Ch 10 incomplete knowledge banner check (egP === false must not claim Mutual != Common)
+const origFillText = mockCtx.fillText;
+const drawnTexts = [];
+mockCtx.fillText = (txt, ...rest) => { drawnTexts.push(String(txt)); return origFillText.call(mockCtx, txt, ...rest); };
+T.selectChapter(9, 3);
+T.applyModalPreset('puzzle-mutual');
+T.setCanvasDims(560, 312);
+drawnTexts.length = 0;
+ts += 25; T.frame(ts);
+mockCtx.fillText = origFillText;
+assert.equal(T.evaluateModalModel().egP, false);
+assert(drawnTexts.some(t => t.includes('Incomplete Knowledge')), 'Ch 10 banner should report Incomplete Knowledge when E_ab p is FALSE');
+assert(!drawnTexts.some(t => t.includes('Mutual ≠ Common')), 'Ch 10 banner must not claim Mutual != Common when E_ab p is FALSE');
+
+// Bonus Ch 16 (AHE) metrics & weakest-link cap checks
+T.selectChapter(15, 0);
+T.state.aheLeak = false; T.state.aheStaleMem = false; T.state.aheLabelDrift = false;
+T.state.ahePrematureBanner = false; T.state.aheRealEnv = true; T.state.aheHostAttested = true;
+T.state.aheLegibleRefusal = true; T.state.aheStakesPct = 60;
+assert.equal(T.computeAheMetrics().allHold, true);
+assert.equal(T.computeAheMetrics().meetsStakes, true);
+T.state.aheRealEnv = false;
+assert.equal(T.computeAheMetrics().attestedCapPct, 15, 'mockCtx vat must cap AHE credence at 15%');
+T.state.aheRealEnv = true; T.state.aheLeak = true;
+assert.equal(T.computeAheMetrics().eCoh, false, 'Split-horizon leak must fail E_coh');
+T.state.aheLeak = false;
 
 // Quiz & Cases E–F answer balance and option-length symmetry
 const answerCounts = [0, 0, 0, 0];
@@ -427,4 +471,4 @@ try {
   await new Promise((resolve) => testServer.close(resolve));
 }
 
-console.log('TEST_SUITE_OK: 15 modules, 82 concepts, 6 Footbridge cases, 18 balanced quiz items, 41 bibliography sources, verifier + HTTP + security clean.');
+console.log('TEST_SUITE_OK: 16 modules (incl. Ch 16 AHE Bonus), 87 concepts, 6 Footbridge cases, 18 balanced quiz items, 41 bibliography sources, verifier + HTTP + security clean.');
