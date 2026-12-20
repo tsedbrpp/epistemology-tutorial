@@ -8434,7 +8434,7 @@
             const b = document.createElement('button');
             b.type = 'button';
             b.className = `py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition ${
-              on ? 'bg-[var(--secondary)] border-[var(--primary)] font-semibold' : 'bg-[var(--content)] border-[var(--border)] hover:bg-[var(--secondary)]'
+              on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)] hover:bg-[var(--secondary)]'
             }`;
             b.textContent = opt.label;
             b.addEventListener('click', () => {
@@ -13220,7 +13220,7 @@
           midY + 24
         );
 
-        const vw = Math.min(204, cw * 0.36);
+        const vw = Math.min(238, cw * 0.40);
         const vh = 46;
         pts.forEach(pt => {
           const dropped = drop === pt.k;
