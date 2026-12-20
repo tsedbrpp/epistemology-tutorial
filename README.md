@@ -16,14 +16,14 @@ An interactive, zero-build 15-module philosophy seminar and simulation lab explo
 - **Arc III · Scientific & Formal Epistemology (Ch 8–10)**
   8. *Bayesian Updating* — 2% Base-Rate Intuition Challenge, **`10×10` Natural-Frequency Icon Grid + Positive-Alarm Isolation** (Gigerenzer & Hoffrage), Multi-Agent Convergence, and **AI Claim → Bayes Visualizer**
   9. *Popper & Kuhn* — **Interactive Prediction Tolerance (`±Δ`) Gate, Live Popperian Empirical Content Meter, Rival `0.87"` Refutation Test**, Ad Hoc Immunization Dodge, Kuhn's Paradigm Shifts, and **AI Popper Falsifiability Auditor**
-  10. *Epistemic Logic* — Interactive 4-World Kripke Graph (`S5` vs. `KD45`), Dynamic Public Announcements `[!p]`, and Mutual (`E_{a,b}p`) vs. Common (`C_{a,b}p`) Knowledge Puzzle
+  10. *Epistemic Logic* — Interactive 4-World Kripke Graph (`S5` vs. `KD45`), Dynamic Public Announcements `[!p]`, and Mutual (`Eₐ,ᵦp`) vs. Common (`Cₐ,ᵦp`) Knowledge Puzzle
 - **Arc IV · Contemporary & Global Debates (Ch 11–14)**
   11. *Social & Testimony* — Reid vs. Hume, **Continuous Outsider Trust & Witness Credibility Sliders + Live Community Truth Convergence (%)** unifying C. Thi Nguyen's Echo Chambers and Miranda Fricker's Testimonial Injustice, plus **AI Testimony & Echo-Chamber Auditor**
   12. *AI & Algorithms* — Black-Box Opacity vs. Process Reliabilism, Symbol Grounding, Model Collapse, and **Live Dual AI Grounding Experiment** (*Raw Parametric Weights vs. Corpus-Grounded RAG + Deterministic Citation Verifier* with 2-Column Side-by-Side Comparison Sheet)
   13. *The Other & Intersubjectivity* — Interactive reconciliation of **Deleuze's *Other-Structure*** (*Tournier's Island* toggle), **Heidegger's *Mitsein***, **Sartre's *The Look* vs. Levinas's *Face*** (*Partial Opacity* `P < 1`), **Hegel's *Anerkennung* vs. Master–Servant** (*Coercion* slider + `[!Recip]` Common Knowledge), **DeLanda's *Relations of Exteriority* vs. Hegelian *Totality*** (*Detachable Agent* + *Territorialization* slider), Predict-Before-Reveal challenge, and **AI Intersubjectivity Lens**
   14. *Value, Stakes, Paradoxes & Global Pramāṇa* — **Meno's Value & Zagzebski's Swamping Problem**, **DeRose's Bank Cases** (*Invariantism / Contextualism / Pragmatic Encroachment* live threshold slider), **Lottery & Preface Paradoxes** (*Williamson's Knowledge-First `E = K`* triad), and **Classical Indian *Pramāṇa* Theory** (*Nyāya 4 vs. Buddhist 2 sources* & *Svataḥ vs. Parataḥ* warrant)
 - **Capstone · Mastery Lab (Ch 15)**
-  15. *Mastery Lab* — Six Footbridge Diagnostic Cases (A–F), **Infinite AI Transfer Case Generator**, 18-Question Scenario Diagnostic with `50%–100%` Credence Calibration, **AI Epistemic Calibration & Mastery Debrief**, **15-Module Footbridge Continuity Lens**, and 82-Term Concept Inspector Guide
+  15. *Mastery Lab* — Six Footbridge Diagnostic Cases (A–F), **Infinite AI Transfer Case Generator**, 18-Question Scenario Diagnostic with `50%–100%` Credence Calibration, **AI Epistemic Calibration & Mastery Debrief**, **14-Module Footbridge Continuity Lens**, **Print Study Sheet**, and 82-Term Concept Inspector Guide
 
 ## Seminar UI & Classroom Features
 
@@ -31,6 +31,8 @@ An interactive, zero-build 15-module philosophy seminar and simulation lab explo
 - **Wide Stage Mode (`W` key / `Wide Stage ⤢`)**: Expands canvas dimensions and switches to a `9:3` wide stage layout for spatial models.
 - **Sandbox-Synchronized Narrative Lens**: Manipulating any canvas element or lab control automatically aligns the narrative caption and concept pills with the active sub-simulation.
 - **Keyboard Shortcuts (`?` key)**: Press `?` anytime to view live seminar shortcuts (`Space`, `←/→`, `[/]`, `L`, `W`, `Esc`).
+- **Sources & Further Reading (`Options → Sources & Reading` & Ch 15)**: Browse the live corpus of 41 verified primary sources served from `GET /api/bibliography` alongside curated open-access **SEP** and **IEP** encyclopedia entries.
+- **Progress Backup & Printable Study Sheet**: Export/import saved progress and theme preferences as JSON from `Options`, and print a clean black-on-white Mastery Lab handout via **Print Study Sheet** (`@media print`).
 
 ## Quick Start
 
@@ -38,18 +40,21 @@ Requires **Node.js 20+** (zero npm packages required).
 
 ```bash
 # 1. Optional: configure Grok and/or Gemini API keys for live AI labs
+# macOS / Linux / Git Bash:
 cp .env.example .env
+# Windows PowerShell:
+Copy-Item .env.example .env
 
-# 2. Start the server (defaults to http://localhost:5177)
+# 2. Start the server (defaults to http://127.0.0.1:5177)
 npm start
 
-# 3. Run the automated verification & security audit suite
+# 3. Run the automated verification, verifier, HTTP & security test suite
 npm test
 ```
 
 Open **http://localhost:5177/** in your browser.
 
-> **Offline-First Guarantee:** All 15 interactive chapters, canvas simulations, Kripke and Bayesian evaluators, Predict-Before-Reveal challenges, Footbridge diagnostics, and the 18-question quiz run 100% locally without any API keys. Configuring `GROK_API_KEY` and/or `GEMINI_API_KEY` in `.env` unlocks the server-proxied **Ask AI ✦ (Clarify / Socratic Gadfly)** tutor and embedded AI labs (grounded in 34 verified primary sources) with automatic Grok ↔ Gemini failover.
+> **Offline-First & Styling Notes:** All 15 interactive chapters, canvas simulations, Kripke and Bayesian evaluators, Predict-Before-Reveal challenges, Footbridge diagnostics, and the 18-question quiz run 100% locally without any API keys. Styling uses the Tailwind Play CDN (`https://cdn.tailwindcss.com`) for zero-build simplicity alongside inline fallback CSS so core layout, theme tokens, and hidden modals still work when offline. Configuring `GROK_API_KEY` and/or `GEMINI_API_KEY` in `.env` unlocks the server-proxied **Ask AI ✦ (Clarify / Socratic Gadfly)** tutor and embedded AI labs (grounded in 41 verified primary sources) with automatic Grok ↔ Gemini failover. Licensed under the [MIT License](LICENSE).
 
 ## Deep-Link Routing
 

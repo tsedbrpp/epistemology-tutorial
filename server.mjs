@@ -54,10 +54,15 @@ const serverEnv = loadDotEnvFiles([
 ]);
 
 let cachedDemotedGrokModel = null;
+let cachedDemotedGrokUntil = 0;
 
 function getProviderConfig() {
   const grokKey = (serverEnv.GROK_API_KEY || '').trim();
   const geminiKey = (serverEnv.GEMINI_API_KEY || '').trim();
+  if (cachedDemotedGrokModel && Date.now() > cachedDemotedGrokUntil) {
+    cachedDemotedGrokModel = null;
+    cachedDemotedGrokUntil = 0;
+  }
   const grokModel = cachedDemotedGrokModel || (serverEnv.GROK_MODEL || 'grok-4.3').trim();
   const geminiModel = (serverEnv.GEMINI_GENERATION_MODEL || 'gemini-2.5-flash-lite').trim();
   const pref = (serverEnv.LLM_PROVIDER || 'grok').trim().toLowerCase();
@@ -169,6 +174,7 @@ const VERIFIED_BIBLIOGRAPHY = [
     lastNames: ['gettier'],
     years: ['1963'],
     year: '1963',
+    doi: '10.1093/analys/23.6.121',
     work: 'Is Justified True Belief Knowledge? (Analysis, 23(6), 121–123)',
     claim: 'Refutes the sufficiency of JTB for knowledge using two counterexamples (10 Coins job case and Jones/Ford or Brown in Barcelona disjunction) relying on deduction from justified false beliefs.'
   },
@@ -177,15 +183,19 @@ const VERIFIED_BIBLIOGRAPHY = [
     author: 'Saul A. Kripke & Jaakko Hintikka',
     lastNames: ['kripke', 'hintikka'],
     years: ['1962', '1963'],
+    works: [
+      { lastNames: ['hintikka'], years: ['1962'] },
+      { lastNames: ['kripke'], years: ['1963'] }
+    ],
     year: '1962–1963',
     work: 'Knowledge and Belief (Hintikka, 1962) & Semantical Considerations on Modal Logic (Kripke, 1963)',
-    claim: 'Formalizes modal/epistemic logic over relational possible-worlds frames (W, ~_a, V), distinguishing S5 knowledge (Axiom T reflexivity) from KD45 belief.'
+    claim: 'Formalizes modal/epistemic logic over relational possible-worlds frames (W, ~ₐ, V), distinguishing S5 knowledge (Axiom T reflexivity) from KD45 belief.'
   },
   {
     id: 'SRC-GOLDMAN-1967',
     author: 'Alvin I. Goldman',
     lastNames: ['goldman'],
-    years: ['1967', '1976', '1979'],
+    years: ['1967', '1979'],
     year: '1967 / 1979',
     work: 'A Causal Theory of Knowing (J. Philosophy, 64(12), 1967) & What Is Justified Belief? (1979)',
     claim: 'Proposes causal connection and process reliabilism—justification arises from reliable truth-conducive belief-forming processes.'
@@ -196,6 +206,7 @@ const VERIFIED_BIBLIOGRAPHY = [
     lastNames: ['goldman', 'ginet'],
     years: ['1976'],
     year: '1976',
+    doi: '10.2307/2025679',
     work: 'Discrimination and Perceptual Knowledge (The Journal of Philosophy, 73(20), 771–791)',
     claim: 'Introduces Fake Barn County where Henry genuinely sees the lone real barn surrounded by papier-mâché facades, showing environmental luck defeats knowledge even without a false lemma.'
   },
@@ -204,6 +215,10 @@ const VERIFIED_BIBLIOGRAPHY = [
     author: 'Robert Nozick & Ernest Sosa',
     lastNames: ['nozick', 'sosa'],
     years: ['1981', '1999'],
+    works: [
+      { lastNames: ['nozick'], years: ['1981'] },
+      { lastNames: ['sosa'], years: ['1999'] }
+    ],
     year: '1981 / 1999',
     work: 'Philosophical Explanations (Nozick, 1981) & How to Defeat Opposition to Moore (Sosa, 1999)',
     claim: 'Contrasts modal Sensitivity (if P were false, S would not believe P—denying Epistemic Closure to block radical skepticism) with modal Safety (in nearby worlds where S believes P via M, P is not easily false, preserving ordinary closure).'
@@ -213,6 +228,10 @@ const VERIFIED_BIBLIOGRAPHY = [
     author: 'G. E. Moore (1939) & Fred Dretske (1970)',
     lastNames: ['moore', 'dretske'],
     years: ['1939', '1970'],
+    works: [
+      { lastNames: ['moore'], years: ['1939'] },
+      { lastNames: ['dretske'], years: ['1970'] }
+    ],
     year: '1939 / 1970',
     work: 'Proof of an External World (Proc. British Academy, 25, 1939) & Epistemic Operators (J. Philosophy, 67(24), 1007–1023, 1970)',
     claim: 'Moore reverses skeptical Modus Tollens from "Here is one hand" via Epistemic Closure to refute external-world doubt, while Dretske argues epistemic operators are semi-penetrating and fail full deductive closure.'
@@ -248,10 +267,14 @@ const VERIFIED_BIBLIOGRAPHY = [
     id: 'SRC-SOSA-2007',
     author: 'Ernest Sosa & Linda Zagzebski',
     lastNames: ['sosa', 'zagzebski'],
-    years: ['1994', '1996', '2007'],
-    year: '1994 / 2007',
-    work: 'The Inescapability of Gettier Problems (Zagzebski, 1994) & A Virtue Epistemology (Sosa, 2007)',
-    claim: 'Diagnoses Gettier cases via double luck (bad luck cancelled by good luck) and defines knowledge as Apt belief (Accurate because Adroit).'
+    years: ['1994', '1996', '2003', '2007'],
+    works: [
+      { lastNames: ['zagzebski'], years: ['1994', '1996', '2003'] },
+      { lastNames: ['sosa'], years: ['2007'] }
+    ],
+    year: '1994 / 2003 / 2007',
+    work: 'The Inescapability of Gettier Problems (Zagzebski, 1994), The Search for the Source of Epistemic Good (Zagzebski, 2003) & A Virtue Epistemology (Sosa, 2007)',
+    claim: 'Diagnoses Gettier cases via double luck, poses the Swamping Problem for pure reliabilism, and defines knowledge as Apt belief (Accurate because Adroit).'
   },
   {
     id: 'SRC-FRICKER-2007',
@@ -268,15 +291,21 @@ const VERIFIED_BIBLIOGRAPHY = [
     lastNames: ['nguyen'],
     years: ['2020'],
     year: '2020',
+    doi: '10.1017/epi.2018.32',
     work: 'Echo Chambers and Epistemic Bubbles (Episteme, 17(2), 141–161)',
     claim: 'Distinguishes epistemic bubbles (omission of outside voices) from echo chambers (active pre-emptive distrust of outsiders that makes contrary evidence backfire).'
   },
   {
     id: 'SRC-HARNAD-1990-SHUMAILOV-2024',
     author: 'Stevan Harnad (1990) & Ilia Shumailov et al. (2024)',
-    lastNames: ['harnad', 'shumailov', 'searle'],
-    years: ['1980', '1990', '2024'],
+    lastNames: ['harnad', 'shumailov'],
+    years: ['1990', '2024'],
+    works: [
+      { lastNames: ['harnad'], years: ['1990'] },
+      { lastNames: ['shumailov'], years: ['2024'] }
+    ],
     year: '1990 / 2024',
+    doi: '10.1038/s41586-024-07566-y',
     work: 'The Symbol Grounding Problem (Physica D, 42, 335–346) & AI models collapse when trained on recursively generated data (Nature, 631, 755–759)',
     claim: 'Explains why ungrounded statistical token manipulation lacks intrinsic semantic reference and why recursive synthetic training erodes distribution tails (Model Collapse).'
   },
@@ -355,8 +384,12 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-DEROSE-1992',
     author: 'Keith DeRose & Jason Stanley',
-    lastNames: ['derose', 'stanley', 'hawthorne'],
-    years: ['1992', '1995', '2004', '2005'],
+    lastNames: ['derose', 'stanley'],
+    years: ['1992', '2005'],
+    works: [
+      { lastNames: ['derose'], years: ['1992'] },
+      { lastNames: ['stanley'], years: ['2005'] }
+    ],
     year: '1992 / 2005',
     work: 'Contextualism and Knowledge Attributions (DeRose, 1992) & Knowledge and Practical Interests (Stanley, 2005)',
     claim: 'Introduces the Bank Cases to contrast conversational Contextualism (attributor stakes shift "knows") against Pragmatic Encroachment (subject stakes affect knowledge itself).'
@@ -366,6 +399,10 @@ const VERIFIED_BIBLIOGRAPHY = [
     author: 'Henry E. Kyburg Jr. (1961) & D. C. Makinson (1965)',
     lastNames: ['kyburg', 'makinson'],
     years: ['1961', '1965'],
+    works: [
+      { lastNames: ['kyburg'], years: ['1961'] },
+      { lastNames: ['makinson'], years: ['1965'] }
+    ],
     year: '1961 / 1965',
     work: 'Probability and the Logic of Rational Belief (Kyburg, 1961) & The Paradox of the Preface (Analysis, 25, 205–207)',
     claim: 'Formulates the Lottery and Preface paradoxes exposing the tension among high-probability justification, deductive conjunction closure, and logical consistency.'
@@ -384,9 +421,84 @@ const VERIFIED_BIBLIOGRAPHY = [
     author: 'Gautama (Nyāya Sūtra) · Dignāga · Dharmakīrti',
     lastNames: ['gautama', 'nyaya', 'dignaga', 'dharmakirti'],
     years: ['200', '500', '650'],
+    works: [
+      { lastNames: ['gautama', 'nyaya'], years: ['200'] },
+      { lastNames: ['dignaga'], years: ['500'] },
+      { lastNames: ['dharmakirti'], years: ['650'] }
+    ],
     year: 'c. 2nd–7th c. CE',
     work: 'Nyāya Sūtra & Pramāṇasamuccaya / Pramāṇavārttika',
     claim: 'Systematizes valid sources of knowledge (pramāṇas: perception, inference, comparison, testimony) and debates intrinsic (svataḥ) vs. extrinsic (parataḥ) warrant.'
+  },
+  {
+    id: 'SRC-RYLE-1949',
+    author: 'Gilbert Ryle',
+    lastNames: ['ryle'],
+    years: ['1949'],
+    year: '1949',
+    work: 'The Concept of Mind (Hutchinson)',
+    claim: 'Distinguishes knowing-how (procedural competence) from knowing-that (propositional knowledge), refuting the intellectualist legend.'
+  },
+  {
+    id: 'SRC-RUSSELL-1910-1948',
+    author: 'Bertrand Russell',
+    lastNames: ['russell'],
+    years: ['1910', '1948'],
+    works: [
+      { lastNames: ['russell'], years: ['1910'] },
+      { lastNames: ['russell'], years: ['1948'] }
+    ],
+    year: '1910 / 1948',
+    work: 'Knowledge by Acquaintance and Knowledge by Description (1910) & Human Knowledge: Its Scope and Limits (1948)',
+    claim: 'Separates direct acquaintance from propositional description and introduces the classic stopped-clock case of accidental true belief.'
+  },
+  {
+    id: 'SRC-PUTNAM-1981',
+    author: 'Hilary Putnam',
+    lastNames: ['putnam'],
+    years: ['1981'],
+    year: '1981',
+    work: 'Reason, Truth and History (Cambridge University Press, Ch. 1: Brains in a Vat)',
+    claim: 'Articulates the modern Brain-in-a-Vat skeptical hypothesis and argues semantic externalism undermines its coherent assertion.'
+  },
+  {
+    id: 'SRC-RAMSEY-1926',
+    author: 'Frank P. Ramsey',
+    lastNames: ['ramsey'],
+    years: ['1926'],
+    year: '1926',
+    work: 'Truth and Probability (The Foundations of Mathematics, 1931)',
+    claim: 'Founds subjective Bayesian epistemology by linking degrees of belief (credences) to coherent betting behavior.'
+  },
+  {
+    id: 'SRC-AUMANN-1976',
+    author: 'Robert J. Aumann',
+    lastNames: ['aumann'],
+    years: ['1976'],
+    year: '1976',
+    doi: '10.1214/aos/1176343654',
+    work: 'Agreeing to Disagree (Annals of Statistics, 4(6), 1236–1239)',
+    claim: 'Proves that Bayesian agents with common priors cannot agree to disagree when their posteriors are Common Knowledge.'
+  },
+  {
+    id: 'SRC-HUMPHREYS-2009',
+    author: 'Paul Humphreys',
+    lastNames: ['humphreys'],
+    years: ['2009'],
+    year: '2009',
+    doi: '10.1007/s11229-008-9435-2',
+    work: 'The Philosophical Novelty of Computer Simulation Methods (Synthese, 169, 615–626)',
+    claim: 'Introduces epistemic opacity for complex computational systems whose internal transitions exceed unaided human step-by-step inspection.'
+  },
+  {
+    id: 'SRC-SEARLE-1980',
+    author: 'John R. Searle',
+    lastNames: ['searle'],
+    years: ['1980'],
+    year: '1980',
+    doi: '10.1017/S0140525X00005756',
+    work: 'Minds, Brains, and Programs (Behavioral and Brain Sciences, 3(3), 417–424)',
+    claim: 'Presents the Chinese Room thought experiment arguing syntactic symbol manipulation alone does not generate semantic understanding.'
   }
 ];
 
@@ -458,9 +570,12 @@ async function callGrokChat({ systemPrompt, userPrompt, jsonMode = true, tempera
         lastErr = err;
         if ((resp.status === 400 || resp.status === 404) && modelName !== candidateModels[candidateModels.length - 1]) {
           cachedDemotedGrokModel = candidateModels[candidateModels.length - 1];
+          cachedDemotedGrokUntil = Date.now() + 5 * 60 * 1000;
+          console.warn(`[Grok] Demoting unavailable model "${modelName}" to "${cachedDemotedGrokModel}" for 5 minutes.`);
           continue;
         }
-        throw err;
+        console.error(`[Grok] HTTP ${resp.status}:`, errText.slice(0, 240));
+        throw Object.assign(new Error(`Grok AI returned HTTP ${resp.status}. Please retry or switch providers.`), { status: resp.status });
       }
 
       const data = await resp.json();
@@ -471,6 +586,8 @@ async function callGrokChat({ systemPrompt, userPrompt, jsonMode = true, tempera
       lastErr = e;
       if ((e.status === 400 || e.status === 404) && modelName !== candidateModels[candidateModels.length - 1]) {
         cachedDemotedGrokModel = candidateModels[candidateModels.length - 1];
+        cachedDemotedGrokUntil = Date.now() + 5 * 60 * 1000;
+        console.warn(`[Grok] Demoting unavailable model "${modelName}" to "${cachedDemotedGrokModel}" for 5 minutes.`);
         continue;
       }
       throw e;
@@ -483,38 +600,47 @@ async function callGeminiChat({ systemPrompt, userPrompt, jsonMode = true, tempe
   const cfg = getProviderConfig();
   if (!cfg.geminiKey) throw new Error('GEMINI_API_KEY is not configured.');
 
-  const modelName = cfg.geminiModel;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
-  const generationConfig = {
-    temperature,
-    maxOutputTokens: maxTokens
-  };
-  if (jsonMode) {
-    generationConfig.responseMimeType = 'application/json';
+  const candidateModels = [...new Set([cfg.geminiModel, 'gemini-2.5-flash'].filter(Boolean))];
+  let lastErr = null;
+
+  for (const modelName of candidateModels) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
+    const generationConfig = {
+      temperature,
+      maxOutputTokens: maxTokens
+    };
+    if (jsonMode) {
+      generationConfig.responseMimeType = 'application/json';
+    }
+
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+        generationConfig
+      }),
+      signal: combineAbortSignals(signal, 22000)
+    });
+
+    if (!resp.ok) {
+      const errText = await resp.text().catch(() => '');
+      lastErr = Object.assign(new Error(`Gemini AI returned HTTP ${resp.status}. Please retry or switch providers.`), { status: resp.status });
+      if ((resp.status === 400 || resp.status === 404) && modelName !== candidateModels[candidateModels.length - 1]) {
+        console.warn(`[Gemini] Falling back from "${modelName}" to "${candidateModels[candidateModels.length - 1]}".`);
+        continue;
+      }
+      console.error(`[Gemini] HTTP ${resp.status}:`, errText.slice(0, 240));
+      throw lastErr;
+    }
+
+    const data = await resp.json();
+    const parts = data?.candidates?.[0]?.content?.parts || [];
+    const text = parts.map(p => p.text || '').join('\n');
+    return { provider: 'gemini', model: modelName, text };
   }
-
-  const resp = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: systemPrompt }] },
-      contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-      generationConfig
-    }),
-    signal: combineAbortSignals(signal, 22000)
-  });
-
-  if (!resp.ok) {
-    const errText = await resp.text().catch(() => '');
-    const err = new Error(`Gemini HTTP ${resp.status}: ${errText.slice(0, 240)}`);
-    err.status = resp.status;
-    throw err;
-  }
-
-  const data = await resp.json();
-  const parts = data?.candidates?.[0]?.content?.parts || [];
-  const text = parts.map(p => p.text || '').join('\n');
-  return { provider: 'gemini', model: modelName, text };
+  throw lastErr || new Error('Gemini call failed.');
 }
 
 async function invokeLLMWithFailover(opts, preferredProvider) {
@@ -594,45 +720,60 @@ function verifyCitationsAgainstCorpus(text, query = '') {
     return { id: item.id, citation: `${item.author} (${item.year}) — ${item.work}` };
   });
 
-  // Check Author (Year) pairs against bibliography to catch misattributed author-year claims
+  // Exact per-work (lastName -> years) map (avoids Cartesian cross-products in composite entries!)
   const authorYearMap = new Map();
+  const knownGlobalYears = new Set();
+  const knownDois = new Set();
   for (const item of VERIFIED_BIBLIOGRAPHY) {
-    for (const ln of item.lastNames || []) {
-      const existing = authorYearMap.get(ln) || new Set();
-      for (const y of item.years || []) existing.add(y);
-      authorYearMap.set(ln, existing);
+    if (item.doi) knownDois.add(item.doi.toLowerCase());
+    const workTuples = Array.isArray(item.works)
+      ? item.works
+      : [{ lastNames: item.lastNames || [], years: item.years || [] }];
+    for (const wt of workTuples) {
+      for (const ln of wt.lastNames || []) {
+        const key = ln.toLowerCase();
+        const existing = authorYearMap.get(key) || new Set();
+        for (const y of wt.years || []) {
+          existing.add(String(y));
+          knownGlobalYears.add(String(y));
+        }
+        authorYearMap.set(key, existing);
+      }
     }
   }
 
-  const knownGlobalYears = new Set();
-  for (const s of authorYearMap.values()) {
-    for (const y of s) knownGlobalYears.add(y);
-  }
-  const queryYears = new Set(String(query || '').match(/\b(1[6-9]\d{2}|20[0-2]\d)\b/g) || []);
+  const yearPattern = /\b(1[6-9]\d{2}|20[0-2]\d|\d{2,4}\s*BCE)\b/gi;
+  const normYear = (raw) => String(raw).replace(/\s*BCE$/i, '').trim();
+  const queryYears = new Set((String(query || '').match(yearPattern) || []).map(normYear));
   const abstainsOnPremise = /\b(absent|no record|not exist|nonexistent|fictional|unverified|cannot verify|outside_verified_corpus|not present in)\b/i.test(text);
 
+  // Supports CamelCase surnames (BonJour, DeLanda, DeRose, McDowell), particles (de Beauvoir, van Benthem), and BCE/CE years
   const authorYearMismatches = [];
-  const pairRegex = /\b([A-Z][a-z]{2,18})\s*(?:\(|,\s*)(1[6-9]\d{2}|20[0-2]\d)\b/g;
+  const pairRegex = /\b(?:(?:de|van|von)\s+)?([A-Z][A-Za-z]{2,18})\s*(?:\(|,\s*)(\d{2,4}(?:\s*BCE)?)\b/g;
   let pm;
   while ((pm = pairRegex.exec(text)) !== null) {
     const last = pm[1].toLowerCase();
-    const yr = pm[2];
+    const yr = normYear(pm[2]);
     if (authorYearMap.has(last) && !authorYearMap.get(last).has(yr)) {
-      authorYearMismatches.push(`${pm[1]} (${yr})`);
+      authorYearMismatches.push(`${pm[1]} (${pm[2].trim()})`);
     }
   }
 
-  const mentionedYears = [...new Set(text.match(/\b(1[6-9]\d{2}|20[0-2]\d)\b/g) || [])];
+  const mentionedYears = [...new Set((text.match(yearPattern) || []).map(normYear))];
   const unanchoredYears = mentionedYears.filter(y => {
     if (knownGlobalYears.has(y)) return false;
-    // Do not penalize quoting a fake year from the user's prompt while explicitly refuting/abstaining on it
     if (abstainsOnPremise && queryYears.has(y)) return false;
     return true;
   });
 
   const queryDois = new Set((String(query || '').match(/\b10\.\d{4,9}\/[-._;()/:A-Z0-9]+\b/gi) || []).map(d => d.toLowerCase()));
   const rawDois = [...new Set(text.match(/\b10\.\d{4,9}\/[-._;()/:A-Z0-9]+\b/gi) || [])];
-  const unverifiedDois = rawDois.filter(d => !(abstainsOnPremise && queryDois.has(d.toLowerCase())));
+  const unverifiedDois = rawDois.filter(d => {
+    const dl = d.toLowerCase();
+    if (knownDois.has(dl)) return false;
+    if (abstainsOnPremise && queryDois.has(dl)) return false;
+    return true;
+  });
 
   const outsideCorpusFlagged = /OUTSIDE_VERIFIED_CORPUS/i.test(text);
   const cleanedDisplayAnswer = text
@@ -1149,21 +1290,29 @@ const maxConcurrentAi = 6;
 let activeAiCount = 0;
 const ipTimestamps = new Map();
 
-function checkRateLimit(ip) {
+function checkRateLimit(ip, cost = 1) {
   const now = Date.now();
+  // Prune stale IP buckets to prevent unbounded memory growth
+  if (ipTimestamps.size > 64) {
+    for (const [k, arr] of ipTimestamps.entries()) {
+      const kept = arr.filter(ts => now - ts < rateWindowMs);
+      if (kept.length === 0) ipTimestamps.delete(k);
+      else ipTimestamps.set(k, kept);
+    }
+  }
   const list = (ipTimestamps.get(ip) || []).filter(ts => now - ts < rateWindowMs);
-  if (list.length >= maxReqPerWindow) {
+  if (list.length + cost > maxReqPerWindow) {
     ipTimestamps.set(ip, list);
     return false;
   }
-  list.push(now);
+  for (let i = 0; i < cost; i++) list.push(now);
   ipTimestamps.set(ip, list);
   return true;
 }
 
 function isAllowedLocalOrigin(req) {
   const origin = req.headers.origin;
-  if (!origin) return true;
+  if (!origin) return true; // Local non-browser CLI clients bound to 127.0.0.1
   return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
 }
 
@@ -1171,7 +1320,8 @@ function sendJson(res, status, payload) {
   if (res.writableEnded) return;
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
-    'Cache-Control': 'no-store'
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff'
   });
   res.end(JSON.stringify(payload));
 }
@@ -1179,17 +1329,24 @@ function sendJson(res, status, payload) {
 function readJsonBody(req, maxBytes = 32 * 1024) {
   return new Promise((resolve, reject) => {
     let total = 0;
+    let rejected = false;
     const chunks = [];
     req.on('data', chunk => {
       total += chunk.length;
+      if (rejected) {
+        if (total > maxBytes * 8) req.destroy();
+        return;
+      }
       if (total > maxBytes) {
+        rejected = true;
+        chunks.length = 0;
         reject(Object.assign(new Error('Request payload exceeds 32 KB limit.'), { status: 413 }));
-        req.destroy();
         return;
       }
       chunks.push(chunk);
     });
     req.on('end', () => {
+      if (rejected) return;
       try {
         const raw = Buffer.concat(chunks).toString('utf8');
         resolve(raw ? JSON.parse(raw) : {});
@@ -1197,110 +1354,141 @@ function readJsonBody(req, maxBytes = 32 * 1024) {
         reject(Object.assign(new Error('Malformed JSON body.'), { status: 400 }));
       }
     });
-    req.on('error', err => reject(err));
+    req.on('error', err => {
+      if (!rejected) reject(err);
+    });
   });
 }
 
-http.createServer(async (req, res) => {
-  const urlPath = (req.url || '/').split('?')[0];
+export function createEpistemologyServer() {
+  return http.createServer(async (req, res) => {
+    const urlPath = (req.url || '/').split('?')[0];
 
-  if (urlPath.startsWith('/api/ai/')) {
-    if (!isAllowedLocalOrigin(req)) {
-      sendJson(res, 403, { ok: false, error: 'Forbidden origin.' });
-      return;
-    }
-
-    if (req.method === 'OPTIONS') {
-      res.writeHead(204, {
-        'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type'
-      });
-      res.end();
-      return;
-    }
-
-    if (urlPath === '/api/ai/status' && req.method === 'GET') {
-      const cfg = getProviderConfig();
+    if (urlPath === '/api/bibliography' && req.method === 'GET') {
       sendJson(res, 200, {
         ok: true,
-        available: cfg.available,
-        defaultProvider: cfg.defaultProvider,
-        providers: {
-          grok: { configured: Boolean(cfg.grokKey), model: cfg.grokModel },
-          gemini: { configured: Boolean(cfg.geminiKey), model: cfg.geminiModel }
-        }
+        count: VERIFIED_BIBLIOGRAPHY.length,
+        sources: VERIFIED_BIBLIOGRAPHY.map(b => ({
+          id: b.id,
+          author: b.author,
+          year: b.year,
+          work: b.work,
+          claim: b.claim,
+          doi: b.doi || null
+        }))
       });
       return;
     }
 
-    if (urlPath === '/api/ai/epistemology' && req.method === 'POST') {
-      const clientIp = req.socket?.remoteAddress || 'local';
-      if (!checkRateLimit(clientIp)) {
-        sendJson(res, 429, { ok: false, error: 'Rate limit reached (max 36 AI requests/minute). Please wait a moment.' });
-        return;
-      }
-      if (activeAiCount >= maxConcurrentAi) {
-        sendJson(res, 429, { ok: false, error: 'Too many concurrent AI requests in flight. Please wait for the active query.' });
+    if (urlPath.startsWith('/api/ai/')) {
+      if (!isAllowedLocalOrigin(req)) {
+        sendJson(res, 403, { ok: false, error: 'Forbidden origin.' });
         return;
       }
 
-      const reqAbort = new AbortController();
-      res.on('close', () => {
-        if (!res.writableEnded) reqAbort.abort();
-      });
+      if (req.method === 'OPTIONS') {
+        res.writeHead(204, {
+          'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+          'Access-Control-Allow-Headers': 'Content-Type',
+          'X-Content-Type-Options': 'nosniff'
+        });
+        res.end();
+        return;
+      }
 
-      activeAiCount++;
-      try {
-        const body = await readJsonBody(req);
-        const result = await handleEpistemologyTask(body, reqAbort.signal);
-        sendJson(res, 200, result);
-      } catch (err) {
-        if (!reqAbort.signal.aborted) {
-          const status = Number.isInteger(err.status) && err.status >= 400 && err.status < 600 ? err.status : 502;
-          sendJson(res, status, {
-            ok: false,
-            error: err.message || 'AI request failed.'
-          });
+      if (urlPath === '/api/ai/status' && req.method === 'GET') {
+        const cfg = getProviderConfig();
+        sendJson(res, 200, {
+          ok: true,
+          available: cfg.available,
+          defaultProvider: cfg.defaultProvider,
+          providers: {
+            grok: { configured: Boolean(cfg.grokKey), model: cfg.grokModel },
+            gemini: { configured: Boolean(cfg.geminiKey), model: cfg.geminiModel }
+          }
+        });
+        return;
+      }
+
+      if (urlPath === '/api/ai/epistemology' && req.method === 'POST') {
+        const clientIp = req.socket?.remoteAddress || 'local';
+        if (activeAiCount >= maxConcurrentAi) {
+          sendJson(res, 429, { ok: false, error: 'Too many concurrent AI requests in flight. Please wait for the active query.' });
+          return;
         }
-      } finally {
-        activeAiCount = Math.max(0, activeAiCount - 1);
+
+        const reqAbort = new AbortController();
+        res.on('close', () => {
+          if (!res.writableEnded) reqAbort.abort();
+        });
+
+        activeAiCount++;
+        try {
+          const body = await readJsonBody(req);
+          const cost = body?.task === 'grounding_compare' ? 2 : 1;
+          if (!checkRateLimit(clientIp, cost)) {
+            sendJson(res, 429, { ok: false, error: 'Rate limit reached (max 36 upstream AI calls/minute). Please wait a moment.' });
+            return;
+          }
+          const result = await handleEpistemologyTask(body, reqAbort.signal);
+          sendJson(res, 200, result);
+        } catch (err) {
+          if (!reqAbort.signal.aborted) {
+            const status = Number.isInteger(err.status) && err.status >= 400 && err.status < 600 ? err.status : 502;
+            sendJson(res, status, {
+              ok: false,
+              error: err.message || 'AI request failed.'
+            });
+          }
+        } finally {
+          activeAiCount = Math.max(0, activeAiCount - 1);
+        }
+        return;
       }
+
+      sendJson(res, 404, { ok: false, error: 'Unknown API endpoint.' });
       return;
     }
 
-    sendJson(res, 404, { ok: false, error: 'Unknown API endpoint.' });
-    return;
-  }
-
-  let decodedRel = 'index.html';
-  try {
-    decodedRel = urlPath === '/' ? 'index.html' : decodeURIComponent(urlPath).replace(/^\/+/, '');
-  } catch (_) {
-    res.writeHead(400);
-    res.end('Bad request');
-    return;
-  }
-  const fp = path.resolve(root, decodedRel);
-  const relToRoot = path.relative(root, fp);
-  const touchesDotfile = relToRoot.split(/[\\/]/).some(seg => seg.startsWith('.'));
-  if (
-    touchesDotfile ||
-    relToRoot.startsWith('..') ||
-    path.isAbsolute(relToRoot) ||
-    !fs.existsSync(fp) ||
-    fs.statSync(fp).isDirectory()
-  ) {
-    res.writeHead(404);
-    res.end('Not found');
-    return;
-  }
-  const ext = path.extname(fp);
-  res.writeHead(200, {
-    'Content-Type': mime[ext] || 'application/octet-stream',
-    'Cache-Control': 'no-store'
+    let decodedRel = 'index.html';
+    try {
+      decodedRel = urlPath === '/' ? 'index.html' : decodeURIComponent(urlPath).replace(/^\/+/, '');
+    } catch (_) {
+      res.writeHead(400, { 'X-Content-Type-Options': 'nosniff' });
+      res.end('Bad request');
+      return;
+    }
+    const fp = path.resolve(root, decodedRel);
+    const relToRoot = path.relative(root, fp);
+    const touchesDotfile = relToRoot.split(/[\\/]/).some(seg => seg.startsWith('.'));
+    if (
+      touchesDotfile ||
+      relToRoot.startsWith('..') ||
+      path.isAbsolute(relToRoot) ||
+      !fs.existsSync(fp) ||
+      fs.statSync(fp).isDirectory()
+    ) {
+      res.writeHead(404, { 'X-Content-Type-Options': 'nosniff' });
+      res.end('Not found');
+      return;
+    }
+    const ext = path.extname(fp);
+    res.writeHead(200, {
+      'Content-Type': mime[ext] || 'application/octet-stream',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff'
+    });
+    fs.createReadStream(fp).pipe(res);
   });
-  fs.createReadStream(fp).pipe(res);
-}).listen(port, () => {
-  const cfg = getProviderConfig();
-  console.log(`Epistemology Tutorial running at http://localhost:${port}/ (AI available: ${cfg.available}, default: ${cfg.defaultProvider})`);
-});
+}
+
+export { VERIFIED_BIBLIOGRAPHY, verifyCitationsAgainstCorpus };
+
+const isDirectMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirectMain) {
+  const srv = createEpistemologyServer();
+  srv.listen(port, '127.0.0.1', () => {
+    const cfg = getProviderConfig();
+    console.log(`Epistemology Tutorial running at http://localhost:${port}/ (AI available: ${cfg.available}, default: ${cfg.defaultProvider})`);
+  });
+}

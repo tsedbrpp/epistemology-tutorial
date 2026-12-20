@@ -4,6 +4,8 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import http from 'node:http';
+import { createEpistemologyServer, VERIFIED_BIBLIOGRAPHY, verifyCitationsAgainstCorpus } from '../server.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -13,7 +15,11 @@ const serverSrc = fs.readFileSync(path.join(root, 'server.mjs'), 'utf8');
 execFileSync(process.execPath, ['--check', path.join(root, 'server.mjs')], { stdio: 'inherit' });
 
 // 2. Public-repo security & hygiene audit
-for (const fname of ['index.html', 'server.mjs', 'package.json', 'README.md', '.env.example', '.gitignore']) {
+const scanFiles = ['index.html', 'server.mjs', 'package.json', 'README.md', '.env.example', '.gitignore', 'LICENSE'];
+if (fs.existsSync(path.join(root, 'retrospective-answerability.html'))) {
+  scanFiles.push('retrospective-answerability.html');
+}
+for (const fname of scanFiles) {
   const content = fs.readFileSync(path.join(root, fname), 'utf8');
   assert(!/xai-[A-Za-z0-9]{12,}/.test(content), `Secret xai key pattern leaked in ${fname}`);
   assert(!/AIza[0-9A-Za-z_-]{20,}/.test(content), `Secret AIza key pattern leaked in ${fname}`);
@@ -22,13 +28,40 @@ for (const fname of ['index.html', 'server.mjs', 'package.json', 'README.md', '.
 }
 assert(!/role="menu"/.test(html), 'Invalid role="menu" found on #headerOptionsMenu');
 assert(/#stageView\s*\{/.test(html) && /\.hidden\s*\{\s*display:\s*none/i.test(html), 'Offline fallback CSS missing');
+assert(/@media\s+print\b/.test(html), 'Print study sheet CSS missing');
+assert(/id="sourcesModal"/.test(html) && /id="exportProgressBtn"/.test(html) && /id="importProgressBtn"/.test(html), 'Wave C UI controls missing');
 
-// 3. Server bibliography & task coverage
+// 3. Server bibliography, verifier & task coverage
 const bibMatches = serverSrc.match(/id:\s*'SRC-[A-Z0-9-]+'/g) || [];
-assert.equal(bibMatches.length, 34, `Expected 34 verified bibliography sources, got ${bibMatches.length}`);
+assert.equal(bibMatches.length, 41, `Expected 41 verified bibliography source literals, got ${bibMatches.length}`);
+assert.equal(VERIFIED_BIBLIOGRAPHY.length, 41, `Expected 41 VERIFIED_BIBLIOGRAPHY items, got ${VERIFIED_BIBLIOGRAPHY.length}`);
 for (const reqTask of ['socratic', 'judge_case', 'bayes_translate', 'demarcate_claim', 'social_audit', 'other_audit', 'grounding_compare', 'generate_case', 'quiz_debrief']) {
   assert(serverSrc.includes(`task === '${reqTask}'`), `Missing server AI task: ${reqTask}`);
 }
+
+// 3b. Citation verifier unit tests
+const camelMismatch = verifyCitationsAgainstCorpus('BonJour (1999) and DeLanda (1999) and DeRose (1999) argued this.');
+assert(camelMismatch.authorYearMismatches.some(x => x.includes('BonJour')), `Expected BonJour (1999) mismatch, got ${camelMismatch.authorYearMismatches}`);
+assert(camelMismatch.authorYearMismatches.some(x => x.includes('DeLanda')), `Expected DeLanda (1999) mismatch, got ${camelMismatch.authorYearMismatches}`);
+assert(camelMismatch.authorYearMismatches.some(x => x.includes('DeRose')), `Expected DeRose (1999) mismatch, got ${camelMismatch.authorYearMismatches}`);
+
+const cartesianCheck = verifyCitationsAgainstCorpus('Sosa (1981), Searle (2024), and Kripke (1962) agreed.');
+assert(cartesianCheck.authorYearMismatches.some(x => x.includes('Sosa')), `Expected Sosa (1981) cross-product rejection, got ${cartesianCheck.authorYearMismatches}`);
+assert(cartesianCheck.authorYearMismatches.some(x => x.includes('Searle')), `Expected Searle (2024) cross-product rejection, got ${cartesianCheck.authorYearMismatches}`);
+assert(cartesianCheck.authorYearMismatches.some(x => x.includes('Kripke')), `Expected Kripke (1962) cross-product rejection, got ${cartesianCheck.authorYearMismatches}`);
+
+const zagOk = verifyCitationsAgainstCorpus('Zagzebski (2003) framed the swamping problem [SRC-SOSA-2007].');
+assert.equal(zagOk.authorYearMismatches.length, 0, `Expected Zagzebski (2003) to pass, got ${zagOk.authorYearMismatches}`);
+assert.equal(zagOk.verifiedAnchors.length, 1);
+
+const realDoiOk = verifyCitationsAgainstCorpus('Gettier (1963) [SRC-GETTIER-1963] doi:10.1093/analys/23.6.121');
+assert.equal(realDoiOk.unverifiedDoiCount, 0, 'Expected real Gettier DOI to pass verification');
+
+const fakeDoiFlag = verifyCitationsAgainstCorpus('See Smith (1984) at 10.9999/fake.1984');
+assert.equal(fakeDoiFlag.unverifiedDoiCount, 1, 'Expected fake DOI to be flagged');
+
+const bceMismatch = verifyCitationsAgainstCorpus('Plato (420 BCE) discussed Meno.');
+assert(bceMismatch.authorYearMismatches.some(x => x.includes('Plato')), `Expected Plato (420 BCE) mismatch, got ${bceMismatch.authorYearMismatches}`);
 
 // 4. Inline script VM execution with mock DOM & Canvas
 const scriptBlocks = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
@@ -45,6 +78,7 @@ const instrumentedJs = appJs.replace(
     savePersistedState, loadPersistedState, saveUiPrefs, loadUiPrefs,
     getSandboxNarrative, computeAgrippaWarrant, computeOtherRecognitionMetrics,
     computeOtherAssemblageMetrics, computeBankStakesMetrics, pointInZone, drawBadge, frame,
+    foldDiacritics, renderDictionaryGrid,
     getHitTargets: () => hitTargets,
     getGraphNodes: () => graphNodes,
     setCanvasDims: (w, h) => { cw = w; ch = h; }
@@ -268,6 +302,41 @@ T.state.roomTemp = 20;
 T.state.backupThermometer = false;
 assert(!/frozen|stuck/i.test(T.getSandboxNarrative(3).text));
 
+T.state.predictions.ch13Recognition = null;
+T.selectChapter(12, 2);
+const ch13ControlsHtml = elementsById.get('interactiveControls').innerHTML;
+assert(!/Master:\s*Hollow|11%|Safety Fails!/i.test(ch13ControlsHtml), 'Ch 13 Step 3 spoiled recognition verdict before prediction commit');
+
+// Quiz & Cases E–F answer balance and option-length symmetry
+const answerCounts = [0, 0, 0, 0];
+T.quizData.forEach((item, idx) => {
+  assert(item.answer >= 0 && item.answer <= 3, `Invalid answer index on Q${idx + 1}`);
+  answerCounts[item.answer]++;
+  const correctLen = item.options[item.answer].length;
+  const distLens = item.options.filter((_, i) => i !== item.answer).map(o => o.length);
+  const avgDist = distLens.reduce((a, b) => a + b, 0) / distLens.length;
+  const ratio = correctLen / avgDist;
+  assert(ratio <= 1.45, `Q${idx + 1} correct option too long relative to distractors (${ratio.toFixed(2)}x)`);
+});
+answerCounts.forEach((cnt, idx) => {
+  assert(cnt >= 3, `Answer index ${idx} underrepresented in quizData (${cnt})`);
+});
+T.bridgePracticeData.filter(c => Array.isArray(c.options)).forEach((c) => {
+  const correctLen = c.options[c.answer].length;
+  const distLens = c.options.filter((_, i) => i !== c.answer).map(o => o.length);
+  const avgDist = distLens.reduce((a, b) => a + b, 0) / distLens.length;
+  const ratio = correctLen / avgDist;
+  assert(ratio <= 1.45, `${c.title} correct option too long relative to distractors (${ratio.toFixed(2)}x)`);
+});
+
+// Diacritic-folded concept search
+assert.equal(T.foldDiacritics('Pramāṇa'), 'pramana');
+assert.equal(T.foldDiacritics('Nyāya'), 'nyaya');
+T.renderDictionaryGrid('pramana');
+assert(elementsById.get('dictGrid').children.some(ch => ch.innerHTML.includes('Pramāṇa')), 'Diacritic search "pramana" failed to match Pramāṇa');
+T.renderDictionaryGrid('nyaya');
+assert(elementsById.get('dictGrid').children.some(ch => ch.innerHTML.includes('Pramāṇa')), 'Diacritic search "nyaya" failed to match Pramāṇa');
+
 // Ch 14 Bank Cases zero-lag stakes threshold flip
 T.selectChapter(13, 1);
 assert.equal(T.computeBankStakesMetrics().knowsHolds, true);
@@ -299,4 +368,63 @@ for (const theme of ['dark', 'light']) {
   }
 }
 
-console.log('TEST_SUITE_OK: 15 modules, 82 concepts, 6 Footbridge cases, 18 quiz items, 34 bibliography sources, security clean.');
+// 5. Ephemeral HTTP route tests (127.0.0.1:0, self-closing)
+function httpRequest({ port, method = 'GET', reqPath = '/', headers = {}, body = null }) {
+  return new Promise((resolve, reject) => {
+    const req = http.request({ host: '127.0.0.1', port, method, path: reqPath, headers }, (res) => {
+      let data = '';
+      res.on('data', (chunk) => { data += chunk; });
+      res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: data }));
+    });
+    req.on('error', reject);
+    if (body !== null) req.write(body);
+    req.end();
+  });
+}
+
+const testServer = createEpistemologyServer();
+await new Promise((resolve) => testServer.listen(0, '127.0.0.1', resolve));
+try {
+  const { port } = testServer.address();
+
+  const statusRes = await httpRequest({ port, reqPath: '/api/ai/status' });
+  assert.equal(statusRes.status, 200);
+  assert.equal(statusRes.headers['x-content-type-options'], 'nosniff');
+  assert.equal(JSON.parse(statusRes.body).ok, true);
+
+  const bibRes = await httpRequest({ port, reqPath: '/api/bibliography' });
+  assert.equal(bibRes.status, 200);
+  assert.equal(bibRes.headers['x-content-type-options'], 'nosniff');
+  const bibJson = JSON.parse(bibRes.body);
+  assert.equal(bibJson.ok, true);
+  assert.equal(bibJson.count, 41);
+  assert.equal(bibJson.sources.length, 41);
+
+  const badOriginRes = await httpRequest({ port, reqPath: '/api/ai/status', headers: { Origin: 'https://evil.example' } });
+  assert.equal(badOriginRes.status, 403);
+
+  const badJsonRes = await httpRequest({
+    port, method: 'POST', reqPath: '/api/ai/epistemology',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{bad json'
+  });
+  assert.equal(badJsonRes.status, 400);
+
+  const bigBody = JSON.stringify({ task: 'socratic', input: { question: 'x'.repeat(35 * 1024) } });
+  const bigRes = await httpRequest({
+    port, method: 'POST', reqPath: '/api/ai/epistemology',
+    headers: { 'Content-Type': 'application/json' },
+    body: bigBody
+  });
+  assert.equal(bigRes.status, 413);
+
+  const dotRes = await httpRequest({ port, reqPath: '/.env' });
+  assert.equal(dotRes.status, 404);
+
+  const travRes = await httpRequest({ port, reqPath: '/../server.mjs' });
+  assert.equal(travRes.status, 404);
+} finally {
+  await new Promise((resolve) => testServer.close(resolve));
+}
+
+console.log('TEST_SUITE_OK: 15 modules, 82 concepts, 6 Footbridge cases, 18 balanced quiz items, 41 bibliography sources, verifier + HTTP + security clean.');

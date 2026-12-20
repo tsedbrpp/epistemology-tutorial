@@ -132,6 +132,59 @@
       #stageLeftCol.xl\:col-span-9 { grid-column: span 9 / span 9; }
       #stageSidePanel.xl\:col-span-3 { grid-column: span 3 / span 3; }
     }
+    @media print {
+      :root, html.light {
+        color-scheme: light;
+        --background: #ffffff;
+        --content: #f8fafc;
+        --card: #ffffff;
+        --card-border: #cbd5e1;
+        --border: #94a3b8;
+        --foreground: #0f172a;
+        --muted-foreground: #334155;
+        --secondary: #f1f5f9;
+        --secondary-foreground: #0f172a;
+        --link: #1e3a8a;
+      }
+      body { background: #fff !important; color: #0f172a !important; font-size: 11px !important; }
+      header,
+      #orientationBanner,
+      #mobileNavToggleBtn,
+      #chapterNav,
+      #stageSidePanel,
+      nav[aria-label="Mastery Lab sections"],
+      #conceptModal,
+      #dictionaryModal,
+      #comparisonModal,
+      #shortcutsModal,
+      #sourcesModal,
+      #headerOptionsMenu,
+      #hoverTooltip,
+      #canvasConceptCard,
+      #resetBridgeBtn,
+      #resetQuizBtn,
+      #generateAiCaseBtn,
+      #quizBackToPrevChapterBtn,
+      #quizFilterBar,
+      #aiGenCaseError,
+      #aiDebriefContainer {
+        display: none !important;
+      }
+      #quizView { display: block !important; }
+      #quizView > div, #bridgeSection, #quizSection, #glossarySection {
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        margin-bottom: 10px !important;
+      }
+      #bridgePracticeContainer, #quizContainer, #glossaryContainer {
+        display: block !important;
+      }
+      #bridgePracticeContainer > *, #quizContainer > *, #glossaryContainer > * {
+        break-inside: avoid;
+        margin-bottom: 8px !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 selection:bg-[var(--primary)] selection:text-[var(--primary-foreground)]">
@@ -179,7 +232,7 @@
           <div id="headerOptionsMenu" aria-label="Tutorial utilities and preferences" class="hidden absolute right-0 mt-1.5 z-30 w-60 p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-xl space-y-2 popup-animate text-xs">
             <div class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)] px-1">Seminar Preferences</div>
             <button id="trackToggleHeaderBtn" type="button" title="Toggle learning track or show orientation banner" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] text-[var(--foreground)] font-medium transition">
-              Track: Full (13)
+              Track: Full (15)
             </button>
             <label id="autoAdvanceWrap" class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-[var(--foreground)] cursor-pointer select-none">
               <span>Auto-advance chapters</span>
@@ -192,6 +245,23 @@
               <span>Keyboard Shortcuts</span>
               <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--link)]">?</span>
             </button>
+            <button id="openSourcesBtn" type="button" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] text-[var(--foreground)] transition">
+              <span>Sources &amp; Reading</span>
+              <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--link)]">41</span>
+            </button>
+            <div class="pt-1 border-t border-[var(--card-border)] space-y-1.5">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)] px-1">Progress Backup</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button id="exportProgressBtn" type="button" title="Download saved progress and theme preferences as JSON" class="px-2 py-1.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] text-[var(--foreground)] font-medium transition">
+                  Export JSON
+                </button>
+                <button id="importProgressBtn" type="button" title="Restore progress from an exported JSON backup" class="px-2 py-1.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] text-[var(--foreground)] font-medium transition">
+                  Import JSON
+                </button>
+              </div>
+              <input id="importProgressFileInput" type="file" accept=".json,application/json" class="hidden" aria-label="Import progress backup JSON file" />
+              <div id="progressBackupStatus" role="status" aria-live="polite" class="hidden px-2 py-1 rounded text-[11px] bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]"></div>
+            </div>
             <div class="pt-1 border-t border-[var(--card-border)]">
               <button id="resetAllProgressBtn" type="button" title="Clear saved progress and quiz answers" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
                 Reset Progress
@@ -419,8 +489,16 @@
           &#8592; Prev Chapter (14. Stakes &amp; Pramāṇa)
         </button>
       </div>
-      <!-- Interactive 4-Case Footbridge Practice Lab -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+      <!-- Sticky Section-Jump Bar for Ch 15 Mastery Lab -->
+      <nav aria-label="Mastery Lab sections" class="sticky top-1 z-20 flex flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] shadow-sm text-xs">
+        <span class="font-mono text-[10px] uppercase tracking-wider text-[var(--muted-foreground)] mr-1">Jump:</span>
+        <a href="#bridgeSection" class="px-2.5 py-1 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] text-[var(--foreground)] font-medium transition">Footbridge Cases (A–F)</a>
+        <a href="#quizSection" class="px-2.5 py-1 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] text-[var(--foreground)] font-medium transition">18-Q Diagnostic Quiz</a>
+        <a href="#glossarySection" class="px-2.5 py-1 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] text-[var(--foreground)] font-medium transition">Study Reference</a>
+        <button id="printStudySheetBtn" type="button" class="ml-auto px-2.5 py-1 rounded-lg bg-[var(--secondary)] hover:opacity-90 border border-[var(--border)] text-[var(--foreground)] font-medium transition">Print Study Sheet</button>
+      </nav>
+      <!-- Interactive 6-Case Footbridge Practice Lab -->
+      <div id="bridgeSection" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
           <div>
             <span class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Guided Case Diagnostic</span>
@@ -445,7 +523,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <!-- Scenario Diagnostic Quiz (7 Cols) -->
-        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div id="quizSection" class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
             <div>
               <span class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Scenario Diagnostic</span>
@@ -472,7 +550,7 @@
         </div>
 
         <!-- Study Cheat-Sheet & Core Glossary (5 Cols) -->
-        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+        <div id="glossarySection" class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
           <div class="border-b border-[var(--card-border)] pb-3">
             <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Quick Study Reference</span>
             <h2 class="text-lg font-bold mt-0.5">Core Concepts & Thinkers</h2>
@@ -607,6 +685,47 @@
         <div class="flex items-center justify-between py-1 border-b border-[var(--card-border)]"><span class="text-[var(--muted-foreground)]">Toggle Wide Stage &#10530;</span><kbd class="font-mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">W</kbd></div>
         <div class="flex items-center justify-between py-1 border-b border-[var(--card-border)]"><span class="text-[var(--muted-foreground)]">Open / Close Shortcut Legend</span><kbd class="font-mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">?</kbd></div>
         <div class="flex items-center justify-between py-1"><span class="text-[var(--muted-foreground)]">Close Active Modal or Drawer</span><kbd class="font-mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">Esc</kbd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sources & Further Reading Modal (Primary Bibliography + SEP / IEP / PhilPapers) -->
+  <div id="sourcesModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="sourcesModalTitle">
+    <div class="w-full max-w-4xl rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl overflow-hidden popup-animate flex flex-col max-h-[86vh]">
+      <div class="flex items-center justify-between gap-3 px-5 py-3.5 bg-[var(--content)] border-b border-[var(--card-border)]">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[var(--link)]">Primary Corpus &amp; Encyclopedias</span>
+          <h3 id="sourcesModalTitle" class="text-base md:text-lg font-bold text-[var(--foreground)]">Sources &amp; Further Reading</h3>
+        </div>
+        <button id="closeSourcesModalBtn" type="button" aria-label="Close sources and further reading" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)]">
+          &#10005; Esc
+        </button>
+      </div>
+      <div class="p-4 md:p-5 overflow-y-auto space-y-4 text-xs">
+        <div class="space-y-2">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Curated Open-Access Reference Articles</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2" id="curatedReadingLinks">
+            <a href="https://plato.stanford.edu/entries/epistemology/" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] hover:border-[var(--primary)] transition"><div class="font-semibold text-[var(--foreground)]">SEP: Epistemology &#8599;</div><div class="text-[11px] text-[var(--muted-foreground)]">Overview of JTB, justification &amp; structure</div></a>
+            <a href="https://plato.stanford.edu/entries/knowledge-analysis/" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] hover:border-[var(--primary)] transition"><div class="font-semibold text-[var(--foreground)]">SEP: Analysis of Knowledge &#8599;</div><div class="text-[11px] text-[var(--muted-foreground)]">Gettier, Safety, Sensitivity &amp; Virtue</div></a>
+            <a href="https://plato.stanford.edu/entries/epistemology-bayesian/" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] hover:border-[var(--primary)] transition"><div class="font-semibold text-[var(--foreground)]">SEP: Bayesian Epistemology &#8599;</div><div class="text-[11px] text-[var(--muted-foreground)]">Credences, priors &amp; conditionalization</div></a>
+            <a href="https://plato.stanford.edu/entries/logic-epistemic/" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] hover:border-[var(--primary)] transition"><div class="font-semibold text-[var(--foreground)]">SEP: Epistemic Logic &#8599;</div><div class="text-[11px] text-[var(--muted-foreground)]">Kripke models, S5, KD45 &amp; Common Knowledge</div></a>
+            <a href="https://plato.stanford.edu/entries/epistemology-social/" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] hover:border-[var(--primary)] transition"><div class="font-semibold text-[var(--foreground)]">SEP: Social Epistemology &#8599;</div><div class="text-[11px] text-[var(--muted-foreground)]">Testimony, echo chambers &amp; injustice</div></a>
+            <a href="https://plato.stanford.edu/entries/contextualism-epistemology/" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] hover:border-[var(--primary)] transition"><div class="font-semibold text-[var(--foreground)]">SEP: Epistemic Contextualism &#8599;</div><div class="text-[11px] text-[var(--muted-foreground)]">DeRose Bank Cases, stakes &amp; pragmatic shift</div></a>
+            <a href="https://plato.stanford.edu/entries/epistemology-india/" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] hover:border-[var(--primary)] transition"><div class="font-semibold text-[var(--foreground)]">SEP: Epistemology in Classical Indian Philosophy &#8599;</div><div class="text-[11px] text-[var(--muted-foreground)]">Nyāya, Buddhist Pramāṇa, Svataḥ &amp; Parataḥ</div></a>
+            <a href="https://plato.stanford.edu/entries/other-minds/" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] hover:border-[var(--primary)] transition"><div class="font-semibold text-[var(--foreground)]">SEP: Other Minds &amp; Intersubjectivity &#8599;</div><div class="text-[11px] text-[var(--muted-foreground)]">Hegel, Sartre, Heidegger &amp; Levinas context</div></a>
+            <a href="https://iep.utm.edu/epistemo/" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--card-border)] hover:border-[var(--primary)] transition"><div class="font-semibold text-[var(--foreground)]">IEP: Epistemology &#8599;</div><div class="text-[11px] text-[var(--muted-foreground)]">Accessible peer-reviewed introduction</div></a>
+          </div>
+        </div>
+        <div class="space-y-2 border-t border-[var(--card-border)] pt-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Verified Primary Source Corpus</span>
+              <span id="sourcesCorpusCountBadge" class="ml-2 text-[11px] font-mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--link)]">Loading&hellip;</span>
+            </div>
+            <input id="sourcesSearchInput" type="search" placeholder="Filter author, work, claim, or SRC-ID (e.g. pramana, Gettier)" class="w-full sm:w-72 px-2.5 py-1.5 rounded-lg text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+          <div id="sourcesCorpusList" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1255,7 +1374,7 @@
       'kripke-semantics': {
         title: 'Possible-Worlds (Kripke) Semantics',
         category: 'Formal Model',
-        etymology: 'Saul Kripke (1959–1963) ·Relational Frame Semantics',
+        etymology: 'Saul Kripke (1959–1963) · Relational Frame Semantics',
         short: 'Models knowledge via a graph of possible worlds connected by agent indistinguishability links (~ₐ).',
         definition: 'A Kripke model M = (W, Rₐ, V) consists of a set of possible worlds W, an accessibility (indistinguishability) relation Rₐ for each agent a, and a valuation V assigning truth values to atomic propositions at each world. Fewer links mean sharper discrimination and stronger knowledge!',
         example: 'Two worlds w₁ and w₂ linked by ~ₐ represent two states of reality that look perceptually identical to agent a.',
@@ -1413,7 +1532,7 @@
         category: 'Intersubjectivity & Alterity',
         etymology: 'Gilles Deleuze, The Logic of Sense (1969): Autrui as a priori field structure',
         short: 'The transcendental perceptual prior that frames objects with depth, hidden rear sides, and virtual observer perspectives.',
-        definition: 'Deleuze inverts classical phenomenology by arguing the Other (Autrui) is not first a physical body or rival subject, but an a priori structure of the perceptual field itself. It populates object margins with possible worlds (what another vantage point could see) — formalized in Kripke semantics as recognizing an alternate accessibility partition R_b(w). In Tournier\'s island, total solitude collapses this Other-structure and erases the modal category of the possible.',
+        definition: 'Deleuze inverts classical phenomenology by arguing the Other (Autrui) is not first a physical body or rival subject, but an a priori structure of the perceptual field itself. It populates object margins with possible worlds (what another vantage point could see) — formalized in Kripke semantics as recognizing an alternate accessibility partition Rᵦ(w). In Tournier\'s island, total solitude collapses this Other-structure and erases the modal category of the possible.',
         example: 'A terrified face expresses a threatening possible world outside your direct sightline before you turn around to inspect it.',
         thinkers: 'Gilles Deleuze, Edmund Husserl, Michel Tournier, Jaakko Hintikka',
         chapter: 12, beat: 0,
@@ -1461,7 +1580,7 @@
         category: 'Intersubjectivity & Alterity',
         etymology: 'German: Anerkennung ("mutual recognition"), G.W.F. Hegel (1807)',
         short: 'Self-consciousness attains stable warrant only through uncoerced, symmetric recognition — never coerced domination.',
-        definition: 'In Hegel\'s Phenomenology of Spirit, the Master-Servant struggle proves unilateral domination is epistemically self-defeating: coerced recognition fails Modal Safety and Sensitivity because the servant would affirm the master even if the master lacked authority. Genuine recognition stabilizes as a Common Knowledge equilibrium C_{a,b}(Free_a ∧ Free_b) via uncoerced mutual signaling.',
+        definition: 'In Hegel\'s Phenomenology of Spirit, the Master-Servant struggle proves unilateral domination is epistemically self-defeating: coerced recognition fails Modal Safety and Sensitivity because the servant would affirm the master even if the master lacked authority. Genuine recognition stabilizes as a Common Knowledge equilibrium Cₐ,ᵦ(Freeₐ ∧ Freeᵦ) via uncoerced mutual signaling.',
         example: 'Respect earned from an independent peer carries real epistemic authority; flattery extracted under threat confers 0% independent warrant.',
         thinkers: 'G.W.F. Hegel, Robert Brandom, Axel Honneth, Simone de Beauvoir',
         chapter: 12, beat: 2,
@@ -1759,10 +1878,12 @@
     function isAnyBlockingModalOpen() {
       const compEl = document.getElementById('comparisonModal');
       const shortEl = document.getElementById('shortcutsModal');
+      const srcEl = document.getElementById('sourcesModal');
       return (
         !dictionaryModal.classList.contains('hidden') ||
         Boolean(compEl && !compEl.classList.contains('hidden')) ||
-        Boolean(shortEl && !shortEl.classList.contains('hidden'))
+        Boolean(shortEl && !shortEl.classList.contains('hidden')) ||
+        Boolean(srcEl && !srcEl.classList.contains('hidden'))
       );
     }
 
@@ -1886,18 +2007,23 @@
       }
     }
 
+    function foldDiacritics(str) {
+      return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
     function renderDictionaryGrid(query) {
       const grid = document.getElementById('dictGrid');
       grid.innerHTML = '';
-      const q = query.trim().toLowerCase();
+      const q = foldDiacritics(query.trim());
       const entries = Object.entries(CONCEPTS).filter(([, c]) => {
         if (!q) return true;
         return (
-          c.title.toLowerCase().includes(q) ||
-          c.category.toLowerCase().includes(q) ||
-          c.short.toLowerCase().includes(q) ||
-          c.thinkers.toLowerCase().includes(q) ||
-          c.etymology.toLowerCase().includes(q)
+          foldDiacritics(c.title).includes(q) ||
+          foldDiacritics(c.category).includes(q) ||
+          foldDiacritics(c.short).includes(q) ||
+          foldDiacritics(c.thinkers).includes(q) ||
+          foldDiacritics(c.etymology).includes(q) ||
+          (Array.isArray(c.aliases) && c.aliases.some(a => foldDiacritics(a).includes(q)))
         );
       });
 
@@ -2822,7 +2948,7 @@
         anchor: {
           thinkers: 'Hegel (1807) · Heidegger (1927) · Sartre (1943) · Levinas (1961) · Deleuze (1969) · DeLanda (2006)',
           summary: 'Apparent deadlocks over "the Other" — conflict vs. recognition, a priori structure vs. shock, totality vs. exteriority — reconcile once modern epistemology separates perceptual priors, practical know-how, second-personal acquaintance, modal equilibria, and network capacities.',
-          formula: 'Other(a,b) = Prior(Frame) + Know-How(Mitsein) + 2nd-Person(I–You) + C_{a,b}(Free) + Exteriority'
+          formula: 'Other(a,b) = Prior(Frame) + Know-How(Mitsein) + 2nd-Person(I–You) + Cₐ,ᵦ(Free) + Exteriority'
         },
         beats: [
           {
@@ -2837,7 +2963,7 @@
           },
           {
             heading: 'Step 3 · Master–Servant vs. Anerkennung (Hegel & Common Knowledge)',
-            text: 'Coerced recognition defeats itself epistemically: a threatened servant would praise you either way (0% Safety/Sensitivity warrant). Lower power asymmetry and send uncoerced [!Recip] to stabilize Hegel\'s Common Knowledge equilibrium C_{a,b}(Free_a ∧ Free_b).',
+            text: 'When a leader demands applause under pressure, does that praise confer real epistemic authority? Commit your prediction on the right first, then adjust Power Asymmetry and send an uncoerced mutual signal to test Hegel\'s Anerkennung (mutual recognition)!',
             apply: () => { state.otherMode = 'recognition'; state.otherCoercionPct = 72; state.otherMutualSignal = false; }
           },
           {
@@ -2869,13 +2995,13 @@
             apply: () => { state.vspMode = 'stakes'; state.vspStakesPct = 22; state.vspStakesTheory = 'contextualism'; }
           },
           {
-            heading: 'Step 3 · Lottery & Preface Paradoxes (E = K Knowledge-First)',
-            text: 'Every ticket in a 1,000-ticket lottery has a 99.9% chance of losing, yet you know one MUST win! Click one vertex of the inconsistent triad to adopt Fallibilism, drop Conjunction Closure, or apply Williamson\'s Knowledge-First (E = K).',
+            heading: 'Step 3 · Lottery & Preface Paradoxes (Knowledge-First: Evidence = Knowledge)',
+            text: 'Every ticket in a 1,000-ticket lottery has a 99.9% chance of losing, yet you know one MUST win! Click one vertex of the inconsistent triad to adopt Fallibilism, drop Conjunction Closure, or apply Williamson\'s Knowledge-First (E = K, Evidence equals Knowledge).',
             apply: () => { state.vspMode = 'paradox'; state.vspParadoxKind = 'lottery'; state.vspParadoxDrop = 'none'; }
           },
           {
             heading: 'Step 4 · Classical Indian Pramāṇa Theory (Nyāya & Buddhist)',
-            text: 'Centuries before Descartes and Reid, Nyāya mapped 4 valid sources (Pratyakṣa, Anumāna, Upamāna, Śabda) while Buddhist logicians accepted 2 — and debated whether warrant is self-validating (svataḥ) or externally tested (parataḥ)!',
+            text: 'Centuries before Descartes and Reid, Nyāya mapped 4 valid sources — Pratyakṣa (perception), Anumāna (inference), Upamāna (comparison), and Śabda (testimony) — while Buddhist logicians accepted 2, debating intrinsic (svataḥ) vs. externally tested (parataḥ) warrant!',
             apply: () => { state.vspMode = 'pramana'; state.vspPramanaSchool = 'nyaya'; state.vspWarrantView = 'paratah'; }
           }
         ]
@@ -2946,10 +3072,10 @@
       const isMasterServant = c >= 55;
       const statusLabel = isMasterServant
         ? 'Master–Servant Impasse'
-        : (isCommonKnowledge ? 'Common Knowledge C_{a,b} ✓' : 'Fragile Asymmetry');
+        : (isCommonKnowledge ? 'Common Knowledge Cₐ,ᵦ ✓' : 'Fragile Asymmetry');
       const modalFormula = isMasterServant
         ? 'Coerced Praise (Safety Fails!)'
-        : (isCommonKnowledge ? 'C_{a,b}(Free_a ∧ Free_b)' : 'E_{a,b}(Autonomy), ¬C_{a,b}');
+        : (isCommonKnowledge ? 'Cₐ,ᵦ(Freeₐ ∧ Freeᵦ)' : 'Eₐ,ᵦ(Autonomy), ¬Cₐ,ᵦ');
       return { warrantPct, isCommonKnowledge, isMasterServant, statusLabel, modalFormula };
     }
 
@@ -3026,7 +3152,7 @@
       },
       {
         lens: 'Common Knowledge',
-        note: 'Two hikers on opposite creek banks both see the green safety pin (Mutual Knowledge E_{a,b}p), yet until they wave across ([!p]), neither knows the other knows—blocking coordinated mid-span passing (¬C_{a,b}p).'
+        note: 'Two hikers on opposite creek banks both see the green safety pin (Mutual Knowledge Eₐ,ᵦp), yet until they wave across ([!p]), neither knows the other knows—blocking coordinated mid-span passing (¬Cₐ,ᵦp).'
       },
       {
         lens: 'Testimony & Justice',
@@ -3609,6 +3735,7 @@
       if (prevChEl) {
         prevChEl.disabled = prevTrackIdx === null;
         prevChEl.innerHTML = isCore ? '&#8592; Prev Core' : '&#8592; Prev Ch';
+        prevChEl.classList.toggle('hidden', prevTrackIdx === null);
         prevChEl.title = prevTrackIdx !== null
           ? `Previous: ${chapters[prevTrackIdx].shortTitle}`
           : 'At first chapter of track';
@@ -3976,16 +4103,29 @@
 
     async function callEpistemologyAI(task, input = {}, customContext = null) {
       const context = customContext || buildAuthoritativeStageContext();
-      const resp = await fetch('/api/ai/epistemology', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          task,
-          provider: state.aiStatus.activeProvider,
-          context,
-          input
-        })
-      });
+      const ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+      const timeoutId = ctrl ? setTimeout(() => ctrl.abort(), 30000) : null;
+      let resp;
+      try {
+        resp = await fetch('/api/ai/epistemology', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: ctrl ? ctrl.signal : undefined,
+          body: JSON.stringify({
+            task,
+            provider: state.aiStatus.activeProvider,
+            context,
+            input
+          })
+        });
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          throw new Error('Request timed out after 30s — check server/provider status and try again.');
+        }
+        throw err;
+      } finally {
+        if (timeoutId !== null) clearTimeout(timeoutId);
+      }
       const payload = await resp.json().catch(() => ({ ok: false, error: `HTTP ${resp.status}` }));
       if (!resp.ok || !payload.ok) {
         throw new Error(payload.error || `AI request failed (${resp.status})`);
@@ -4226,6 +4366,85 @@
     // =========================================================================
     const comparisonModal = document.getElementById('comparisonModal');
     const shortcutsModal = document.getElementById('shortcutsModal');
+    const sourcesModal = document.getElementById('sourcesModal');
+    let cachedBibliography = null;
+
+    function renderSourcesCorpusList(filterText = '') {
+      const listEl = document.getElementById('sourcesCorpusList');
+      const countBadge = document.getElementById('sourcesCorpusCountBadge');
+      if (!listEl) return;
+      if (!Array.isArray(cachedBibliography)) {
+        if (countBadge) countBadge.textContent = 'Offline mode (server required)';
+        listEl.innerHTML = '<div class="md:col-span-2 p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">Start the local server (<code>npm start</code>) to browse the live verified corpus of 41 primary sources via <code>GET /api/bibliography</code>. The curated SEP &amp; IEP links above remain available anytime.</div>';
+        return;
+      }
+      const q = foldDiacritics(filterText.trim());
+      const matches = q
+        ? cachedBibliography.filter(s => foldDiacritics(`${s.id} ${s.author} ${s.year} ${s.work} ${s.claim} ${s.doi || ''}`).includes(q))
+        : cachedBibliography;
+      if (countBadge) {
+        countBadge.textContent = q
+          ? `${matches.length} / ${cachedBibliography.length} shown`
+          : `${cachedBibliography.length} verified primary sources`;
+      }
+      if (matches.length === 0) {
+        listEl.innerHTML = '<div class="md:col-span-2 p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">No sources match that filter.</div>';
+        return;
+      }
+      listEl.innerHTML = matches.map(s => {
+        const doiLink = s.doi
+          ? `<a href="https://doi.org/${encodeURIComponent(s.doi)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] text-[var(--link)] hover:underline">doi:${escapeHtml(s.doi)} &#8599;</a>`
+          : '';
+        return `
+          <article class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="flex items-start justify-between gap-2">
+              <div class="font-semibold text-[var(--foreground)] leading-snug">${escapeHtml(s.author)} (${escapeHtml(String(s.year))})</div>
+              <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--link)] shrink-0">${escapeHtml(s.id)}</span>
+            </div>
+            <div class="italic text-[var(--foreground)]/90 leading-snug">${escapeHtml(s.work)}</div>
+            <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(s.claim)}</p>
+            ${doiLink}
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function openSourcesModal() {
+      if (!sourcesModal) return;
+      captureModalReturnFocus(true);
+      setOptionsMenuOpen(false);
+      sourcesModal.classList.remove('hidden');
+      requestAnimationFrame(() => document.getElementById('closeSourcesModalBtn')?.focus());
+      if (!Array.isArray(cachedBibliography)) {
+        const countBadge = document.getElementById('sourcesCorpusCountBadge');
+        if (countBadge) countBadge.textContent = 'Loading…';
+        try {
+          const resp = await fetch('/api/bibliography');
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const data = await resp.json();
+          if (data && data.ok && Array.isArray(data.sources)) {
+            cachedBibliography = data.sources;
+          }
+        } catch (_) {
+          cachedBibliography = null;
+        }
+      }
+      renderSourcesCorpusList(document.getElementById('sourcesSearchInput')?.value || '');
+    }
+
+    function closeSourcesModal() {
+      if (!sourcesModal || sourcesModal.classList.contains('hidden')) return;
+      sourcesModal.classList.add('hidden');
+      restoreModalReturnFocus(true);
+    }
+
+    function showBackupStatus(msg, isError = false) {
+      const el = document.getElementById('progressBackupStatus');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden', 'text-[var(--error)]', 'text-[var(--success)]', 'border-[var(--error)]', 'border-[var(--success)]');
+      el.classList.add(isError ? 'text-[var(--error)]' : 'text-[var(--success)]', isError ? 'border-[var(--error)]' : 'border-[var(--success)]');
+    }
 
     function saveUiPrefs() {
       try {
@@ -4254,7 +4473,11 @@
       const btn = document.getElementById('themeToggleBtn');
       const icon = document.getElementById('themeToggleIcon');
       const lbl = document.getElementById('themeToggleLabel');
-      if (btn) btn.setAttribute('aria-pressed', String(isLight));
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(isLight));
+        btn.setAttribute('aria-label', isLight ? 'Light theme active — switch to Dark theme' : 'Dark theme active — switch to Daylight Light theme');
+        btn.title = isLight ? 'Currently Light mode (click or press L for Dark)' : 'Currently Dark mode (click or press L for Light)';
+      }
       if (icon) icon.innerHTML = isLight ? '&#9790;' : '&#9728;';
       if (lbl) lbl.textContent = isLight ? 'Dark' : 'Light';
     }
@@ -4382,6 +4605,83 @@
     document.getElementById('openShortcutsBtn')?.addEventListener('click', () => openShortcutsModal());
     shortcutsModal?.addEventListener('click', (e) => {
       if (e.target === shortcutsModal) closeShortcutsModal();
+    });
+    document.getElementById('openSourcesBtn')?.addEventListener('click', () => openSourcesModal());
+    document.getElementById('closeSourcesModalBtn')?.addEventListener('click', closeSourcesModal);
+    sourcesModal?.addEventListener('click', (e) => {
+      if (e.target === sourcesModal) closeSourcesModal();
+    });
+    document.getElementById('sourcesSearchInput')?.addEventListener('input', (e) => {
+      renderSourcesCorpusList(e.target?.value || '');
+    });
+    document.getElementById('printStudySheetBtn')?.addEventListener('click', () => {
+      if (typeof window.print === 'function') window.print();
+    });
+    document.getElementById('exportProgressBtn')?.addEventListener('click', () => {
+      try {
+        savePersistedState();
+        saveUiPrefs();
+        const backup = {
+          app: 'epistemology-tutorial',
+          schemaVersion: 2,
+          exportedAt: new Date().toISOString(),
+          progress: JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '{}'),
+          uiPrefs: JSON.parse(window.localStorage.getItem(UI_PREFS_KEY) || '{}')
+        };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `epistemology-progress-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showBackupStatus('Exported progress backup JSON.', false);
+      } catch (err) {
+        showBackupStatus(`Export failed: ${err.message}`, true);
+      }
+    });
+    document.getElementById('importProgressBtn')?.addEventListener('click', () => {
+      document.getElementById('importProgressFileInput')?.click();
+    });
+    document.getElementById('importProgressFileInput')?.addEventListener('change', (e) => {
+      const file = e.target?.files?.[0];
+      if (!file) return;
+      if (file.size > 256 * 1024) {
+        showBackupStatus('Backup file too large (max 256 KB).', true);
+        e.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          if (!parsed || parsed.app !== 'epistemology-tutorial' || !parsed.progress || typeof parsed.progress !== 'object') {
+            throw new Error('Invalid epistemology progress backup format.');
+          }
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed.progress));
+          if (parsed.uiPrefs && typeof parsed.uiPrefs === 'object') {
+            window.localStorage.setItem(UI_PREFS_KEY, JSON.stringify(parsed.uiPrefs));
+          }
+          const restored = loadPersistedState();
+          loadUiPrefs();
+          applyTheme(state.theme);
+          applyWideStageUI(state.wideStage);
+          selectChapter(restored.lastChapterIndex, restored.lastBeatIndex, true);
+          renderQuizAndGlossary();
+          showBackupStatus('Progress restored from JSON backup.', false);
+        } catch (err) {
+          showBackupStatus(`Import failed: ${err.message}`, true);
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.onerror = () => {
+        showBackupStatus('Could not read selected file.', true);
+        e.target.value = '';
+      };
+      reader.readAsText(file);
     });
 
     function getSandboxNarrative(idx) {
@@ -4619,7 +4919,7 @@
         return {
           heading: `Sandbox Lens · Kripke Model (${state.modal.reflexive ? 'S5 Knowledge Kₐp' : 'KD45 Belief Bₐp'}${state.modalPuzzle.activeId === 2 ? ' · 4-World Puzzle' : ''})`,
           text: state.modal.showBob
-            ? `Live valuation at w₁: Kₐp=${ev.kaP ? 'TRUE' : 'FALSE'}, K_bp=${ev.kbP ? 'TRUE' : 'FALSE'}, Mutual E_{a,b}p=${ev.egP ? 'TRUE' : 'FALSE'}, Common C_{a,b}p=${ev.commonP ? 'TRUE' : 'FALSE'}. Click worlds or ~ₐ/~_b links to test modal accessibility!`
+            ? `Live valuation at w₁: Kₐp=${ev.kaP ? 'TRUE' : 'FALSE'}, Kᵦp=${ev.kbP ? 'TRUE' : 'FALSE'}, Mutual Eₐ,ᵦp=${ev.egP ? 'TRUE' : 'FALSE'}, Common Cₐ,ᵦp=${ev.commonP ? 'TRUE' : 'FALSE'}. Click worlds or ~ₐ/~ᵦ links to test modal accessibility!`
             : `Live valuation at w₁: p=${ev.pTrue ? 'TRUE' : 'FALSE'}, ${state.modal.reflexive ? 'Kₐp' : 'Bₐp'}=${ev.kaP ? 'TRUE' : 'FALSE'}. Knowledge holds iff p holds in every world accessible from w₁.`,
           concepts: state.modal.showBob ? ['common-knowledge', 'kripke-semantics', 'public-announcement'] : ['epistemic-logic', 'kripke-semantics', 's5-axioms']
         };
@@ -4666,7 +4966,7 @@
             heading: `Sandbox Lens · ${state.otherStructureCollapsed ? 'Tournier\'s Island (Other-Structure Collapsed)' : 'Deleuze Other-Structure & Heidegger Mitsein'}`,
             text: state.otherStructureCollapsed
               ? 'With the a priori Other-structure stripped away, virtual rear horizons and the modal category of the possible disappear — leaving a flat raw present.'
-              : 'Deleuze\'s a priori perceptual prior populates object margins with virtual observer perspectives R_b(w), while Heidegger\'s Mitsein embeds tools inside shared procedural know-how.',
+              : 'Deleuze\'s a priori perceptual prior populates object margins with virtual observer perspectives Rᵦ(w), while Heidegger\'s Mitsein embeds tools inside shared procedural know-how.',
             concepts: ['other-structure', 'mitsein', 'procedural-knowledge']
           },
           look: {
@@ -4683,7 +4983,7 @@
             text: rMet.isMasterServant
               ? `Power asymmetry (${state.otherCoercionPct}%) forces praise that would occur regardless of genuine worth — failing Modal Safety/Sensitivity and leaving the Master with hollow recognition.`
               : (rMet.isCommonKnowledge
-                ? `Low coercion (${state.otherCoercionPct}%) + uncoerced [!Recip] stabilize Hegel\'s Common Knowledge equilibrium C_{a,b}(Free_a ∧ Free_b) with ${rMet.warrantPct}% independent warrant.`
+                ? `Low coercion (${state.otherCoercionPct}%) + uncoerced [!Recip] stabilize Hegel\'s Common Knowledge equilibrium Cₐ,ᵦ(Freeₐ ∧ Freeᵦ) with ${rMet.warrantPct}% independent warrant.`
                 : `Intermediate asymmetry (${state.otherCoercionPct}%): lower coercion and emit uncoerced [!Recip] to reach symmetric Common Knowledge.`),
             concepts: ['recognition', 'common-knowledge', 'epistemic-safety']
           },
@@ -5854,7 +6154,7 @@
       } else if (res) {
         const uAudit = res.ungrounded?.audit || { verifiedAnchors: [], unanchoredYears: [], authorYearMismatches: [], unverifiedDoiCount: 0 };
         const gAudit = res.grounded?.audit || { verifiedAnchors: [], invalidAnchors: [], unverifiedDoiCount: 0, outsideCorpusFlagged: false, cleanedDisplayAnswer: '' };
-        const corpusCount = res.corpusSize || 34;
+        const corpusCount = res.corpusSize || 41;
 
         const uWarnings = [];
         if (uAudit.unverifiedDoiCount > 0) uWarnings.push(`${uAudit.unverifiedDoiCount} unverified DOI`);
@@ -7615,16 +7915,16 @@
         `;
         if (state.modal.showBob) {
           rowsHtml += `
-            <div class="flex items-center justify-between text-xs"><span class="font-mono">w₁ ⊨ K_bp (Bob knows p)</span>${pillHtml(ev.kbP)}</div>
-            <div class="flex items-center justify-between text-xs"><span class="font-mono">w₁ ⊨ E_{a,b}p (Mutual: Kₐp ∧ K_bp)</span>${pillHtml(ev.egP)}</div>
-            <div class="flex items-center justify-between text-xs"><span class="font-mono">w₁ ⊨ KₐK_bp (Alice knows Bob knows)</span>${pillHtml(ev.kaKbP)}</div>
-            <div class="flex items-center justify-between text-xs"><span class="font-mono">w₁ ⊨ C_{a,b}p (Common Knowledge)</span>${pillHtml(ev.commonP)}</div>
+            <div class="flex items-center justify-between text-xs"><span class="font-mono">w₁ ⊨ Kᵦp (Bob knows p)</span>${pillHtml(ev.kbP)}</div>
+            <div class="flex items-center justify-between text-xs"><span class="font-mono">w₁ ⊨ Eₐ,ᵦp (Mutual: Kₐp ∧ Kᵦp)</span>${pillHtml(ev.egP)}</div>
+            <div class="flex items-center justify-between text-xs"><span class="font-mono">w₁ ⊨ KₐKᵦp (Alice knows Bob knows)</span>${pillHtml(ev.kaKbP)}</div>
+            <div class="flex items-center justify-between text-xs"><span class="font-mono">w₁ ⊨ Cₐ,ᵦp (Common Knowledge)</span>${pillHtml(ev.commonP)}</div>
           `;
         }
         evalBox.innerHTML = rowsHtml;
         interactiveControls.appendChild(evalBox);
 
-        // Goal-Driven Kripke Model Puzzle Micro-Challenge (Ch 11)
+        // Goal-Driven Kripke Model Puzzle Micro-Challenge (Ch 10)
         const p1SolvedNow = state.modal.reflexive && ev.pTrue && !ev.kaP;
         const p2SolvedNow = state.modal.reflexive && state.modal.showBob && ev.egP && !ev.commonP;
         if (state.modalPuzzle.activeId === 1 && p1SolvedNow && !state.modalPuzzle.solved1) {
@@ -7648,9 +7948,9 @@
                 : 'bg-[var(--card)] text-[var(--muted-foreground)]'
             }">${p2SolvedNow ? 'PUZZLE SOLVED ✓' : (state.modalPuzzle.solved2 ? 'Solved ✓' : 'Unsolved')}</span>
           </div>
-          <p class="text-[var(--foreground)] leading-snug"><strong>Goal:</strong> Click world nodes (<span class="font-mono">p &harr; &not;p</span>) or <span class="font-mono">~ₐ / ~_b</span> links on the canvas so Mutual Knowledge holds (<span class="font-mono">w₁ &models; E_{a,b}p</span> is TRUE), YET Common Knowledge fails (<span class="font-mono">w₁ &models; &not;C_{a,b}p</span>)!</p>
+          <p class="text-[var(--foreground)] leading-snug"><strong>Goal:</strong> Click world nodes (<span class="font-mono">p &harr; &not;p</span>) or <span class="font-mono">~ₐ / ~ᵦ</span> links on the canvas so Mutual Knowledge holds (<span class="font-mono">w₁ &models; Eₐ,ᵦp</span> is TRUE), YET Common Knowledge fails (<span class="font-mono">w₁ &models; &not;Cₐ,ᵦp</span>)!</p>
           ${p2SolvedNow
-            ? '<div class="p-2 rounded bg-[var(--card)] border border-[var(--success)] text-[var(--success)] font-medium">Brilliant! Both Alice &amp; Bob know p at w₁, yet w₁ ~ₐ w₃ ~_b w₄(¬p) blocks KₐK_bp and Common Knowledge!</div>'
+            ? '<div class="p-2 rounded bg-[var(--card)] border border-[var(--success)] text-[var(--success)] font-medium">Brilliant! Both Alice &amp; Bob know p at w₁, yet w₁ ~ₐ w₃ ~ᵦ w₄(¬p) blocks KₐKᵦp and Common Knowledge!</div>'
             : ''}
           ${state.modalPuzzle.showHint && !p2SolvedNow
             ? '<div class="p-2 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]"><strong>Hint:</strong> From w₁, Alice sees {w₁, w₃} and Bob sees {w₁, w₂} — so w₁, w₂, w₃ must all satisfy <code>p</code>. Now make the 2-hop world <code>w₄</code> satisfy <code>¬p</code>!</div>'
@@ -7885,11 +8185,12 @@
       else if (idx === 12) {
         // Predict-Before-Reveal Micro-Challenge (Ch 13: Coerced Recognition Warrant)
         const recPick = state.predictions.ch13Recognition;
+        const recRevealed = Boolean(recPick);
         const recBox = document.createElement('div');
         recBox.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--warning)]/60 space-y-2 text-xs';
         const recLabels = {
           high: 'Strong Warrant',
-          hollow: 'Hollow (0% Safety)',
+          hollow: 'Hollow / Unsafe',
           solipsism: 'Solipsism'
         };
         if (!recPick) {
@@ -7927,7 +8228,7 @@
               <span class="font-semibold ${right ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">Prediction: ${recLabels[recPick]} ${right ? '✓' : '→ Coerced Impasse Shown'}</span>
               <button type="button" class="reset-other-pred text-[11px] text-[var(--link)] hover:underline">Reset</button>
             </div>
-            <p class="text-[var(--muted-foreground)] leading-snug">Hegel\'s Master–Servant lesson in modern modal epistemology: because coerced praise occurs whether or not authority is genuine, it fails <strong>Sensitivity &amp; Safety</strong>—conferring hollow warrant until uncoerced <strong>[!Recip]</strong> restores Common Knowledge <strong>C<sub>a,b</sub></strong>.</p>
+            <p class="text-[var(--muted-foreground)] leading-snug">Intuition first: applause given out of fear happens whether or not the leader deserves respect, so it cannot tell real authority from fear! In formal terms (Hegel's Master–Servant lesson), coerced praise fails <strong>Safety &amp; Sensitivity</strong> until uncoerced mutual signaling restores symmetric Common Knowledge (<strong>Cₐ,ᵦ</strong>).</p>
           `;
           recBox.querySelector('.reset-other-pred').addEventListener('click', () => {
             pauseForSandbox();
@@ -8131,13 +8432,13 @@
           mitsein: {
             kind: 'Procedural Know-How',
             level: 'Constitutive Frame Prior',
-            modal: state.otherStructureCollapsed ? 'Possible Worlds Collapsed' : 'Virtual Margins R_b(w)',
+            modal: state.otherStructureCollapsed ? 'Possible Worlds Collapsed' : 'Virtual Margins Rᵦ(w)',
             guard: state.otherStructureCollapsed ? 'Tournier Solipsism' : 'World-Tethered Mitsein'
           },
           look: {
             kind: '2nd-Personal Acquaintance',
             level: 'Token Encounter Update',
-            modal: state.otherEncounterLens === 'sartre' ? 'K_a(Seen) · ¬C_{a,b}' : 'Partial Opacity (P < 1)',
+            modal: state.otherEncounterLens === 'sartre' ? 'Kₐ(Seen) · ¬Cₐ,ᵦ' : 'Partial Opacity (P < 1)',
             guard: state.otherEncounterLens === 'sartre' ? 'Conflict Equilibrium' : 'Anti-Totalization Humility'
           },
           recognition: {
@@ -12042,8 +12343,8 @@
         topConcept = 's5-axioms';
       } else if (m.showBob) {
         topText = ev.commonP
-          ? 'Common Knowledge Achieved: w₁ ⊨ Kₐp ∧ K_bp ∧ KₐK_bp ∧ C_{a,b}p!'
-          : `Mutual ≠ Common: Kₐp=${ev.kaP ? 'T' : 'F'}, K_bp=${ev.kbP ? 'T' : 'F'}, but KₐK_bp=${ev.kaKbP ? 'T' : 'F'} & C_{a,b}p=FALSE!`;
+          ? 'Common Knowledge Achieved: w₁ ⊨ Kₐp ∧ Kᵦp ∧ KₐKᵦp ∧ Cₐ,ᵦp!'
+          : `Mutual ≠ Common: Kₐp=${ev.kaP ? 'T' : 'F'}, Kᵦp=${ev.kbP ? 'T' : 'F'}, but KₐKᵦp=${ev.kaKbP ? 'T' : 'F'} & Cₐ,ᵦp=FALSE!`;
         topCol = ev.commonP ? palette.c2 : palette.warning;
         topConcept = 'common-knowledge';
       } else {
@@ -12593,7 +12894,7 @@
 
           // Virtual Observer Node (Deleuze's A Priori Autrui / Possible World R_b)
           const vPositions = [
-            { x: marginX, y: midY - 48, lbl: 'Virtual Other 1', sub: 'Rear Side R_b(w)' },
+            { x: marginX, y: midY - 48, lbl: 'Virtual Other 1', sub: 'Rear Side Rᵦ(w)' },
             { x: marginX, y: midY + 48, lbl: 'Mitdasein Tool', sub: 'Shared Know-How' }
           ];
           vPositions.forEach((vp, i) => {
@@ -12741,7 +13042,7 @@
           drawBadge(rightX, midY + 60, otherFixed ? 'Transcended' : 'Drain Hole', otherFixed ? palette.error : palette.warning, 0.16, 'the-look');
 
           // Center Modal Label
-          drawBadge(cw * 0.5, midY - 58, rev ? 'Counter-Gaze: K_b(Seen_a) · ¬C_{a,b}' : 'Keyhole Shock: K_a(Seen_b) · ¬C_{a,b}', palette.error, 0.18, 'second-person-epistemology');
+          drawBadge(cw * 0.5, midY - 58, rev ? 'Counter-Gaze: Kᵦ(Seenₐ) · ¬Cₐ,ᵦ' : 'Keyhole Shock: Kₐ(Seenᵦ) · ¬Cₐ,ᵦ', palette.error, 0.18, 'second-person-epistemology');
           drawBadge(cw * 0.5, 22, 'Sartre: Non-Inferential Shame & Asymmetric Objectifying Conflict', palette.error, 0.2, 'the-look');
           drawBadge(cw * 0.5, ch - 20, 'Click stage or "Counter-Look!" to observe the unstable Subject ↔ Object oscillation', palette.primary, 0.15, 'the-look');
         } else {
@@ -12856,11 +13157,18 @@
         ctx.fillStyle = rgbStr(rMet.isMasterServant ? palette.error : palette.primary, 0.96);
         ctx.fillText(rMet.isMasterServant ? 'Coercion Force →' : 'Uncoerced Respect →', centerX, midY - 22);
         ctx.fillStyle = rgbStr(topCol, 0.96);
-        ctx.fillText(rMet.isMasterServant ? '← Forced Praise (Unsafe!)' : (rMet.isCommonKnowledge ? '← Symmetric [!Recip]' : '← Tentative Respect'), centerX, midY + 30);
+        ctx.fillText(
+          state.predictions.ch13Recognition
+            ? (rMet.isMasterServant ? '← Forced Praise (Unsafe!)' : (rMet.isCommonKnowledge ? '← Symmetric [!Recip]' : '← Tentative Respect'))
+            : '← Applause Under Pressure (?)',
+          centerX,
+          midY + 30
+        );
 
         // Agent Circles
+        const recRev = Boolean(state.predictions.ch13Recognition);
         [
-          { x: leftX, lbl: leftLabel, sub: rMet.isMasterServant ? 'Hollow' : 'Autonomous', col: palette.c1 },
+          { x: leftX, lbl: leftLabel, sub: rMet.isMasterServant ? (recRev ? 'Hollow' : 'Verdict: ?') : 'Autonomous', col: palette.c1 },
           { x: rightX, lbl: rightLabel, sub: rMet.isMasterServant ? 'Coerced' : 'Autonomous', col: topCol }
         ].forEach(n => {
           ctx.beginPath();
@@ -12879,20 +13187,27 @@
         });
 
         // Warrant Gauge Pill at Center-Bottom
-        const gW = Math.min(264, cw * 0.48);
+        const gW = Math.min(272, cw * 0.50);
         const gY = midY + 64;
         roundRectPath(centerX - gW / 2, gY - 13, gW, 26, 8);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
-        ctx.strokeStyle = rgbStr(topCol, 0.9);
+        ctx.strokeStyle = rgbStr(recRev ? topCol : palette.warning, 0.9);
         ctx.lineWidth = 1.6;
         ctx.stroke();
         ctx.font = '700 11px ui-monospace, monospace';
-        ctx.fillStyle = rgbStr(topCol, 0.98);
-        ctx.fillText(`Recognition Warrant: ${rMet.warrantPct}% (${rMet.isCommonKnowledge ? 'C_{a,b} ✓' : 'No C_{a,b}'})`, centerX, gY + 4, gW - 14);
+        ctx.fillStyle = rgbStr(recRev ? topCol : palette.warning, 0.98);
+        ctx.fillText(
+          recRev
+            ? `Recognition Warrant: ${rMet.warrantPct}% (${rMet.isCommonKnowledge ? 'Cₐ,ᵦ ✓' : 'No Cₐ,ᵦ'})`
+            : 'Recognition Warrant: ? (Predict First!)',
+          centerX,
+          gY + 4,
+          gW - 14
+        );
 
-        drawBadge(cw * 0.5, 22, `Hegel Anerkennung: ${rMet.statusLabel}`, topCol, 0.2, 'recognition');
-        drawBadge(cw * 0.5, ch - 20, 'Click stage or toggle [!Recip] + lower Coercion to achieve Common Knowledge C_{a,b}', palette.primary, 0.15, 'common-knowledge');
+        drawBadge(cw * 0.5, 22, recRev ? `Hegel Anerkennung: ${rMet.statusLabel}` : 'Coerced Recognition — Commit Your Prediction on the Right!', recRev ? topCol : palette.warning, 0.2, 'recognition');
+        drawBadge(cw * 0.5, ch - 20, 'Click stage or toggle [!Recip] + lower Coercion for Common Knowledge Cₐ,ᵦ', palette.primary, 0.15, 'common-knowledge');
         return;
       }
 
@@ -13455,7 +13770,7 @@
     }
 
     // =========================================================================
-    // 6. CHAPTER 13: 4-CASE FOOTBRIDGE LAB, DIAGNOSTIC QUIZ & STUDY GLOSSARY
+    // 6. CHAPTER 15: 6-CASE FOOTBRIDGE LAB, DIAGNOSTIC QUIZ & STUDY GLOSSARY
     // =========================================================================
     const bridgePracticeChoices = [
       'Ordinary Knowledge (True, Justified & Properly Connected)',
@@ -13504,27 +13819,27 @@
       {
         title: 'Case E — Passing a Hiker Mid-Span (The Other)',
         scenario: 'You meet a stranger halfway across a single-file footbridge. Both see the green safety pin, yet neither signals intent until one waves and steps into a turnout, and both acknowledge each other safely without pressure or stereotypes.',
-        targetBelief: '"We mutually recognize each other\'s freedom and safe right-of-way (C_{a,b})."',
+        targetBelief: '"We mutually recognize each other\'s freedom and safe right-of-way (Cₐ,ᵦ)."',
         options: [
-          'Mill\'s analogical inference (n = 1) alone creates mutual trust',
-          'Master–Servant coerced praise (hollow warrant failing Safety)',
-          'Transition from asymmetric encounter (¬C_{a,b}) to uncoerced Common Knowledge Anerkennung + Open Exteriority',
-          'Tournier\'s island collapse (loss of the possible-world horizon)'
+          'Symmetric Common Knowledge via coerced authority from the hiker who yields first',
+          'Asymmetric exposure (Sartre\'s Look) that remains trapped in mutual objectification',
+          'Uncoerced mutual signaling (Cₐ,ᵦ) preserving both hikers\' autonomous exteriority',
+          'Mere analogical inference (n = 1) replacing direct second-personal acknowledgment'
         ],
         answer: 2,
         justified: 'Yes (uncoerced public signal [!Recip] + shared practical cues)',
         isTrue: 'Yes (symmetric mutual crossing achieved)',
-        analysis: 'This single crossing layers Ch 13\'s synthesis: Deleuze\'s virtual vantage prior, Heidegger\'s shared path know-how, Sartre\'s sudden encounter, and the decisive uncoerced wave [!Recip] that upgrades Mutual Knowledge to Hegel\'s symmetric Common Knowledge C_{a,b}(Free_a ∧ Free_b) — while both hikers retain DeLanda\'s detachable autonomy once across!'
+        analysis: 'This single crossing layers Ch 13\'s synthesis: Deleuze\'s virtual perspective prior, Heidegger\'s shared path know-how, Sartre\'s sudden encounter, and the decisive uncoerced wave (public mutual signal) that upgrades private awareness into Hegel\'s symmetric Common Knowledge Cₐ,ᵦ(Freeₐ ∧ Freeᵦ) — while both hikers keep DeLanda\'s detachable autonomy!'
       },
       {
         title: 'Case F — High-Stakes Flood Crossing (Stakes & Pramāṇa)',
         scenario: 'With identical 88% memory evidence that the north footbridge holds, crossing empty-handed on a dry Friday feels clearly "known," whereas carrying fragile emergency insulin in darkness triggers doubt and a demand for direct flashlight verification (Pratyakṣa) or a ranger check (Śabda).',
         targetBelief: '"Even with identical 88% evidence, practical stakes shift whether \'knows\' holds."',
         options: [
-          'A pure Gettier double-luck case (Maya & Leon style)',
-          'Contextualism (semantic shift in "knows") vs. Pragmatic Encroachment (metaphysical shift in knowledge) — backed by Nyāya cross-checking',
-          'Logical Omniscience in S5 Kripke frames',
-          'Tournier\'s island collapse of the Other-structure'
+          'Invariantism: the threshold stays rigidly fixed regardless of the insulin stakes',
+          'Contextualism (conversational) vs. Pragmatic Encroachment (stakes in knowing)',
+          'Pure skepticism: no memory evidence ever meets adequate standards at any stake',
+          'Simple Gettier luck: the bridge happens to be intact only by double accident'
         ],
         answer: 1,
         justified: 'Yes (identical 88% memory support, shifting practical cost)',
@@ -13537,87 +13852,87 @@
       {
         q: '1. Maya flips a fair coin into a closed cup, feels a sudden hunch, and firmly believes "It landed Tails!" Without anyone looking yet, it really did land Tails. Under Plato\'s JTB account, what is Maya\'s state?',
         options: [
-          'Propositional Knowledge, because her belief matches reality',
-          'Unjustified True Belief (a Lucky Guess — lacks adequate justification)',
-          'A Gettier Case, because double luck occurred',
-          'Procedural Knowledge ("Knowing-How")'
+          'Propositional Knowledge, because her belief accurately matches reality',
+          'Justified False Belief, because the coin flip occurred inside a closed cup',
+          'A Gettier Case, because hidden bad luck was cancelled by accidental good luck',
+          'Unjustified True Belief (a lucky guess lacking adequate evidential grounds)'
         ],
-        answer: 1,
+        answer: 3,
         explain: 'Maya has Belief and Truth, but lacks Justification. You don\'t need Gettier to rule out a sheer hunch — classical JTB already excludes lucky true beliefs!'
       },
       {
         q: '2. What exact logical claim did Edmund Gettier\'s 1963 counterexamples establish regarding the Justified True Belief (JTB) analysis?',
         options: [
-          'They proved that Belief, Truth, and Justification are all individually necessary for knowledge',
-          'They refuted the SUFFICIENCY claim (showing someone can satisfy JTB and still lack knowledge), without by themselves proving that all three JTB conditions are necessary',
-          'They proved that justification requires 100% logical infallibility',
-          'They proved that valid deductive logic is impossible'
+          'They refuted JTB\'s sufficiency claim while leaving necessity unsettled on their own',
+          'They proved that all three JTB conditions are individually necessary for knowledge',
+          'They demonstrated that justification requires absolute logical infallibility',
+          'They showed that valid deductive reasoning cannot transfer truth from premises'
         ],
-        answer: 1,
+        answer: 0,
         explain: 'Just as showing a concert ticket doesn\'t guarantee admission after venue closing refutes sufficiency without proving a ticket is necessary (guests might enter via a guest list!), Gettier\'s cases refute JTB\'s sufficiency claim alone.'
       },
       {
         q: '3. At 8:15 p.m., you rely on a dependable café\'s official calendar listing "Maya — 8–9 p.m." to believe "There is live acoustic music at the café right now." Unknown to you, Maya cancelled yesterday, while Leon was independently booked and is playing now. Why is distinguishing the two propositions essential?',
         options: [
-          'Because both "Maya is performing" and "Live music is happening" are false',
-          'Because "Maya is performing now" is an ordinary justified FALSE belief, whereas "Someone is performing live acoustic music now" is TRUE, Believed, and Justified — revealing the split between why you believed it (Maya\'s listing) and what makes it true (Leon)!',
-          'Because walking in to watch Leon forces you to abandon the true proposition',
-          'Because copying the same outdated calendar onto three websites creates knowledge'
+          'Because both "Maya is playing" and "Live music is happening" are ordinary false beliefs',
+          'Because copying the same outdated calendar onto three sites converts belief to knowledge',
+          'Because "Maya is playing" is false while "Live music is happening" is Gettierized JTB',
+          'Because walking inside to hear Leon forces you to abandon the broader true proposition'
         ],
-        answer: 1,
+        answer: 2,
         explain: 'Evaluating "Maya is performing now" gives no Gettier puzzle (it\'s simply false). The Gettier challenge concerns the broader true proposition whose truth-maker (Leon) lies outside your evidential route — and walking inside to watch Leon upgrades that same proposition to knowledge!'
       },
       {
         q: '4. How does Alvin Goldman\'s Fake Barn County case (Henry looking at the one real barn among convincing facades) refine how we describe Gettier-style problems?',
         options: [
-          'It shows "totally disconnected from evidence" is too strong as a description of EVERY case: here the real barn genuinely causes Henry\'s perception, yet uneliminated nearby facades leave his method vulnerable to easy error',
-          'It proves simple causal theories of knowledge settle every case',
-          'It shows Henry inferred his belief from an explicit false premise',
-          'It shows every philosopher universally agrees on a single finished checklist for knowledge'
+          'It proves simple causal theories of knowledge settle every perceptual edge case',
+          'It shows genuine perception can still fail when decoys make error easily possible',
+          'It proves Henry deduced his belief from an explicit false intermediate premise',
+          'It establishes unanimous consensus around a single post-Gettier definition'
         ],
-        answer: 0,
+        answer: 1,
         explain: 'Unlike Maya/Leon where truth lies outside your evidence, the real barn causes Henry\'s sight — challenging simple causal accounts and motivating Safety/discrimination responses (while remaining an actively debated test case).'
       },
       {
         q: '5. A digital thermometer with 99.9% historical accuracy (999/1,000 checks) has silently frozen today at 20°C, right when the room happens to be 20°C. Conversely, earlier you opened a drawer looking for a pen and clearly saw your missing keys. Which contrast holds?',
         options: [
-          'Both cases fail to be knowledge because luck was involved in both',
-          'The frozen thermometer is accidental correctness (fails to respond if the room warms to 21°C), whereas spotting the keys is benign "lucky opportunity" that puts you in clear perceptual contact with truth (Knowledge!)',
-          '99.9% past accuracy guarantees this frozen 20°C output is knowledge',
-          'Neither belief is true'
+          'Both beliefs fail to count as knowledge whenever any chance event occurs nearby',
+          'The thermometer yields knowledge because 99.9% past accuracy outweighs today\'s flaw',
+          'Both beliefs count as knowledge because their actual-world statements turn out true',
+          'Frozen thermometer fails nearby-world tracking; drawer keys reflect benign luck'
         ],
-        answer: 1,
+        answer: 3,
         explain: 'Historical accuracy supports trusting the thermometer and the 20°C outcome happens to match, yet the frozen method isn\'t responding to temperature — whereas luckily opening a drawer doesn\'t impair your clear view of the keys!'
       },
       {
         q: '6. Which truth can be justified a priori (independently of sensory observation once you grasp the concepts)?',
         options: [
-          '"Mount Everest is taller than K2"',
-          '"Pure water freezes at 0°C at sea level"',
           '"No triangle in Euclidean space has four sides"',
-          '"All ravens on Earth are black"'
+          '"Mount Everest is taller than K2 in meters"',
+          '"Pure water freezes at 0°C at sea level"',
+          '"All wild ravens observed on Earth are black"'
         ],
-        answer: 2,
+        answer: 0,
         explain: 'Geometric and logical truths are justified a priori through conceptual & deductive reasoning, whereas mountain heights, freezing points, and raven plumage require a posteriori empirical observation.'
       },
       {
         q: '7. When challenged on why she trusts her instruments, Lin shows how physics, thermal expansion, weather reports, and touch sensations all mutually reinforce one another in an interconnected network. Which theory of justification is this?',
         options: [
-          'Foundationalism',
-          'Coherentism (Web of Belief)',
-          'Infinitism',
-          'Radical Solipsism'
+          'Classical Foundationalism (pyramid)',
+          'Peter Klein\'s Infinitism (chain)',
+          'Coherentism (mutually supporting web)',
+          'Radical External-World Solipsism'
         ],
-        answer: 1,
+        answer: 2,
         explain: 'Coherentism (associated with W.V.O. Quine and Laurence BonJour) holds that justification emerges from systemic mutual support across a coherent web of beliefs rather than isolated self-evident foundations.'
       },
       {
         q: '8. How does Ernest Sosa\'s Virtue Epistemology (one prominent family among competing post-Gettier responses) diagnose accidental correctness?',
         options: [
-          'Gettier beliefs are neither accurate nor skilled',
-          'Gettier beliefs are Accurate (true) and Adroit (competently formed), but NOT Apt — their truth is not achieved THROUGH the thinker\'s competence',
-          'Knowledge requires 100% mathematical infallibility',
-          'Only innate beliefs count as apt'
+          'Gettier beliefs fail because they are neither accurate nor competently formed',
+          'Gettier beliefs are accurate and adroit, yet not apt (truth lacks competence link)',
+          'Knowledge requires strict logical infallibility across every possible world',
+          'Aptness applies only to innate a priori truths rather than sensory beliefs'
         ],
         answer: 1,
         explain: 'Like an arrow blown off course by one gust and back onto the bullseye by a second gust, a Gettier belief is accurate and adroit, yet fails Aptness because truth wasn\'t reached through competence.'
@@ -13625,65 +13940,65 @@
       {
         q: '9. What does epistemological Fallibilism maintain regarding justification and Brain-in-a-Vat style skepticism?',
         options: [
-          'We can never have justification for any scientific or everyday claim',
-          'Adequate justification and genuine knowledge are compatible with the logical possibility of error — "completely justified" does not mean logically infallible',
-          'Sensory experience is always 100% infallible',
-          'Every belief is equally probable (50/50)'
+          'No empirical or scientific belief can ever achieve adequate justification',
+          'Sensory perception always guarantees indubitable certainty free from error',
+          'Every empirical hypothesis deserves identical credence regardless of evidence',
+          'Adequate warrant and knowledge remain compatible with possible hidden error'
         ],
-        answer: 1,
+        answer: 3,
         explain: 'Fallibilism separates rational support and knowledge from absolute logical infallibility: reasonable belief formation can be genuinely justified even though hidden floods or cancellations remain possible.'
       },
       {
         q: '10. A rare condition affects 2% of a population (prior base rate). A screening test has 95% sensitivity and a 10% false-positive rate. Why is a patient who tests positive ONLY ~16.2% likely to have the condition rather than 95%?',
         options: [
-          'Because Bayes\' Theorem ignores test sensitivity altogether',
-          'Base-Rate Fallacy check: out of the 98% healthy majority, a 10% false-positive rate generates far more false alarms (9.8%) than true hits from the rare 2% group (1.9%)',
-          'Because credences can never exceed 50% on empirical evidence',
-          'Because medical tests are deductive a priori proofs'
+          '10% false alarms on the 98% majority (9.8%) swamp true hits from 2% (1.9%)',
+          'Bayes\' Theorem ignores sensitivity whenever a population exceeds 1,000',
+          'Empirical evidence can never raise a posterior credence above 50% overall',
+          'Diagnostic tests require a priori deductive certainty before updating odds'
         ],
-        answer: 1,
+        answer: 0,
         explain: 'Bayesian updating weighs true hits (1.9%) against total positive results (1.9% + 9.8% = 11.7%), giving 1.9 / 11.7 ≈ 16.2%. Ignoring the 2% prior base rate is the classic Base-Rate Fallacy!'
       },
       {
         q: '11. Under Karl Popper\'s Falsificationism, why does repeatedly adding ad hoc excuses to rescue a theory whenever an experiment goes wrong undermine its scientific status?',
         options: [
-          'Because genuine empirical science requires bold, risky predictions that could potentially be refuted by observation — immunizing a claim against every conceivable counterexample drains its empirical content',
-          'Because scientific theories must be proven 100% true by pure induction',
-          'Because Thomas Kuhn proved anomalies never occur in science',
-          'Because ad hoc hypotheses make a theory too easy to falsify'
+          'Because pure enumerative induction alone must prove a theory 100% certain',
+          'Because Thomas Kuhn showed stubborn anomalies never appear in real labs',
+          'Because shielding a claim from every refutation drains its empirical risk',
+          'Because ad hoc rescue patches make a scientific theory far too fragile'
         ],
-        answer: 0,
+        answer: 2,
         explain: 'Popper argued that a theory compatible with EVERY possible observation rules nothing out and predicts nothing. Surviving severe, risky tests earns corroboration; dodging refutation via ad hoc excuses turns a claim unfalsifiable.'
       },
       {
         q: '12. In social epistemology, how does C. Thi Nguyen distinguish an "Echo Chamber" from a mere "Epistemic Bubble"?',
         options: [
-          'An epistemic bubble blocks physical internet access, whereas an echo chamber uses mathematics',
-          'An epistemic bubble passively omits outside voices (curable by exposure), whereas an echo chamber actively pre-programs insiders to distrust external sources so contrary evidence rebounds',
-          'Echo chambers only existed before modern testimony',
-          'Echo chambers are identical to Miranda Fricker\'s virtue epistemology'
+          'Bubbles block physical media access, while echo chambers censor search tools',
+          'Echo chambers pre-train distrust of outsiders; bubbles omit voices passively',
+          'Bubbles require institutional prejudice, while echo chambers welcome debate',
+          'Echo chambers are cured simply by sending insiders more verified facts'
         ],
         answer: 1,
         explain: 'Nguyen shows that simply throwing facts at an echo chamber often backfires because insiders have been trained to treat outside disagreement as proof of outsider bias — requiring trust repair rather than mere exposure.'
       },
       {
-        q: '13. In a Kripke possible-worlds model, p ("It rained") is true at the actual world w₁, and both Alice and Bob privately know p (Kₐp ∧ K_bp). However, Alice considers world w₃ possible, and at w₃ Bob considers a ¬p-world w₄ possible. Which modal claim FAILS at w₁?',
+        q: '13. In a Kripke possible-worlds model, p ("It rained") is true at the actual world w₁, and both Alice and Bob privately know p (Kₐp ∧ Kᵦp). However, Alice considers world w₃ possible, and at w₃ Bob considers a ¬p-world w₄ possible. Which modal claim FAILS at w₁?',
         options: [
-          'p (the fact itself) fails at w₁',
-          'Kₐp (Alice\'s first-order knowledge) fails at w₁',
-          'KₐK_bp and Common Knowledge C_{a,b}p fail — Alice knows p, yet does NOT know that Bob knows p until [!p] is publicly announced!',
-          'Axiom T (Kₐp → p) fails in S5'
+          'p (the ground fact itself) fails to hold true at the actual world w₁',
+          'Kₐp (Alice\'s own first-order knowledge of p) fails at the actual world w₁',
+          'Axiom T (Kₐp → p) fails inside reflexive S5 epistemic frames at w₁',
+          'KₐKᵦp and Common Knowledge Cₐ,ᵦp fail until [!p] is publicly announced'
         ],
-        answer: 2,
-        explain: 'In possible-worlds semantics, KₐK_bp holds at w₁ iff K_bp holds at EVERY world Alice considers possible from w₁. Because w₃ ~ₐ w₁ and Bob still has an uncertainty link w₃ ~_b w₄(¬p), Mutual Knowledge holds without Common Knowledge!'
+        answer: 3,
+        explain: 'In possible-worlds semantics, KₐKᵦp holds at w₁ iff Kᵦp holds at EVERY world Alice considers possible from w₁. Because w₃ ~ₐ w₁ and Bob still has an uncertainty link w₃ ~ᵦ w₄(¬p), Mutual Knowledge holds without Common Knowledge!'
       },
       {
         q: '14. Why do ungrounded Large Language Models hallucinate plausible-sounding false citations, and why does recursively training future models on unverified synthetic outputs risk "Model Collapse"?',
         options: [
-          'Because token predictors optimize statistical syntax P(next token | context) without direct world grounding — and training recursively on unverified synthetic outputs erodes tail reality and compounds drift',
-          'Because LLMs suffer from S5 Logical Omniscience',
-          'Because Retrieval-Augmented Generation (RAG) removes all primary sources',
-          'Because Bayesian priors always equal 0%'
+          'Next-token optimization lacks world grounding; synthetic loops compound drift',
+          'LLMs suffer from S5 Logical Omniscience across every deductive entailment',
+          'Retrieval-Augmented Generation strips primary sources from model context',
+          'Bayesian updating fixes every language model prior permanently near 0%'
         ],
         answer: 0,
         explain: 'Without external grounding (retrieval, sensors, or formal verification), fluent statistical continuation can detach from truth (Symbol Grounding & AI Hallucination), and synthetic-only feedback loops progressively lose contact with empirical reality.'
@@ -13691,45 +14006,45 @@
       {
         q: '15. How do modern epistemological distinctions reconcile Deleuze\'s a priori Other-structure, Sartre\'s sudden "Look," and Hegel\'s reciprocal recognition (Anerkennung)?',
         options: [
-          'They are mathematically identical claims expressed in different languages',
-          'They operate on distinct epistemic strata: Deleuze models the constitutive perceptual frame prior, Sartre models an asymmetric token encounter (K_a(Seen) without Common Knowledge), and Hegel models the uncoerced Common Knowledge equilibrium C_{a,b}(Free_a ∧ Free_b)',
-          'All three reduce to Mill\'s n = 1 analogical inference from bodily movements',
-          'Modern epistemology proves that only Master-Servant coercion generates reliable warrant'
+          'They all make the exact same claim about inductive analogy from behavior',
+          'They reduce cleanly to a single Master–Servant coercion equilibrium',
+          'Frame prior (Deleuze), asymmetric gaze (Sartre), and Cₐ,ᵦ equilibrium (Hegel)',
+          'They reject second-personal awareness as illusory inside social networks'
         ],
-        answer: 1,
+        answer: 2,
         explain: 'Separating frame priors (Deleuze), non-inferential second-personal token encounters (Sartre/Levinas), and symmetric Common Knowledge equilibria (Hegel) dissolves the apparent contradiction between them.'
       },
       {
         q: '16. How does distinguishing "intrinsic agent properties" from "emergent relational capacities" reconcile Manuel DeLanda\'s relations of exteriority with Hegel\'s relational account of recognition?',
         options: [
-          'Agents are ontologically dissolved inside a single social organism and cannot exit oppressive groups',
-          'Relational social statuses are an illusion with zero real causal power',
-          'Agents stay autonomous and detachable across assemblages (DeLanda\'s exteriority), while discursive authority and epistemic standing emerge only as relational capacities inside networks of recognition (Hegel)',
-          'Over-territorializing an assemblage maximizes both autonomy and truth convergence'
+          'Individuals dissolve inside one organic whole and cannot leave rigid groups',
+          'Autonomous agents stay detachable; peer authority emerges in open networks',
+          'Social recognition statuses are illusions with zero real causal consequence',
+          'Maximizing border territorialization boosts both autonomy and inquiry'
         ],
-        answer: 2,
+        answer: 1,
         explain: 'An agent can unplug from an oppressive assemblage with intrinsic cognitive autonomy intact (DeLanda), yet exercising peer authority requires symmetric recognition within an open inquiry network (Hegel/Longino/Fricker).'
       },
       {
         q: '17. In Keith DeRose\'s Bank Cases (identical 88% memory evidence: $20 Friday check vs. urgent mortgage deadline), what separates Epistemic Contextualism from Pragmatic Encroachment?',
         options: [
-          'Contextualism claims practical stakes shift the semantic standards for the attributor\'s word "knows," whereas Pragmatic Encroachment claims the subject\'s own practical stakes shift whether the subject actually knows',
-          'Both claim stakes never affect knowledge or knowledge attributions',
-          'Contextualism rejects human testimony completely',
-          'Pragmatic Encroachment is identical to the Swamping Problem'
+          'Contextualism keeps thresholds fixed while encroachment drops all evidence',
+          'Encroachment relies on spoken context while contextualism ignores language',
+          'Both deny that practical stakes ever alter knowledge claims or standards',
+          'Contextualism shifts the word "knows"; encroachment shifts knowing itself'
         ],
-        answer: 0,
+        answer: 3,
         explain: 'Invariantists keep the threshold fixed; Contextualists shift the truth-conditions of the spoken verb "knows" by conversational context; Pragmatic Encroachment puts practical stakes directly inside the metaphysics of knowing itself.'
       },
       {
         q: '18. How does Timothy Williamson\'s Knowledge-First epistemology (E = K) resolve the Lottery Paradox (1,000 tickets, 99.9% chance each ticket loses)?',
         options: [
-          'By asserting that you know every single ticket will lose and rejecting consistency',
-          'By denying that mere high probability (even 99.9%) makes you KNOW your ticket lost — dropping the Lockean high-probability premise while keeping Knowledge primitive',
-          'By claiming a fair lottery has no winner',
-          'By replacing logic with pure enumerative induction'
+          'It denies 99.9% probability suffices for knowing your ticket lost (E = K)',
+          'It affirms you know every ticket loses and accepts direct contradiction',
+          'It treats fair lotteries as having zero real winner in the actual world',
+          'It replaces deductive logic entirely with pure enumerative induction'
         ],
-        answer: 1,
+        answer: 0,
         explain: 'Williamson treats knowledge as a primitive factive state (E = K) rather than high-probability belief, cleanly avoiding the inconsistent triad of Probability, Conjunction Closure, and Consistency.'
       }
     ];
@@ -13776,18 +14091,18 @@
       {
         reviewCh: 12,
         reviewBeat: 2,
-        nudge: 'Ask what the uncoerced wave adds beyond both hikers merely seeing the pin privately: how does it move from ¬C_{a,b} to symmetric recognition?'
+        nudge: 'Ask what the uncoerced wave adds beyond both hikers merely seeing the pin privately: how does it move from asymmetric awareness to symmetric recognition?'
       },
       {
         reviewCh: 13,
         reviewBeat: 1,
-        nudge: 'Evidence stays fixed at 88% — ask whether changing the practical stakes shifts the meaning of "knows" (semantic) or knowing itself (metaphysical).'
+        nudge: 'Evidence stays fixed at 88% — ask whether changing who is speaking or what is at stake alters the truth-conditions of the claim.'
       }
     ];
 
     const quizPracticeMeta = [
       { reviewCh: 1, reviewBeat: 1, nudge: 'Does a sheer coin-flip hunch satisfy the Justification condition in classical JTB?' },
-      { reviewCh: 1, reviewBeat: 2, nudge: 'Compare Necessity (Knows ⇒ JTB) vs. Sufficiency (JTB ⇒ Knows): which direction does a JTB-without-knowledge counterexample refute?' },
+      { reviewCh: 1, reviewBeat: 2, nudge: 'Think of the ticket vs. guest-list analogy: does JTB guarantee knowledge, or must knowledge require JTB?' },
       { reviewCh: 2, reviewBeat: 1, nudge: 'Separate the narrow false claim ("Maya is playing") from the broader true claim ("Someone is playing live music now").' },
       { reviewCh: 3, reviewBeat: 1, nudge: 'Henry really sees the one genuine barn — so causal perception is intact! What environmental risk remains?' },
       { reviewCh: 3, reviewBeat: 3, nudge: 'Ask what happens if the room warms to 21°C — does the frozen display track truth the way clear eyesight tracks keys in an open drawer?' },
@@ -13798,16 +14113,16 @@
       { reviewCh: 7, reviewBeat: 1, nudge: 'Compare 95% of the rare 2% group (1.9% true hits) against 10% false alarms across the 98% healthy majority (9.8%)!' },
       { reviewCh: 8, reviewBeat: 1, nudge: 'If an excuse bends a claim to fit EVERY conceivable outcome, what happens to its empirical risk and predictive power?' },
       { reviewCh: 10, reviewBeat: 2, nudge: 'Focus on pre-emptive distrust: why does mere exposure fix an accidental bubble yet bounce off an echo chamber?' },
-      { reviewCh: 9, reviewBeat: 3, nudge: 'Both Alice and Bob know p at w₁ — check whether Alice knows at w₃ that Bob knows p (since w₃ ~_b w₄(¬p))!' },
+      { reviewCh: 9, reviewBeat: 3, nudge: 'Both Alice and Bob know p at w₁ — check whether Alice knows at w₃ that Bob knows p (since w₃ ~ᵦ w₄(¬p))!' },
       { reviewCh: 11, reviewBeat: 3, nudge: 'Think about next-token syntax without world grounding and what happens when synthetic outputs train future models recursively.' },
-      { reviewCh: 12, reviewBeat: 2, nudge: 'Distinguish frame priors (Deleuze), asymmetric second-personal exposure (Sartre), and symmetric Common Knowledge C_{a,b} (Hegel).' },
+      { reviewCh: 12, reviewBeat: 2, nudge: 'Distinguish frame priors (Deleuze), asymmetric second-personal exposure (Sartre), and symmetric Common Knowledge Cₐ,ᵦ (Hegel).' },
       { reviewCh: 12, reviewBeat: 3, nudge: 'Separate detachable intrinsic autonomy (DeLanda\'s exteriority) from relational epistemic capacities that require recognition networks (Hegel).' },
-      { reviewCh: 13, reviewBeat: 1, nudge: 'Compare conversational/semantic shifts (attributor\'s room) against subject-centered practical costs (metaphysics of knowing).' },
+      { reviewCh: 13, reviewBeat: 1, nudge: 'Ask whether practical stakes alter the attributor\'s conversational language or the subject\'s actual state of knowing.' },
       { reviewCh: 13, reviewBeat: 2, nudge: 'In the Lottery Paradox, ask which vertex Williamson drops instead of abandoning Consistency or Closure.' }
     ];
 
     function renderQuizAndGlossary() {
-      // 1. Render 4-Case Footbridge Diagnostic Lab (Two-Stage Formative + Per-Item Retry + Deep Links)
+      // 1. Render 6-Case Footbridge Diagnostic Lab (Two-Stage Formative + Per-Item Retry + Deep Links)
       const bWrap = document.getElementById('bridgePracticeContainer');
       const bBadge = document.getElementById('bridgeScoreBadge');
       if (bWrap && bBadge) {
@@ -14254,7 +14569,7 @@
           `;
           card.querySelector('.expand-debrief-modal-btn').addEventListener('click', () => {
             openComparisonModal({
-              badge: `Chapter 13 · Personalized Epistemic Calibration (${dr.provider || 'AI'})`,
+              badge: `Chapter 15 · Personalized Epistemic Calibration (${dr.provider || 'AI'})`,
               title: dr.calibrationHeadline,
               html: `
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -14298,7 +14613,8 @@
         { key: 'all', label: `All (${quizData.length})`, match: () => true },
         { key: 'classical', label: 'Arc I · Classical (1–5)', match: (i) => i <= 4 },
         { key: 'foundations', label: 'Arc II · Foundations (6–9)', match: (i) => i >= 5 && i <= 8 },
-        { key: 'science-ai', label: 'Arc III–IV · Science, Logic, AI, Other & Global (10–18)', match: (i) => i >= 9 },
+        { key: 'science-logic', label: 'Arc III · Science & Logic (10–13)', match: (i) => i >= 9 && i <= 12 },
+        { key: 'contemporary', label: 'Arc IV · Social, AI, Other & Global (14–18)', match: (i) => i >= 13 },
         { key: 'todo', label: `To Do / Retry (${todoIndices.length})`, match: (i) => state.quizAnswers[i] !== quizData[i].answer }
       ];
       const activeSpec = filterSpecs.find(f => f.key === state.quizFilter) || filterSpecs[0];
@@ -14348,13 +14664,19 @@
         const confRow = document.createElement('div');
         confRow.className = 'flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-xs';
         const confTag = confVal <= 55 ? 'Guess' : confVal <= 70 ? 'Leaning' : confVal <= 85 ? 'Confident' : 'Certain';
+        const statusPill = hasNudgeStage
+          ? '<span class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--warning)] border border-[var(--warning)]/60">Needs Retry</span>'
+          : (!answered
+            ? '<span class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--card-border)]">Unattempted</span>'
+            : '');
         confRow.innerHTML = `
-          <span class="text-[var(--muted-foreground)]">Credence: <strong class="conf-readout font-mono text-[var(--foreground)]">${confVal}% (${confTag})</strong></span>
+          <span class="text-[var(--muted-foreground)]">Credence: <strong class="conf-readout font-mono text-[var(--foreground)]">${confVal}% (${confTag})</strong>${confLocked ? ' <span class="text-[10px] font-mono text-[var(--muted-foreground)]">(Locked)</span>' : ''}</span>
           <div class="flex items-center gap-2 w-44 sm:w-52">
             <span class="text-[10px] font-mono text-[var(--muted-foreground)]">50%</span>
             <input type="range" min="50" max="100" step="5" value="${confVal}" ${confLocked ? 'disabled' : ''} aria-label="Confidence for question ${qIdx + 1}" class="conf-slider flex-1 accent-[var(--primary)] disabled:opacity-50" />
             <span class="text-[10px] font-mono text-[var(--muted-foreground)]">100%</span>
           </div>
+          ${statusPill}
         `;
         const sliderEl = confRow.querySelector('.conf-slider');
         if (sliderEl && !confLocked) {
@@ -14514,6 +14836,13 @@
       allBtn.textContent = `Open Full Concept Guide (All ${Object.keys(CONCEPTS).length} Terms) →`;
       allBtn.addEventListener('click', () => openDictionaryModal());
       gWrap.appendChild(allBtn);
+
+      const srcBtn = document.createElement('button');
+      srcBtn.type = 'button';
+      srcBtn.className = 'w-full py-2 px-3 rounded-lg bg-[var(--content)] text-[var(--foreground)] hover:bg-[var(--secondary)] border border-[var(--card-border)] text-xs font-semibold transition';
+      srcBtn.textContent = 'Sources & Further Reading (41 Verified + SEP/IEP) →';
+      srcBtn.addEventListener('click', () => openSourcesModal());
+      gWrap.appendChild(srcBtn);
     }
 
     document.getElementById('resetQuizBtn').addEventListener('click', () => {
@@ -14590,8 +14919,14 @@
       const drawerOpen = !conceptModal.classList.contains('hidden');
       const compOpen = comparisonModal && !comparisonModal.classList.contains('hidden');
       const shortOpen = shortcutsModal && !shortcutsModal.classList.contains('hidden');
+      const srcOpen = sourcesModal && !sourcesModal.classList.contains('hidden');
 
       if (e.code === 'Escape') {
+        if (srcOpen) {
+          e.preventDefault();
+          closeSourcesModal();
+          return;
+        }
         if (shortOpen) {
           e.preventDefault();
           closeShortcutsModal();
@@ -14615,7 +14950,7 @@
         }
       }
 
-      const activeBlockingModal = dictOpen ? dictionaryModal : (compOpen ? comparisonModal : (shortOpen ? shortcutsModal : null));
+      const activeBlockingModal = dictOpen ? dictionaryModal : (compOpen ? comparisonModal : (shortOpen ? shortcutsModal : (srcOpen ? sourcesModal : null)));
       if (activeBlockingModal && e.key === 'Tab') {
         const focusables = Array.from(
           activeBlockingModal.querySelectorAll(
@@ -14636,7 +14971,7 @@
         return;
       }
 
-      if (dictOpen || compOpen) return;
+      if (dictOpen || compOpen || srcOpen) return;
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
       if (e.key === '?') {
@@ -14646,6 +14981,21 @@
         return;
       }
       if (shortOpen) return;
+
+      if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'l' || e.key === 'L')) {
+        e.preventDefault();
+        applyTheme(state.theme === 'light' ? 'dark' : 'light');
+        saveUiPrefs();
+        savePersistedState();
+        return;
+      } else if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'w' || e.key === 'W')) {
+        e.preventDefault();
+        applyWideStageUI(!state.wideStage);
+        saveUiPrefs();
+        savePersistedState();
+        return;
+      }
+
       if (tag === 'button') return;
 
       if (e.code === 'Space') {
@@ -14663,16 +15013,6 @@
       } else if (e.key === ']') {
         e.preventDefault();
         document.getElementById('nextChapterQuickBtn')?.click();
-      } else if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'l' || e.key === 'L')) {
-        e.preventDefault();
-        applyTheme(state.theme === 'light' ? 'dark' : 'light');
-        saveUiPrefs();
-        savePersistedState();
-      } else if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'w' || e.key === 'W')) {
-        e.preventDefault();
-        applyWideStageUI(!state.wideStage);
-        saveUiPrefs();
-        savePersistedState();
       }
     });
 
