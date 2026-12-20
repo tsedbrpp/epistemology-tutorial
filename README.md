@@ -1,6 +1,6 @@
 # Epistemology: How Do We Know What We Know?
 
-An interactive, zero-build 13-module philosophy seminar and simulation lab exploring classical and contemporary epistemology through live HTML5 Canvas models, Predict-Before-Reveal experiments, formal possible-worlds and Bayesian engines, and optional source-grounded AI labs.
+An interactive, zero-build 14-module philosophy seminar and simulation lab exploring classical, contemporary, and intersubjective epistemology through live HTML5 Canvas models, Predict-Before-Reveal experiments, formal possible-worlds and Bayesian engines, and optional source-grounded AI labs.
 
 ## Curriculum Overview (5 Thematic Arcs)
 
@@ -17,11 +17,12 @@ An interactive, zero-build 13-module philosophy seminar and simulation lab explo
   8. *Bayesian Updating* — 2% Base-Rate Intuition Challenge, **`10×10` Natural-Frequency Icon Grid + Positive-Alarm Isolation** (Gigerenzer & Hoffrage), Multi-Agent Convergence, and **AI Claim → Bayes Visualizer**
   9. *Popper & Kuhn* — **Interactive Prediction Tolerance (`±Δ`) Gate, Live Popperian Empirical Content Meter, Rival `0.87"` Refutation Test**, Ad Hoc Immunization Dodge, Kuhn's Paradigm Shifts, and **AI Popper Falsifiability Auditor**
   10. *Epistemic Logic* — Interactive 4-World Kripke Graph (`S5` vs. `KD45`), Dynamic Public Announcements `[!p]`, and Mutual (`E_{a,b}p`) vs. Common (`C_{a,b}p`) Knowledge Puzzle
-- **Arc IV · Social & AI Epistemology (Ch 11–12)**
+- **Arc IV · Social, AI & Intersubjectivity (Ch 11–13)**
   11. *Social & Testimony* — Reid vs. Hume, **Continuous Outsider Trust & Witness Credibility Sliders + Live Community Truth Convergence (%)** unifying C. Thi Nguyen's Echo Chambers and Miranda Fricker's Testimonial Injustice, plus **AI Testimony & Echo-Chamber Auditor**
   12. *AI & Algorithms* — Black-Box Opacity vs. Process Reliabilism, Symbol Grounding, Model Collapse, and **Live Dual AI Grounding Experiment** (*Raw Parametric Weights vs. Corpus-Grounded RAG + Deterministic Citation Verifier* with 2-Column Side-by-Side Comparison Sheet)
-- **Capstone · Mastery Lab (Ch 13)**
-  13. *Mastery Lab* — Four Footbridge Diagnostic Cases, **Infinite AI Transfer Case Generator**, 14-Question Scenario Diagnostic with `50%–100%` Credence Calibration, **AI Epistemic Calibration & Mastery Debrief**, **13-Module Footbridge Continuity Lens**, and 66-Term Concept Inspector Guide
+  13. *The Other & Intersubjectivity* — Interactive reconciliation of **Deleuze's *Other-Structure*** (*Tournier's Island* toggle), **Heidegger's *Mitsein***, **Sartre's *The Look* vs. Levinas's *Face*** (*Partial Opacity* `P < 1`), **Hegel's *Anerkennung* vs. Master–Servant** (*Coercion* slider + `[!Recip]` Common Knowledge), and **DeLanda's *Relations of Exteriority* vs. Hegelian *Totality*** (*Detachable Agent* + *Territorialization* slider)
+- **Capstone · Mastery Lab (Ch 14)**
+  14. *Mastery Lab* — Four Footbridge Diagnostic Cases, **Infinite AI Transfer Case Generator**, 16-Question Scenario Diagnostic with `50%–100%` Credence Calibration, **AI Epistemic Calibration & Mastery Debrief**, **14-Module Footbridge Continuity Lens**, and 74-Term Concept Inspector Guide
 
 ## Seminar UI & Classroom Features
 
@@ -44,7 +45,7 @@ npm start
 
 Open **http://localhost:5177/** in your browser.
 
-> **Offline-First Guarantee:** All 13 interactive chapters, canvas simulations, Kripke and Bayesian evaluators, Predict-Before-Reveal challenges, Footbridge diagnostics, and the 14-question quiz run 100% locally without any API keys. Configuring `GROK_API_KEY` and/or `GEMINI_API_KEY` in `.env` unlocks the server-proxied **Ask AI ✦ (Clarify / Socratic Gadfly)** tutor and embedded AI labs with automatic Grok ↔ Gemini failover.
+> **Offline-First Guarantee:** All 14 interactive chapters, canvas simulations, Kripke and Bayesian evaluators, Predict-Before-Reveal challenges, Footbridge diagnostics, and the 16-question quiz run 100% locally without any API keys. Configuring `GROK_API_KEY` and/or `GEMINI_API_KEY` in `.env` unlocks the server-proxied **Ask AI ✦ (Clarify / Socratic Gadfly)** tutor and embedded AI labs (grounded in 30 verified primary sources) with automatic Grok ↔ Gemini failover.
 
 ## Deep-Link Routing
 

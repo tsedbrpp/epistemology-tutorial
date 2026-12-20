@@ -279,6 +279,78 @@ const VERIFIED_BIBLIOGRAPHY = [
     year: '1990 / 2024',
     work: 'The Symbol Grounding Problem (Physica D, 42, 335–346) & AI models collapse when trained on recursively generated data (Nature, 631, 755–759)',
     claim: 'Explains why ungrounded statistical token manipulation lacks intrinsic semantic reference and why recursive synthetic training erodes distribution tails (Model Collapse).'
+  },
+  {
+    id: 'SRC-HEGEL-1807',
+    author: 'G. W. F. Hegel',
+    lastNames: ['hegel'],
+    years: ['1807'],
+    year: '1807',
+    work: 'Phenomenology of Spirit (Section B.IV.A: Lordship and Bondage, §§178–196)',
+    claim: 'Argues self-consciousness requires reciprocal recognition (Anerkennung) from another free self-consciousness; coerced Master-Servant recognition defeats its own authority.'
+  },
+  {
+    id: 'SRC-HEIDEGGER-1927',
+    author: 'Martin Heidegger',
+    lastNames: ['heidegger'],
+    years: ['1927'],
+    year: '1927',
+    work: 'Being and Time (Sein und Zeit, Division I, Ch. IV, §§25–27)',
+    claim: 'Reframes intersubjectivity as equiprimordial Being-with (Mitsein) inside a shared practical equipmental world, vulnerable to conformist leveling in das Man ("the They").'
+  },
+  {
+    id: 'SRC-SARTRE-1943',
+    author: 'Jean-Paul Sartre',
+    lastNames: ['sartre'],
+    years: ['1943', '1960'],
+    year: '1943',
+    work: 'Being and Nothingness (Part III, Ch. 1: The Existence of Others)',
+    claim: 'Critiques solipsism and Hegel/Husserl/Heidegger; analyzes The Look (le regard) and shame as immediate non-inferential awareness of being objectified by another freedom.'
+  },
+  {
+    id: 'SRC-BEAUVOIR-1949',
+    author: 'Simone de Beauvoir',
+    lastNames: ['beauvoir'],
+    years: ['1947', '1949'],
+    year: '1947 / 1949',
+    work: 'The Ethics of Ambiguity (1947) & The Second Sex (1949)',
+    claim: 'Distinguishes reciprocal existential alterity from asymmetric structural Othering and demonstrates that concrete freedom depends on mutually free Others.'
+  },
+  {
+    id: 'SRC-LEVINAS-1961',
+    author: 'Emmanuel Levinas',
+    lastNames: ['levinas'],
+    years: ['1961', '1974'],
+    year: '1961',
+    work: 'Totality and Infinity: An Essay on Exteriority (Totalité et Infini)',
+    claim: 'Establishes ethics as first philosophy: the Face (le visage) of the Other overflows conceptual totalization and issues an asymmetric ethical summons.'
+  },
+  {
+    id: 'SRC-DELEUZE-1969',
+    author: 'Gilles Deleuze',
+    lastNames: ['deleuze', 'tournier'],
+    years: ['1968', '1969'],
+    year: '1968–1969',
+    work: 'Difference and Repetition (1968) & The Logic of Sense, Appendix I: Michel Tournier and the World Without Others (1969)',
+    claim: 'Models the Other (Autrui) as an a priori structure of the perceptual field that expresses a possible world and stabilizes depth and horizon.'
+  },
+  {
+    id: 'SRC-DELANDA-2006',
+    author: 'Manuel DeLanda',
+    lastNames: ['delanda'],
+    years: ['2002', '2006', '2016'],
+    year: '2006',
+    work: 'A New Philosophy of Society: Assemblage Theory and Social Complexity (Continuum)',
+    claim: 'Replaces Hegelian relations of interiority with relations of exteriority, distinguishing detachable intrinsic properties from emergent relational capacities in multi-scale assemblages.'
+  },
+  {
+    id: 'SRC-DARWALL-2006',
+    author: 'Stephen Darwall',
+    lastNames: ['darwall'],
+    years: ['2006'],
+    year: '2006',
+    work: 'The Second-Person Standpoint: Morality, Respect, and Accountability (Harvard University Press)',
+    claim: 'Demonstrates that distinctive epistemic and normative accountability arises irreducibly within reciprocal I-You second-personal address.'
   }
 ];
 
@@ -294,7 +366,8 @@ const CHAPTER_SHORT_TITLES = [
   'Ch 9: Popper & Kuhn',
   'Ch 10: Epistemic Logic',
   'Ch 11: Social & Testimony',
-  'Ch 12: AI & Grounding'
+  'Ch 12: AI & Grounding',
+  'Ch 13: The Other & Intersubjectivity'
 ];
 
 // ---------------------------------------------------------------------------
@@ -850,7 +923,7 @@ async function handleEpistemologyTask(body, signal) {
       'Avoid repeating any scenario theme in avoidTitles. Pick a fresh everyday domain (aviation, harbor lighthouse, museum restoration, hospital paging, mountain weather station, robotics lab, cryptography).',
       'Design 4 distinct answer choices where exactly ONE option (index 0..3) accurately diagnoses the epistemic status.',
       'Include a 1-sentence Socratic nudge (hint for a wrong 1st attempt that does NOT name the answer index) and a clear 2-sentence explanation.',
-      'ZERO-BASED INDEXING FOR DEEP LINK: reviewCh MUST be 0-indexed (0=Ch 1 Kinds, 1=Ch 2 JTB, 2=Ch 3 Gettier, 3=Ch 4 Barns/Safety, 4=Ch 5 Rationalism/Empiricism, 5=Ch 6 Agrippa, 6=Ch 7 Skepticism, 7=Ch 8 Bayesian, 8=Ch 9 Popper/Kuhn, 9=Ch 10 Epistemic Logic, 10=Ch 11 Social/Testimony, 11=Ch 12 AI/Grounding) and reviewBeat MUST be 0-indexed (0..3 for Steps 1..4).',
+      'ZERO-BASED INDEXING FOR DEEP LINK: reviewCh MUST be 0-indexed (0=Ch 1 Kinds, 1=Ch 2 JTB, 2=Ch 3 Gettier, 3=Ch 4 Barns/Safety, 4=Ch 5 Rationalism/Empiricism, 5=Ch 6 Agrippa, 6=Ch 7 Skepticism, 7=Ch 8 Bayesian, 8=Ch 9 Popper/Kuhn, 9=Ch 10 Epistemic Logic, 10=Ch 11 Social/Testimony, 11=Ch 12 AI/Grounding, 12=Ch 13 The Other/Intersubjectivity) and reviewBeat MUST be 0-indexed (0..3 for Steps 1..4).',
       'Return strictly valid JSON:',
       '{',
       '  "badge": "AI Case · <Topic>",',
@@ -895,7 +968,7 @@ async function handleEpistemologyTask(body, signal) {
         answer: clampInt(p.answer, 0, 3, 1),
         nudge: strOr(p.nudge, 'Ask what the agent\'s belief-forming method would report in a nearby possible world where the backup factor had not intervened.', 260),
         explain: strOr(p.explain, 'Although the belief is both true and supported by prima facie good evidence, its truth is disconnected from the defective basis, failing post-Gettier modal safety and aptness.', 420),
-        reviewCh: clampInt(p.reviewCh, 0, 11, 3),
+        reviewCh: clampInt(p.reviewCh, 0, 12, 3),
         reviewBeat: clampInt(p.reviewBeat, 0, 3, 1)
       }
     };
@@ -906,7 +979,7 @@ async function handleEpistemologyTask(body, signal) {
     const systemPrompt = [
       'You are an encouraging, incisive epistemology seminar coach reviewing a learner\'s Mastery Lab performance and credence calibration.',
       'Pay exact attention to missedOrAssistedDetails (each entry gives the exact question topic/stem and its 0-based reviewCh and reviewBeat!). Do NOT confuse a Justification/Lucky-Guess miss with JTB Sufficiency.',
-      'ZERO-BASED INDEXING RULE: In recommendedReviews, chapterIndex MUST be 0-indexed (0 = Ch 1 Kinds, 1 = Ch 2 JTB & Sufficiency, 2 = Ch 3 Gettier, 3 = Ch 4 Barns & Safety, 4 = Ch 5 Rationalism/Empiricism, 5 = Ch 6 Agrippa, 6 = Ch 7 Skepticism, 7 = Ch 8 Bayesian, 8 = Ch 9 Popper & Kuhn, 9 = Ch 10 Epistemic Logic, 10 = Ch 11 Social & Testimony, 11 = Ch 12 AI & Grounding) and beatIndex MUST be 0-indexed (0 = Step 1, 1 = Step 2, 2 = Step 3, 3 = Step 4).',
+      'ZERO-BASED INDEXING RULE: In recommendedReviews, chapterIndex MUST be 0-indexed (0 = Ch 1 Kinds, 1 = Ch 2 JTB & Sufficiency, 2 = Ch 3 Gettier, 3 = Ch 4 Barns & Safety, 4 = Ch 5 Rationalism/Empiricism, 5 = Ch 6 Agrippa, 6 = Ch 7 Skepticism, 7 = Ch 8 Bayesian, 8 = Ch 9 Popper & Kuhn, 9 = Ch 10 Epistemic Logic, 10 = Ch 11 Social & Testimony, 11 = Ch 12 AI & Grounding, 12 = Ch 13 The Other & Intersubjectivity) and beatIndex MUST be 0-indexed (0 = Step 1, 1 = Step 2, 2 = Step 3, 3 = Step 4).',
       'Analyze (a) their calibration gap (comparing mean confidence % vs. 1st-try accuracy %) and (b) exact conceptual patterns across 1st-try hits vs. missed/assisted items.',
       'Return strictly valid JSON:',
       '{',
@@ -930,14 +1003,14 @@ async function handleEpistemologyTask(body, signal) {
     // Deterministic index normalization: ensure label and 0-based (chapterIndex, beatIndex) NEVER disagree!
     const rawRecs = Array.isArray(p.recommendedReviews) ? p.recommendedReviews.slice(0, 2) : [];
     const recs = rawRecs.map(r => {
-      let chIdx = clampInt(r.chapterIndex, 0, 11, 1);
+      let chIdx = clampInt(r.chapterIndex, 0, 12, 1);
       let bIdx = clampInt(r.beatIndex, 0, 3, 1);
       // If LLM included an explicit "Ch X, Step Y" in label/topic, trust the human-readable numbers (X-1, Y-1)
       const rawLabel = String(r.label || r.topic || '');
       const m = rawLabel.match(/\bCh(?:apter)?\s*(\d{1,2})\s*(?:[·,/-]\s*Step\s*(\d))?/i);
       if (m) {
         const parsedCh = Number(m[1]) - 1;
-        if (parsedCh >= 0 && parsedCh <= 11) chIdx = parsedCh;
+        if (parsedCh >= 0 && parsedCh <= 12) chIdx = parsedCh;
         if (m[2]) {
           const parsedStep = Number(m[2]) - 1;
           if (parsedStep >= 0 && parsedStep <= 3) bIdx = parsedStep;

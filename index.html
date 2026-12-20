@@ -145,7 +145,7 @@
             Interactive Philosophy Lab
           </span>
           <span id="headerProgressText" class="text-xs text-[var(--muted-foreground)] font-mono tabular-nums">
-            Visited 1 / 13 &middot; Completed 0 / 13
+            Visited 1 / 14 &middot; Completed 0 / 14
           </span>
         </div>
         <h1 class="text-lg md:text-xl font-bold tracking-tight mt-0.5 truncate">
@@ -207,10 +207,10 @@
       <div class="flex flex-wrap items-center gap-2">
         <span class="font-semibold text-[var(--foreground)]">Learning Track:</span>
         <button id="selectFullTrackBtn" type="button" class="px-2.5 py-1 rounded-md font-medium border transition">
-          Full 13-Module Seminar
+          Full 14-Module Seminar
         </button>
         <button id="selectCoreTrackBtn" type="button" class="px-2.5 py-1 rounded-md font-medium border transition">
-          15-Minute Core Track (Ch 1 &rarr; 2 &rarr; 3 &rarr; 4 &rarr; 8 &rarr; 13)
+          15-Minute Core Track (Ch 1 &rarr; 2 &rarr; 3 &rarr; 4 &rarr; 8 &rarr; 14)
         </button>
       </div>
       <div class="flex items-center gap-3 text-[var(--muted-foreground)]">
@@ -227,12 +227,12 @@
 
     <!-- Mobile Collapsible Chapter Drawer Toggle (< 640px) + 2-Row Desktop Arc Pods -->
     <button id="mobileNavToggleBtn" type="button" aria-expanded="false" aria-controls="chapterNav" class="sm:hidden w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)]">
-      <span id="mobileNavCurrentLabel" class="truncate">Module 1 / 13: What Is Knowledge?</span>
+      <span id="mobileNavCurrentLabel" class="truncate">Module 1 / 14: What Is Knowledge?</span>
       <span id="mobileNavChevron" class="font-mono text-[11px] text-[var(--link)] shrink-0">Chapters &#9662;</span>
     </button>
     <nav id="chapterNav" class="hidden sm:flex flex-wrap items-center gap-1" aria-label="Tutorial Chapters"></nav>
 
-    <!-- Main Animated Stage (Chapters 1 - 12) -->
+    <!-- Main Animated Stage (Chapters 1 - 13) -->
     <main id="stageView" class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
 
       <!-- Left 8 Cols (or 9 Cols in Wide Stage): Animated Canvas + Playback Controls + Narrated Caption -->
@@ -408,15 +408,15 @@
       </aside>
     </main>
 
-    <!-- Chapter 13: Mastery Quiz, Footbridge Case Lab & Study Cards View -->
+    <!-- Chapter 14: Mastery Quiz, Footbridge Case Lab & Study Cards View -->
     <section id="quizView" class="hidden space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
         <div class="flex items-center gap-2">
-          <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">CH 13</span>
+          <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">CH 14</span>
           <span class="text-sm font-semibold">Mastery Lab: Footbridge Case Practice, Quiz &amp; Study Reference</span>
         </div>
         <button id="quizBackToPrevChapterBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 border border-[var(--border)] transition">
-          &#8592; Prev Chapter (12. AI &amp; Algorithms)
+          &#8592; Prev Chapter (13. The Other)
         </button>
       </div>
       <!-- Interactive 4-Case Footbridge Practice Lab -->
@@ -453,7 +453,7 @@
             </div>
             <div class="flex items-center gap-2">
               <span id="quizScoreBadge" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">
-                Score: 0 / 14
+                Score: 0 / 16
               </span>
               <button id="resetQuizBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
                 Reset Quiz
@@ -1407,6 +1407,102 @@
         chapter: 4, beat: 1,
         related: ['induction', 'empiricism', 'falsificationism'],
         aliases: ['Goodman\'s Grue', 'New Riddle of Induction', 'grue']
+      },
+      'other-structure': {
+        title: 'Other-Structure (Possible World)',
+        category: 'Intersubjectivity & Alterity',
+        etymology: 'Gilles Deleuze, The Logic of Sense (1969): Autrui as a priori field structure',
+        short: 'The transcendental perceptual prior that frames objects with depth, hidden rear sides, and virtual observer perspectives.',
+        definition: 'Deleuze inverts classical phenomenology by arguing the Other (Autrui) is not first a physical body or rival subject, but an a priori structure of the perceptual field itself. It populates object margins with possible worlds (what another vantage point could see) — formalized in Kripke semantics as recognizing an alternate accessibility partition R_b(w). In Tournier\'s island, total solitude collapses this Other-structure and erases the modal category of the possible.',
+        example: 'A terrified face expresses a threatening possible world outside your direct sightline before you turn around to inspect it.',
+        thinkers: 'Gilles Deleuze, Edmund Husserl, Michel Tournier, Jaakko Hintikka',
+        chapter: 12, beat: 0,
+        related: ['mitsein', 'kripke-semantics', 'the-look', 'relations-exteriority'],
+        aliases: ['Other-Structure', 'Other-structure', 'Autrui', 'possible world']
+      },
+      'mitsein': {
+        title: 'Mitsein (Being-With) & Das Man',
+        category: 'Intersubjectivity & Alterity',
+        etymology: 'German: Mitsein ("being-with") · das Man ("the They"), Heidegger (1927)',
+        short: 'We inhabit a shared practical world with Others from the start — yet everyday conformity can level difference into "the They."',
+        definition: 'In Being and Time (§§25–27), Martin Heidegger dissolves the Cartesian bridge problem by showing Dasein is equiprimordially Being-with Others through shared practical equipment (Zuhandenheit) and procedural know-how. Yet everyday Mitsein routinely drifts into das Man ("the They") — an anonymous normative average echoing social conformity and Echo Chambers.',
+        example: 'A public footpath or anchored boat immediately implies fellow travelers without inferring minds inside bodies.',
+        thinkers: 'Martin Heidegger, Hubert Dreyfus, Gilbert Ryle',
+        chapter: 12, beat: 0,
+        related: ['procedural-knowledge', 'other-structure', 'echo-chamber', 'social-epistemology'],
+        aliases: ['Mitsein', 'Mitdasein', 'das Man', 'the They', 'Being-with']
+      },
+      'the-look': {
+        title: 'The Look (Le Regard)',
+        category: 'Intersubjectivity & Alterity',
+        etymology: 'French: le regard ("the gaze/look"), Jean-Paul Sartre (1943)',
+        short: 'The sudden, non-inferential shock of being seen by another freedom — decentering my world into Being-for-Others.',
+        definition: 'In Being and Nothingness, Sartre rejects inferential proofs of other minds ("the reef of solipsism"). Hearing footsteps while peering through a keyhole triggers immediate shame: a direct second-personal acquaintance that I am objectified by another subject. Modally, it models asymmetric higher-order exposure (K_a(Seen_by_b)) without shared Common Knowledge of mutual respect.',
+        example: 'Freezing in sudden embarrassment when someone catches your eye — no inductive analogy needed to know another mind exists.',
+        thinkers: 'Jean-Paul Sartre, Dan Zahavi, Simone de Beauvoir',
+        chapter: 12, beat: 1,
+        related: ['second-person-epistemology', 'recognition', 'face-alterity', 'common-knowledge'],
+        aliases: ['The Look', 'le regard', 'Being-for-Others', 'reef of solipsism']
+      },
+      'face-alterity': {
+        title: 'The Face & Anti-Totalization',
+        category: 'Intersubjectivity & Alterity',
+        etymology: 'French: le visage ("the face"), Emmanuel Levinas (1961)',
+        short: 'The Other overflows every fixed conceptual label I apply, demanding ethical humility before epistemic categorization.',
+        definition: 'Emmanuel Levinas argues Western ontology from Hegel to Heidegger commits "imperialism of the Same," reducing singular Others to categories. Encountering the Face (le visage) is confronting an Infinity that resists totalization — bridged in modern epistemology by fallibilism and partial epistemic opacity (refusing dogmatic credence P = 1 over a free agent).',
+        example: 'Listening to someone\'s testimony rather than locking them inside a static stereotype.',
+        thinkers: 'Emmanuel Levinas, Simone de Beauvoir, Miranda Fricker',
+        chapter: 12, beat: 1,
+        related: ['partial-opacity', 'the-look', 'epistemic-injustice', 'fallibilism'],
+        aliases: ['the Face', 'le visage', 'totalization', 'radical alterity']
+      },
+      'recognition': {
+        title: 'Anerkennung (Reciprocal Recognition)',
+        category: 'Intersubjectivity & Alterity',
+        etymology: 'German: Anerkennung ("mutual recognition"), G.W.F. Hegel (1807)',
+        short: 'Self-consciousness attains stable warrant only through uncoerced, symmetric recognition — never coerced domination.',
+        definition: 'In Hegel\'s Phenomenology of Spirit, the Master-Servant struggle proves unilateral domination is epistemically self-defeating: coerced recognition fails Modal Safety and Sensitivity because the servant would affirm the master even if the master lacked authority. Genuine recognition stabilizes as a Common Knowledge equilibrium C_{a,b}(Free_a ∧ Free_b) via uncoerced mutual signaling.',
+        example: 'Respect earned from an independent peer carries real epistemic authority; flattery extracted under threat confers 0% independent warrant.',
+        thinkers: 'G.W.F. Hegel, Robert Brandom, Axel Honneth, Simone de Beauvoir',
+        chapter: 12, beat: 2,
+        related: ['common-knowledge', 'the-look', 'relations-exteriority', 'epistemic-safety'],
+        aliases: ['Anerkennung', 'reciprocal recognition', 'Master-Servant', 'Lordship and Bondage']
+      },
+      'relations-exteriority': {
+        title: 'Relations of Exteriority & Assemblages',
+        category: 'Social & Neo-Materialist Ontology',
+        etymology: 'Deleuze & Guattari; Manuel DeLanda, A New Philosophy of Society (2006)',
+        short: 'Autonomous agents remain detachable across social wholes, while relational capacities emerge dynamically through coupling.',
+        definition: 'Against Hegelian organic totalities built on relations of interiority (where parts vanish outside the whole), Manuel DeLanda defines social assemblages via relations of exteriority: relations may change without destroying the terms\' intrinsic autonomy. This reconciles DeLanda and Hegel: agents stay detachable (intrinsic properties), while discursive authority and epistemic standing emerge only as relational capacities inside networks.',
+        example: 'A scientist can leave an echo-chamber group with her individual mind intact, yet loses peer-review authority until plugged into an open inquiry network.',
+        thinkers: 'Manuel DeLanda, Gilles Deleuze, Erving Goffman, Helen Longino',
+        chapter: 12, beat: 3,
+        related: ['recognition', 'other-structure', 'social-epistemology', 'echo-chamber'],
+        aliases: ['Relations of Exteriority', 'relations of exteriority', 'relations of interiority', 'assemblage', 'assemblages']
+      },
+      'second-person-epistemology': {
+        title: 'Second-Person Epistemology (I–You)',
+        category: 'Intersubjectivity & Alterity',
+        etymology: 'Martin Buber (1923) · Stephen Darwall (2006)',
+        short: 'Direct mutual address ("I" speaking to "You") generates normative accountability irreducible to detached third-person observation.',
+        definition: 'Neither solitary first-person introspection nor detached third-person data collection captures what happens when agents address one another as accountable persons (Buber\'s I-Thou; Darwall\'s Second-Person Standpoint). It bridges phenomenological accounts (Sartre\'s Look, Levinas\'s Face) with analytic social epistemology and testimonial responsibility.',
+        example: 'Being asked directly "What are your reasons for trusting that claim?" places you in a second-personal epistemic relation.',
+        thinkers: 'Stephen Darwall, Martin Buber, Eleonore Stump, Dan Zahavi',
+        chapter: 12, beat: 1,
+        related: ['the-look', 'face-alterity', 'testimony', 'acquaintance'],
+        aliases: ['Second-Person Epistemology', 'second-person standpoint', 'I-Thou', 'I–Thou']
+      },
+      'partial-opacity': {
+        title: 'Partial Epistemic Opacity & Humility',
+        category: 'Contemporary Epistemology',
+        etymology: 'Fallibilism + Inductive Underdetermination + Levinasian Alterity',
+        short: 'We can achieve real, fallible knowledge of autonomous Others without claiming exhaustive, infallible transparency.',
+        definition: 'Rejecting Cartesian infallibilism resolves the clash between Levinas (who warns against knowing/totalizing the Other) and epistemic realism. Autonomous agents remain permanently partially opaque and open-ended — so Bayesian credence P(Model | Behavior) stays strictly < 1, combining genuine safety-tracked understanding with permanent openness to revision.',
+        example: 'Knowing a close friend reliably across everyday contexts while staying open to surprising growth they haven\'t yet revealed.',
+        thinkers: 'Emmanuel Levinas, Ernest Sosa, Duncan Pritchard, Nelson Goodman',
+        chapter: 12, beat: 1,
+        related: ['face-alterity', 'fallibilism', 'epistemic-safety', 'epistemic-opacity'],
+        aliases: ['Partial Epistemic Opacity', 'partial opacity', 'epistemic humility']
       }
     };
 
@@ -1483,6 +1579,12 @@
         ['symbol-grounding', 'ai-hallucination', 'platos-tether'],
         ['algorithmic-epistemology', 'platos-tether', 'reliabilism'],
         ['model-collapse', 'ai-hallucination', 'epistemic-injustice']
+      ],
+      12: [
+        ['other-structure', 'mitsein', 'procedural-knowledge'],
+        ['the-look', 'face-alterity', 'second-person-epistemology', 'partial-opacity'],
+        ['recognition', 'common-knowledge', 'epistemic-safety'],
+        ['relations-exteriority', 'recognition', 'mitsein', 'echo-chamber']
       ]
     };
 
@@ -1843,7 +1945,7 @@
 
     const STORAGE_KEY = 'epistemology_tutorial_v2_state';
     const UI_PREFS_KEY = 'epistemology_tutorial_ui_prefs';
-    const CORE_TRACK_INDICES = [0, 1, 2, 3, 7, 12]; // Ch 1 -> 2 -> 3 -> 4 -> 8 -> 13
+    const CORE_TRACK_INDICES = [0, 1, 2, 3, 7, 13]; // Ch 1 -> 2 -> 3 -> 4 -> 8 -> 14
 
     const state = {
       chapterIndex: 0,
@@ -1951,7 +2053,18 @@
       aiXray: false,
       aiFreshData: false,
 
-      // Ch 13: Quiz & 4-Case Footbridge Practice + Phase 3–4 Active Learning
+      // Ch 12 (Module 13): The Other & Intersubjectivity
+      otherMode: 'mitsein', // 'mitsein' | 'look' | 'recognition' | 'assemblage'
+      otherStructureCollapsed: false,
+      otherEncounterLens: 'sartre', // 'sartre' | 'levinas'
+      otherGazeReversed: false,
+      otherCoercionPct: 72,
+      otherMutualSignal: false,
+      otherTopology: 'exterior', // 'interior' | 'exterior'
+      otherTerritorializationPct: 38,
+      otherDetachedAgent: false,
+
+      // Ch 13 (Module 14): Quiz & 4-Case Footbridge Practice + Phase 3–4 Active Learning
       quizFilter: 'all', // 'all' | 'classical' | 'foundations' | 'science-ai' | 'todo'
       quizAnswers: {},
       bridgeAnswers: {},
@@ -2585,8 +2698,41 @@
         ]
       },
       {
+        id: 'the-other',
+        shortTitle: '13. The Other',
+        title: 'The Other & Intersubjectivity: Sartre, Heidegger, Hegel, Deleuze & DeLanda',
+        hint: 'Switch philosophical regimes or click agents directly on stage',
+        anchor: {
+          thinkers: 'Hegel (1807) · Heidegger (1927) · Sartre (1943) · Levinas (1961) · Deleuze (1969) · DeLanda (2006)',
+          summary: 'Apparent deadlocks over "the Other" — conflict vs. recognition, a priori structure vs. shock, totality vs. exteriority — reconcile once modern epistemology separates perceptual priors, practical know-how, second-personal acquaintance, modal equilibria, and network capacities.',
+          formula: 'Other(a,b) = Prior(Frame) + Know-How(Mitsein) + 2nd-Person(I–You) + C_{a,b}(Free) + Exteriority'
+        },
+        beats: [
+          {
+            heading: 'Step 1 · Perceptual Frame & Shared World (Deleuze & Heidegger)',
+            text: 'Deleuze shows the Other-structure is an a priori perceptual prior populating object margins with virtual possible worlds — while Heidegger\'s Mitsein discloses tools and footpaths through shared procedural know-how. Collapse the structure to simulate Tournier\'s island!',
+            apply: () => { state.otherMode = 'mitsein'; state.otherStructureCollapsed = false; }
+          },
+          {
+            heading: 'Step 2 · The Look vs. The Face (Sartre, Levinas & 2nd-Person)',
+            text: 'When a concrete Other occupies that frame, Sartre\'s Look delivers non-inferential second-personal exposure (K_a(Seen_by_b) without trust), while Levinas\'s Face resists totalizing labels — reconciled via fallibilism and partial epistemic opacity (P < 1).',
+            apply: () => { state.otherMode = 'look'; state.otherEncounterLens = 'sartre'; state.otherGazeReversed = false; }
+          },
+          {
+            heading: 'Step 3 · Master–Servant vs. Anerkennung (Hegel & Common Knowledge)',
+            text: 'Coerced recognition defeats itself epistemically: a threatened servant would praise you either way (0% Safety/Sensitivity warrant). Lower power asymmetry and send uncoerced [!Recip] to stabilize Hegel\'s Common Knowledge equilibrium C_{a,b}(Free_a ∧ Free_b).',
+            apply: () => { state.otherMode = 'recognition'; state.otherCoercionPct = 72; state.otherMutualSignal = false; }
+          },
+          {
+            heading: 'Step 4 · Interiority vs. Exteriority (Hegel, DeLanda & Assemblages)',
+            text: 'Manuel DeLanda replaces Hegelian relations of interiority with relations of exteriority: detach an autonomous agent from one assemblage to another while preserving intrinsic identity — whereas relational epistemic capacities and das Man depend on network territorialization.',
+            apply: () => { state.otherMode = 'assemblage'; state.otherTopology = 'exterior'; state.otherTerritorializationPct = 38; state.otherDetachedAgent = false; }
+          }
+        ]
+      },
+      {
         id: 'quiz',
-        shortTitle: '13. Mastery Lab',
+        shortTitle: '14. Mastery Lab',
         title: 'Footbridge Case Practice, Quiz & Study Reference',
         isQuiz: true
       }
@@ -2641,6 +2787,35 @@
       };
     }
 
+    function computeOtherRecognitionMetrics() {
+      const c = Math.max(0, Math.min(100, Number(state.otherCoercionPct) || 0));
+      const sigBonus = state.otherMutualSignal ? 1.0 : 0.42;
+      const independenceFrac = 1 - c / 100;
+      const warrantPct = Math.round(Math.max(4, Math.min(96, independenceFrac * sigBonus * 95 + (state.otherMutualSignal && c <= 25 ? 2 : 0))));
+      const isCommonKnowledge = state.otherMutualSignal && c <= 30;
+      const isMasterServant = c >= 55;
+      const statusLabel = isMasterServant
+        ? 'Master–Servant Impasse'
+        : (isCommonKnowledge ? 'Common Knowledge C_{a,b} ✓' : 'Fragile Asymmetry');
+      const modalFormula = isMasterServant
+        ? 'Coerced Praise (Safety Fails!)'
+        : (isCommonKnowledge ? 'C_{a,b}(Free_a ∧ Free_b)' : 'E_{a,b}(Autonomy), ¬C_{a,b}');
+      return { warrantPct, isCommonKnowledge, isMasterServant, statusLabel, modalFormula };
+    }
+
+    function computeOtherAssemblageMetrics() {
+      const terr = Math.max(0, Math.min(100, Number(state.otherTerritorializationPct) || 0));
+      const isOverTerr = terr >= 72;
+      const autonomyPct = state.otherTopology === 'exterior' ? 92 : Math.round(Math.max(14, 52 - terr * 0.35));
+      const capacityPct = state.otherTopology === 'interior'
+        ? Math.round(Math.max(20, 74 - terr * 0.42))
+        : Math.round(Math.max(28, 94 - Math.abs(terr - 42) * 0.72 + (state.otherDetachedAgent ? 4 : 0)));
+      const regimeLabel = state.otherTopology === 'interior'
+        ? (isOverTerr ? 'Rigid Organic Totality' : 'Hegelian Interiority')
+        : (isOverTerr ? 'Over-Territorialized (das Man)' : (terr <= 18 ? 'Deterritorialized Loose Swarm' : 'Open Pluralist Assemblage ✓'));
+      return { terr, isOverTerr, autonomyPct, capacityPct, regimeLabel };
+    }
+
     const CONTINUITY_FOOTBRIDGE_THREAD = [
       {
         lens: 'Kinds of Knowing',
@@ -2689,6 +2864,10 @@
       {
         lens: 'Algorithmic Grounding',
         note: 'An ungrounded LLM trail assistant fluently invents a "2024 Steel Truss Rebuild," whereas a RAG + Verifier pipeline checks live ranger bulletins before certifying the crossing.'
+      },
+      {
+        lens: 'Encountering the Other',
+        note: 'Meeting a hiker halfway across the narrow footbridge layers Deleuze\'s virtual perspective prior, Heidegger\'s shared path know-how, Sartre\'s sudden gaze, Hegel\'s uncoerced yield/recognition, Levinasian humility, and DeLanda\'s detachable autonomy.'
       }
     ];
 
@@ -2719,7 +2898,7 @@
                   ${prevIdx !== null
                     ? `<button type="button" class="cont-prev-btn px-2 py-0.5 rounded bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">&larr; Ch ${prevIdx + 1}</button>`
                     : '<span></span>'}
-                  <button type="button" class="cont-cases-btn text-[var(--link)] hover:underline">Ch 13 Bridge Cases &rarr;</button>
+                  <button type="button" class="cont-cases-btn text-[var(--link)] hover:underline">Ch 14 Bridge Cases &rarr;</button>
                   ${nextIdx !== null && !chapters[nextIdx].isQuiz
                     ? `<button type="button" class="cont-next-btn px-2 py-0.5 rounded bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Ch ${nextIdx + 1} &rarr;</button>`
                     : '<span></span>'}
@@ -3056,14 +3235,14 @@
       {
         id: 'social-ai',
         tag: 'IV · Social & AI',
-        fullLabel: 'Arc IV: Social & AI Epistemology (Ch 11–12)',
-        indices: [10, 11]
+        fullLabel: 'Arc IV: Social, AI & Intersubjectivity (Ch 11–13)',
+        indices: [10, 11, 12]
       },
       {
         id: 'capstone',
         tag: 'Capstone',
-        fullLabel: 'Capstone: Mastery Lab (Ch 13)',
-        indices: [12]
+        fullLabel: 'Capstone: Mastery Lab (Ch 14)',
+        indices: [13]
       }
     ];
 
@@ -3203,7 +3382,7 @@
         banner.classList.toggle('hidden', Boolean(state.bannerDismissed));
       }
       if (headerTrackBtn) {
-        headerTrackBtn.textContent = isCore ? 'Track: Core (6)' : 'Track: Full (13)';
+        headerTrackBtn.textContent = isCore ? 'Track: Core (6)' : 'Track: Full (14)';
       }
       if (fullBtn) {
         fullBtn.setAttribute('aria-pressed', String(!isCore));
@@ -3391,7 +3570,8 @@
       ['What makes an excuse "ad hoc" under Popper\'s criterion?', 'How does Kuhn challenge Popper\'s single-refutation model?'],
       ['Why can Mutual Knowledge hold while Common Knowledge fails?', 'Explain what dropping Axiom T changes on this Kripke graph'],
       ['How does Nguyen separate an echo chamber from a bubble?', 'Press me on Reid vs. Hume regarding default testimonial trust'],
-      ['Why doesn\'t fluent token probability equal semantic grounding?', 'Compare Process Reliabilism with Black-Box Opacity']
+      ['Why doesn\'t fluent token probability equal semantic grounding?', 'Compare Process Reliabilism with Black-Box Opacity'],
+      ['How do Sartre\'s Look and Hegel\'s Anerkennung model different equilibria?', 'Reconcile DeLanda\'s relations of exteriority with Hegel\'s totality']
     ];
 
     function renderAiHeaderStatus() {
@@ -3466,7 +3646,7 @@
       const ch = chapters[idx];
       if (!ch || ch.isQuiz) {
         return {
-          chapterTitle: '13. Mastery Lab',
+          chapterTitle: '14. Mastery Lab',
           stepHeading: 'Diagnostic Practice & Calibration',
           stepNarration: '',
           formalState: { solvedBridgeCases: Object.keys(state.bridgeAnswers).length, answeredQuizItems: Object.keys(state.quizAnswers).length },
@@ -3586,6 +3766,15 @@
       } else if (idx === 11) {
         formalState = { aiMode: state.aiMode, latentXray: state.aiXray, freshDataAnchor: state.aiFreshData };
         if (!state.predictions.ch12Grounding) spoilerLock = true;
+      } else if (idx === 12) {
+        formalState = {
+          otherMode: state.otherMode,
+          otherStructureCollapsed: state.otherStructureCollapsed,
+          otherEncounterLens: state.otherEncounterLens,
+          otherGazeReversed: state.otherGazeReversed,
+          recognitionMetrics: computeOtherRecognitionMetrics(),
+          assemblageMetrics: computeOtherAssemblageMetrics()
+        };
       }
 
       return {
@@ -4283,6 +4472,45 @@
         };
         return map[state.aiMode];
       }
+      if (idx === 12) {
+        const rMet = computeOtherRecognitionMetrics();
+        const aMet = computeOtherAssemblageMetrics();
+        const map = {
+          mitsein: {
+            heading: `Sandbox Lens · ${state.otherStructureCollapsed ? 'Tournier\'s Island (Other-Structure Collapsed)' : 'Deleuze Other-Structure & Heidegger Mitsein'}`,
+            text: state.otherStructureCollapsed
+              ? 'With the a priori Other-structure stripped away, virtual rear horizons and the modal category of the possible disappear — leaving a flat raw present.'
+              : 'Deleuze\'s a priori perceptual prior populates object margins with virtual observer perspectives R_b(w), while Heidegger\'s Mitsein embeds tools inside shared procedural know-how.',
+            concepts: ['other-structure', 'mitsein', 'procedural-knowledge']
+          },
+          look: {
+            heading: state.otherEncounterLens === 'sartre'
+              ? `Sandbox Lens · Sartre\'s Look (${state.otherGazeReversed ? 'You Objectify Other' : 'Other Objectifies You'})`
+              : 'Sandbox Lens · Levinas\'s Face & Partial Epistemic Opacity (P < 1)',
+            text: state.otherEncounterLens === 'sartre'
+              ? 'Direct second-personal exposure: immediate shame proves another freedom non-inferentially, yet asymmetric observation without Common Knowledge triggers unstable Subject ↔ Object conflict.'
+              : 'The Face overflows any static conceptual label (anti-totalization). Fallibilist Bayesian humility (P < 1) preserves genuine knowledge while respecting an autonomous Other\'s openness.',
+            concepts: ['the-look', 'face-alterity', 'second-person-epistemology', 'partial-opacity']
+          },
+          recognition: {
+            heading: `Sandbox Lens · Hegel Anerkennung (${rMet.warrantPct}% Warrant · Coercion ${state.otherCoercionPct}%)`,
+            text: rMet.isMasterServant
+              ? `Power asymmetry (${state.otherCoercionPct}%) forces praise that would occur regardless of genuine worth — failing Modal Safety/Sensitivity and leaving the Master with hollow recognition.`
+              : (rMet.isCommonKnowledge
+                ? `Low coercion (${state.otherCoercionPct}%) + uncoerced [!Recip] stabilize Hegel\'s Common Knowledge equilibrium C_{a,b}(Free_a ∧ Free_b) with ${rMet.warrantPct}% independent warrant.`
+                : `Intermediate asymmetry (${state.otherCoercionPct}%): lower coercion and emit uncoerced [!Recip] to reach symmetric Common Knowledge.`),
+            concepts: ['recognition', 'common-knowledge', 'epistemic-safety']
+          },
+          assemblage: {
+            heading: `Sandbox Lens · ${state.otherTopology === 'exterior' ? 'DeLanda Exteriority' : 'Hegelian Interiority'} (Territorialization ${aMet.terr}%)`,
+            text: state.otherTopology === 'exterior'
+              ? `${aMet.regimeLabel}: intrinsic autonomy stays ${aMet.autonomyPct}% even when Agent A unplugs from Group 1 into Group 2, while emergent relational capacities (${aMet.capacityPct}%) shift dynamically with border rigidity.`
+              : `${aMet.regimeLabel}: parts are internally bound to the whole (autonomy ${aMet.autonomyPct}%), so detaching Part A damages both its identity and the enclosing totality.`,
+            concepts: ['relations-exteriority', 'recognition', 'mitsein', 'echo-chamber']
+          }
+        };
+        return map[state.otherMode];
+      }
       return null;
     }
 
@@ -4651,6 +4879,15 @@
         state.backupThermometer = false;
         state.aiXray = false;
         state.aiFreshData = false;
+        state.otherMode = 'mitsein';
+        state.otherStructureCollapsed = false;
+        state.otherEncounterLens = 'sartre';
+        state.otherGazeReversed = false;
+        state.otherCoercionPct = 72;
+        state.otherMutualSignal = false;
+        state.otherTopology = 'exterior';
+        state.otherTerritorializationPct = 38;
+        state.otherDetachedAgent = false;
         state.bayesConvergence = false;
         setOptionsMenuOpen(false);
         state.socratic.busy = false;
@@ -4786,6 +5023,12 @@
         'Compare Ungrounded LLM Hallucination against Grounded Retrieval (RAG).',
         'Toggle between Hallucination and RAG to watch Plato\'s Tether re-attach.',
         'In Recursive Synthetic Loop mode, click "Inject Fresh Real-World Observations"!'
+      ],
+      [
+        'Toggle "Collapse Other-Structure" to compare Deleuze\'s depth prior against Tournier\'s island.',
+        'Compare Sartre\'s "The Look" (Counter-Look!) against Levinas\'s overflowing "Face".',
+        'Lower Power Asymmetry & emit [!Recip] to watch coerced praise become Common Knowledge.',
+        'Switch Interiority ↔ Exteriority and click Agent A to detach across assemblages!'
       ]
     ];
 
@@ -4882,6 +5125,15 @@
           collapse: 'Recursive Loop: toggle Fresh Real-World Observations to prevent Model Collapse!'
         };
         return map[state.aiMode];
+      }
+      if (idx === 12) {
+        const map = {
+          mitsein: 'Frame Prior & Mitsein: click center object to toggle Deleuze\'s Other-Structure.',
+          look: '2nd-Personal Encounter: flip Sartre\'s gaze or compare Levinas\'s Partial Opacity (P < 1).',
+          recognition: 'Hegel Anerkennung: adjust Coercion slider & emit [!Recip] for Common Knowledge.',
+          assemblage: 'Whole vs. Parts: toggle Interiority/Exteriority & click Agent A to detach/re-plug.'
+        };
+        return map[state.otherMode];
       }
       return null;
     }
@@ -5356,7 +5608,7 @@
       } else if (res) {
         const uAudit = res.ungrounded?.audit || { verifiedAnchors: [], unanchoredYears: [], authorYearMismatches: [], unverifiedDoiCount: 0 };
         const gAudit = res.grounded?.audit || { verifiedAnchors: [], invalidAnchors: [], unverifiedDoiCount: 0, outsideCorpusFlagged: false, cleanedDisplayAnswer: '' };
-        const corpusCount = res.corpusSize || 22;
+        const corpusCount = res.corpusSize || 30;
 
         const uWarnings = [];
         if (uAudit.unverifiedDoiCount > 0) uWarnings.push(`${uAudit.unverifiedDoiCount} unverified DOI`);
@@ -7384,6 +7636,235 @@
         appendGroundingCompareWidget(interactiveControls);
       }
 
+      else if (idx === 12) {
+        const modes = [
+          { key: 'mitsein', name: '1. Frame & Shared World', sub: 'Deleuze Other-Structure & Heidegger Mitsein' },
+          { key: 'look', name: '2. Asymmetric Encounter', sub: 'Sartre\'s Look vs. Levinas\'s Face' },
+          { key: 'recognition', name: '3. Recognition Dynamics', sub: 'Hegel Anerkennung vs. Master–Servant' },
+          { key: 'assemblage', name: '4. Whole vs. Parts', sub: 'DeLanda Exteriority vs. Hegelian Totality' }
+        ];
+        modes.forEach(m => {
+          const active = state.otherMode === m.key;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `w-full text-left p-2 rounded-lg border transition ${
+            active ? 'bg-[var(--secondary)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--card-border)] hover:bg-[var(--secondary)]'
+          }`;
+          btn.innerHTML = `
+            <div class="text-xs font-semibold">${m.name}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">${m.sub}</div>
+          `;
+          btn.addEventListener('click', () => {
+            pauseForSandbox();
+            state.otherMode = m.key;
+            renderControls();
+          });
+          interactiveControls.appendChild(btn);
+        });
+
+        if (state.otherMode === 'mitsein') {
+          const tBtn = document.createElement('button');
+          tBtn.type = 'button';
+          tBtn.className = `w-full py-2 px-3 rounded-lg text-xs font-semibold border transition ${
+            state.otherStructureCollapsed
+              ? 'bg-[var(--secondary)] text-[var(--warning)] border-[var(--warning)]'
+              : 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+          }`;
+          tBtn.textContent = state.otherStructureCollapsed
+            ? 'Restore Other-Structure (Exit Tournier\'s Island)'
+            : 'Collapse Other-Structure (Simulate Tournier\'s Island)';
+          tBtn.addEventListener('click', () => {
+            pauseForSandbox();
+            state.otherStructureCollapsed = !state.otherStructureCollapsed;
+            renderControls();
+          });
+          interactiveControls.appendChild(tBtn);
+        } else if (state.otherMode === 'look') {
+          const lensRow = document.createElement('div');
+          lensRow.className = 'grid grid-cols-2 gap-1.5';
+          [
+            { k: 'sartre', label: 'Sartre: The Look' },
+            { k: 'levinas', label: 'Levinas: The Face' }
+          ].forEach(opt => {
+            const on = state.otherEncounterLens === opt.k;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `py-1.5 px-2 rounded-lg text-xs font-semibold border transition ${
+              on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)] hover:bg-[var(--secondary)]'
+            }`;
+            b.textContent = opt.label;
+            b.addEventListener('click', () => {
+              pauseForSandbox();
+              state.otherEncounterLens = opt.k;
+              renderControls();
+            });
+            lensRow.appendChild(b);
+          });
+          interactiveControls.appendChild(lensRow);
+
+          if (state.otherEncounterLens === 'sartre') {
+            const flipBtn = document.createElement('button');
+            flipBtn.type = 'button';
+            flipBtn.className = 'w-full py-1.5 px-3 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold';
+            flipBtn.textContent = state.otherGazeReversed
+              ? 'Gaze Vector: You Objectify Other (Click to Flip)'
+              : 'Gaze Vector: Other Objectifies You (Counter-Look!)';
+            flipBtn.addEventListener('click', () => {
+              pauseForSandbox();
+              state.otherGazeReversed = !state.otherGazeReversed;
+              renderControls();
+            });
+            interactiveControls.appendChild(flipBtn);
+          }
+        } else if (state.otherMode === 'recognition') {
+          const rMet = computeOtherRecognitionMetrics();
+          const box = document.createElement('div');
+          box.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2 text-xs';
+          box.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold">Power Asymmetry / Coercion:</span>
+              <span id="otherCoercionVal" class="font-mono font-bold">${state.otherCoercionPct}%</span>
+            </div>
+            <input id="otherCoercionSlider" aria-label="Power asymmetry and coercion percentage" type="range" min="0" max="100" value="${state.otherCoercionPct}" class="w-full accent-[var(--primary)]" />
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-[var(--muted-foreground)]">Independent Warrant:</span>
+              <span id="otherWarrantVal" class="font-mono font-bold ${rMet.warrantPct >= 65 ? 'text-[var(--success)]' : (rMet.warrantPct >= 35 ? 'text-[var(--warning)]' : 'text-[var(--error)]')}">${rMet.warrantPct}% · ${escapeHtml(rMet.statusLabel)}</span>
+            </div>
+          `;
+          box.querySelector('#otherCoercionSlider').addEventListener('input', (e) => {
+            state.otherCoercionPct = Number(e.target.value);
+            pauseForSandbox();
+            const mNow = computeOtherRecognitionMetrics();
+            const vEl = box.querySelector('#otherCoercionVal');
+            const wEl = box.querySelector('#otherWarrantVal');
+            if (vEl) vEl.textContent = `${state.otherCoercionPct}%`;
+            if (wEl) {
+              wEl.textContent = `${mNow.warrantPct}% · ${mNow.statusLabel}`;
+              wEl.className = `font-mono font-bold ${mNow.warrantPct >= 65 ? 'text-[var(--success)]' : (mNow.warrantPct >= 35 ? 'text-[var(--warning)]' : 'text-[var(--error)]')}`;
+            }
+          });
+          interactiveControls.appendChild(box);
+
+          const sigBtn = document.createElement('button');
+          sigBtn.type = 'button';
+          sigBtn.className = `w-full py-1.5 px-3 rounded-lg text-xs font-semibold border transition ${
+            state.otherMutualSignal
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+              : 'bg-[var(--content)] hover:bg-[var(--secondary)] border-[var(--border)]'
+          }`;
+          sigBtn.textContent = state.otherMutualSignal
+            ? 'Public Mutual Signal [!Recip]: ACTIVE ✓'
+            : 'Emit Uncoerced Mutual Signal [!Recip]';
+          sigBtn.addEventListener('click', () => {
+            pauseForSandbox();
+            state.otherMutualSignal = !state.otherMutualSignal;
+            renderControls();
+          });
+          interactiveControls.appendChild(sigBtn);
+        } else if (state.otherMode === 'assemblage') {
+          const aMet = computeOtherAssemblageMetrics();
+          const topRow = document.createElement('div');
+          topRow.className = 'grid grid-cols-2 gap-1.5';
+          [
+            { k: 'interior', label: 'Hegel: Interiority' },
+            { k: 'exterior', label: 'DeLanda: Exteriority' }
+          ].forEach(opt => {
+            const on = state.otherTopology === opt.k;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `py-1.5 px-2 rounded-lg text-xs font-semibold border transition ${
+              on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)] hover:bg-[var(--secondary)]'
+            }`;
+            b.textContent = opt.label;
+            b.addEventListener('click', () => {
+              pauseForSandbox();
+              state.otherTopology = opt.k;
+              renderControls();
+            });
+            topRow.appendChild(b);
+          });
+          interactiveControls.appendChild(topRow);
+
+          const box = document.createElement('div');
+          box.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2 text-xs';
+          box.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold">Territorialization (Border Rigidity):</span>
+              <span id="otherTerrVal" class="font-mono font-bold">${state.otherTerritorializationPct}%</span>
+            </div>
+            <input id="otherTerrSlider" aria-label="Assemblage territorialization rigidity percentage" type="range" min="0" max="100" value="${state.otherTerritorializationPct}" class="w-full accent-[var(--primary)]" />
+            <div class="grid grid-cols-2 gap-1 text-[11px] font-mono pt-0.5">
+              <span>Autonomy: <strong id="otherAutoVal">${aMet.autonomyPct}%</strong></span>
+              <span>Capacities: <strong id="otherCapVal">${aMet.capacityPct}%</strong></span>
+            </div>
+          `;
+          box.querySelector('#otherTerrSlider').addEventListener('input', (e) => {
+            state.otherTerritorializationPct = Number(e.target.value);
+            pauseForSandbox();
+            const mNow = computeOtherAssemblageMetrics();
+            const tEl = box.querySelector('#otherTerrVal');
+            const auEl = box.querySelector('#otherAutoVal');
+            const caEl = box.querySelector('#otherCapVal');
+            if (tEl) tEl.textContent = `${state.otherTerritorializationPct}%`;
+            if (auEl) auEl.textContent = `${mNow.autonomyPct}%`;
+            if (caEl) caEl.textContent = `${mNow.capacityPct}%`;
+          });
+          interactiveControls.appendChild(box);
+
+          const plugBtn = document.createElement('button');
+          plugBtn.type = 'button';
+          plugBtn.className = 'w-full py-1.5 px-3 rounded-lg bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold';
+          plugBtn.textContent = state.otherTopology === 'exterior'
+            ? (state.otherDetachedAgent ? 'Re-Plug Agent A Into Group 1' : 'Unplug Agent A → Move to Open Seminar')
+            : (state.otherDetachedAgent ? 'Reconnect Part A Inside Totality' : 'Try Detaching Part A From Totality');
+          plugBtn.addEventListener('click', () => {
+            pauseForSandbox();
+            state.otherDetachedAgent = !state.otherDetachedAgent;
+            renderControls();
+          });
+          interactiveControls.appendChild(plugBtn);
+        }
+
+        // Compact Live Epistemological Reconciliation Card
+        const reconMap = {
+          mitsein: {
+            kind: 'Procedural Know-How',
+            level: 'Constitutive Frame Prior',
+            modal: state.otherStructureCollapsed ? 'Possible Worlds Collapsed' : 'Virtual Margins R_b(w)',
+            guard: state.otherStructureCollapsed ? 'Tournier Solipsism' : 'World-Tethered Mitsein'
+          },
+          look: {
+            kind: '2nd-Personal Acquaintance',
+            level: 'Token Encounter Update',
+            modal: state.otherEncounterLens === 'sartre' ? 'K_a(Seen) · ¬C_{a,b}' : 'Partial Opacity (P < 1)',
+            guard: state.otherEncounterLens === 'sartre' ? 'Conflict Equilibrium' : 'Anti-Totalization Humility'
+          },
+          recognition: {
+            kind: 'Discursive + Modal Warrant',
+            level: 'Multi-Agent Equilibrium',
+            modal: computeOtherRecognitionMetrics().modalFormula,
+            guard: computeOtherRecognitionMetrics().isMasterServant ? 'Coerced Safety Failure' : 'Uncoerced Symmetry'
+          },
+          assemblage: {
+            kind: 'Network Social Epistemology',
+            level: 'Flat Multi-Scale Topology',
+            modal: computeOtherAssemblageMetrics().regimeLabel,
+            guard: state.otherTerritorializationPct >= 72 ? 'das Man / Echo Barrier' : 'Open Critical Feedback'
+          }
+        };
+        const rc = reconMap[state.otherMode];
+        const rCard = document.createElement('div');
+        rCard.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--primary)]/45 space-y-1 text-[11px]';
+        rCard.innerHTML = `
+          <div class="font-semibold text-[var(--link)] uppercase tracking-wider text-[10px]">Epistemological Reconciliation Axis</div>
+          <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Knowing:</span><span class="font-semibold text-right">${escapeHtml(rc.kind)}</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Stratum:</span><span class="font-semibold text-right">${escapeHtml(rc.level)}</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">State:</span><span class="font-mono text-right">${escapeHtml(rc.modal)}</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Guard:</span><span class="font-semibold text-right">${escapeHtml(rc.guard)}</span></div>
+        `;
+        interactiveControls.appendChild(rCard);
+      }
+
       syncBeatOrSandboxNarrative();
       if (labPanelEl && prevScrollTop > 0) {
         labPanelEl.scrollTop = prevScrollTop;
@@ -7594,6 +8075,15 @@
         } else {
           state.aiMode = state.aiMode === 'hallucination' ? 'rag' : 'hallucination';
         }
+        renderControls();
+      } else if (state.chapterIndex === 12) {
+        pauseForSandbox();
+        if (state.otherMode === 'mitsein') state.otherStructureCollapsed = !state.otherStructureCollapsed;
+        else if (state.otherMode === 'look') {
+          if (state.otherEncounterLens === 'sartre') state.otherGazeReversed = !state.otherGazeReversed;
+          else state.otherEncounterLens = 'sartre';
+        } else if (state.otherMode === 'recognition') state.otherMutualSignal = !state.otherMutualSignal;
+        else if (state.otherMode === 'assemblage') state.otherDetachedAgent = !state.otherDetachedAgent;
         renderControls();
       }
     });
@@ -11423,10 +11913,516 @@
       );
     }
 
+    // -------------------------------------------------------------------------
+    // SCENE 12 (CH 13): THE OTHER & INTERSUBJECTIVITY (SYNTHESIS LAB)
+    // -------------------------------------------------------------------------
+    function drawScene12(t) {
+      const midY = ch * 0.53;
+
+      if (state.otherMode === 'mitsein') {
+        const collapsed = state.otherStructureCollapsed;
+        const selfX = Math.max(76, cw * 0.16);
+        const objX = cw * 0.50;
+        const marginX = Math.min(cw - 76, cw * 0.84);
+
+        // Self (S) Node
+        registerConceptZone(selfX, midY, 34, 'propositional-knowledge', true);
+        ctx.beginPath();
+        ctx.arc(selfX, midY, 28, 0, Math.PI * 2);
+        ctx.fillStyle = rgbStr(palette.card, 0.96);
+        ctx.fill();
+        ctx.strokeStyle = rgbStr(palette.c1, 0.95);
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+        ctx.font = '700 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = rgbStr(palette.fg, 0.96);
+        ctx.fillText('Self (S)', selfX, midY + 4);
+
+        // Actual Sightline S -> Object
+        ctx.beginPath();
+        ctx.moveTo(selfX + 28, midY);
+        ctx.lineTo(objX - 42, midY);
+        ctx.strokeStyle = rgbStr(palette.c1, 0.86);
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        // Shared Object / Tool (3D Cube when Other-Structure active; flat harsh square when collapsed!)
+        registerConceptZone(objX, midY, 48, collapsed ? 'other-structure' : 'mitsein', false);
+        hitTargets.push({
+          x: objX,
+          y: midY,
+          r: 46,
+          onClick: () => {
+            pauseForSandbox();
+            state.otherStructureCollapsed = !state.otherStructureCollapsed;
+            renderControls();
+          }
+        });
+        if (!collapsed) {
+          // Virtual horizon halo (Possible World depth)
+          ctx.beginPath();
+          ctx.arc(objX, midY, 56 + Math.sin(t * 2.2) * 3, 0, Math.PI * 2);
+          ctx.fillStyle = rgbStr(palette.c4, palette.isLight ? 0.14 : 0.11);
+          ctx.fill();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = rgbStr(palette.c4, 0.65);
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Isometric 3D Cube (rear side implies Other's vantage point!)
+          const s = 26;
+          roundRectPath(objX - s, midY - s, s * 2, s * 2, 4);
+          ctx.fillStyle = rgbStr(palette.card, 0.96);
+          ctx.fill();
+          ctx.strokeStyle = rgbStr(palette.c2, 0.95);
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(objX - s, midY - s);
+          ctx.lineTo(objX - s + 14, midY - s - 12);
+          ctx.lineTo(objX + s + 14, midY - s - 12);
+          ctx.lineTo(objX + s, midY - s);
+          ctx.moveTo(objX + s, midY + s);
+          ctx.lineTo(objX + s + 14, midY + s - 12);
+          ctx.lineTo(objX + s + 14, midY - s - 12);
+          ctx.strokeStyle = rgbStr(palette.c2, 0.72);
+          ctx.stroke();
+
+          ctx.font = '700 10.5px ui-monospace, monospace';
+          ctx.fillStyle = rgbStr(palette.fg, 0.95);
+          ctx.fillText('Shared', objX, midY - 3);
+          ctx.fillText('Tool/Obj', objX, midY + 11);
+
+          // Virtual Observer Node (Deleuze's A Priori Autrui / Possible World R_b)
+          const vPositions = [
+            { x: marginX, y: midY - 48, lbl: 'Virtual Other 1', sub: 'Rear Side R_b(w)' },
+            { x: marginX, y: midY + 48, lbl: 'Mitdasein Tool', sub: 'Shared Know-How' }
+          ];
+          vPositions.forEach((vp, i) => {
+            ctx.beginPath();
+            ctx.setLineDash([4, 3]);
+            ctx.moveTo(vp.x - 28, vp.y);
+            ctx.lineTo(objX + 38, midY + (i === 0 ? -12 : 12));
+            ctx.strokeStyle = rgbStr(i === 0 ? palette.c4 : palette.c2, 0.78);
+            ctx.lineWidth = 1.9;
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            const u = (t * 0.48 + i * 0.5) % 1;
+            const px = (vp.x - 28) + ((objX + 38) - (vp.x - 28)) * u;
+            const py = vp.y + ((midY + (i === 0 ? -12 : 12)) - vp.y) * u;
+            ctx.beginPath();
+            ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = rgbStr(i === 0 ? palette.c4 : palette.c2, 0.95);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(vp.x, vp.y, 22, 0, Math.PI * 2);
+            ctx.fillStyle = rgbStr(palette.card, 0.95);
+            ctx.fill();
+            ctx.strokeStyle = rgbStr(i === 0 ? palette.c4 : palette.c2, 0.9);
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+            ctx.font = '700 10px ui-monospace, monospace';
+            ctx.fillStyle = rgbStr(i === 0 ? palette.c4 : palette.c2, 0.98);
+            ctx.fillText(i === 0 ? 'R_b' : 'With', vp.x, vp.y + 3);
+            ctx.font = '600 10.5px system-ui, sans-serif';
+            ctx.fillStyle = rgbStr(palette.fg, 0.92);
+            ctx.fillText(vp.lbl, vp.x, vp.y + 35, 118);
+            ctx.font = '400 10px system-ui, sans-serif';
+            ctx.fillStyle = rgbStr(palette.muted, 0.92);
+            ctx.fillText(vp.sub, vp.x, vp.y + 47, 118);
+          });
+          registerConceptZone(marginX, midY - 48, 28, 'other-structure', true);
+          registerConceptZone(marginX, midY + 48, 28, 'mitsein', true);
+        } else {
+          // Tournier's Island: Flat, harsh depthless object without possible-world margin
+          roundRectPath(objX - 30, midY - 30, 60, 60, 0);
+          ctx.fillStyle = rgbStr(palette.warning, 0.22);
+          ctx.fill();
+          ctx.strokeStyle = rgbStr(palette.warning, 0.95);
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+          ctx.font = '700 10.5px ui-monospace, monospace';
+          ctx.fillStyle = rgbStr(palette.fg, 0.96);
+          ctx.fillText('FLAT', objX, midY - 2);
+          ctx.fillText('NO REAR', objX, midY + 12);
+
+          ctx.font = '600 11px system-ui, sans-serif';
+          ctx.fillStyle = rgbStr(palette.warning, 0.96);
+          ctx.fillText('No Possible-World Horizon', marginX - 18, midY - 6, 152);
+          ctx.font = '400 10.5px system-ui, sans-serif';
+          ctx.fillStyle = rgbStr(palette.muted, 0.92);
+          ctx.fillText('(Pure Raw Present)', marginX - 18, midY + 11, 140);
+        }
+
+        drawBadge(
+          cw * 0.5,
+          22,
+          collapsed
+            ? 'Tournier\'s Island: Other-Structure Collapsed — Depth & Possibility Vanish!'
+            : 'Deleuze (Other-Structure Prior) + Heidegger (Shared Mitsein Know-How)',
+          collapsed ? palette.warning : palette.c4,
+          0.2,
+          collapsed ? 'other-structure' : 'mitsein'
+        );
+        drawBadge(
+          cw * 0.5,
+          ch - 20,
+          'Click center object or button to toggle Deleuze\'s a priori Other-Structure',
+          palette.primary,
+          0.16,
+          'other-structure'
+        );
+        return;
+      }
+
+      if (state.otherMode === 'look') {
+        const isSartre = state.otherEncounterLens === 'sartre';
+        const rev = isSartre && state.otherGazeReversed;
+        const leftX = Math.max(92, cw * 0.24);
+        const rightX = Math.min(cw - 92, cw * 0.76);
+
+        if (isSartre) {
+          // Gaze Cone from observer to objectified subject
+          const srcX = rev ? leftX : rightX;
+          const dstX = rev ? rightX : leftX;
+          const dir = dstX > srcX ? 1 : -1;
+          ctx.beginPath();
+          ctx.moveTo(srcX + dir * 28, midY);
+          ctx.lineTo(dstX - dir * 32, midY - 50);
+          ctx.lineTo(dstX - dir * 32, midY + 50);
+          ctx.closePath();
+          ctx.fillStyle = rgbStr(palette.error, palette.isLight ? 0.16 : 0.18);
+          ctx.fill();
+          ctx.strokeStyle = rgbStr(palette.error, 0.65);
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          // Pulse moving down gaze cone
+          const u = (t * 0.72) % 1;
+          const px = (srcX + dir * 28) + ((dstX - dir * 32) - (srcX + dir * 28)) * u;
+          ctx.beginPath();
+          ctx.arc(px, midY, 4.2, 0, Math.PI * 2);
+          ctx.fillStyle = rgbStr(palette.error, 0.96);
+          ctx.fill();
+
+          // Left: Self
+          const selfFixed = !rev;
+          ctx.beginPath();
+          ctx.arc(leftX, midY, 31, 0, Math.PI * 2);
+          ctx.fillStyle = rgbStr(palette.card, 0.97);
+          ctx.fill();
+          ctx.strokeStyle = rgbStr(selfFixed ? palette.error : palette.c1, 0.95);
+          ctx.lineWidth = selfFixed ? 3 : 2.3;
+          ctx.stroke();
+          ctx.textAlign = 'center';
+          ctx.font = '700 12px system-ui, sans-serif';
+          ctx.fillStyle = rgbStr(palette.fg, 0.96);
+          ctx.fillText('Self', leftX, midY - 3);
+          ctx.font = '600 10px ui-monospace, monospace';
+          ctx.fillStyle = rgbStr(selfFixed ? palette.error : palette.c1, 0.96);
+          ctx.fillText(selfFixed ? 'Objectified' : 'Subject', leftX, midY + 12);
+          drawBadge(leftX, midY + 52, selfFixed ? 'Being-for-Others' : 'Pour-Soi (Free)', selfFixed ? palette.error : palette.c1, 0.16, 'the-look');
+
+          // Right: Other
+          const otherFixed = rev;
+          ctx.beginPath();
+          ctx.arc(rightX, midY, 31, 0, Math.PI * 2);
+          ctx.fillStyle = rgbStr(palette.card, 0.97);
+          ctx.fill();
+          ctx.strokeStyle = rgbStr(otherFixed ? palette.error : palette.warning, 0.95);
+          ctx.lineWidth = otherFixed ? 3 : 2.3;
+          ctx.stroke();
+          ctx.font = '700 12px system-ui, sans-serif';
+          ctx.fillStyle = rgbStr(palette.fg, 0.96);
+          ctx.fillText('Other', rightX, midY - 3);
+          ctx.font = '600 10px ui-monospace, monospace';
+          ctx.fillStyle = rgbStr(otherFixed ? palette.error : palette.warning, 0.96);
+          ctx.fillText(otherFixed ? 'Objectified' : 'The Look', rightX, midY + 12);
+          drawBadge(rightX, midY + 52, otherFixed ? 'Transcended' : 'Drain Hole', otherFixed ? palette.error : palette.warning, 0.16, 'the-look');
+
+          // Center Modal Label
+          drawBadge(cw * 0.5, midY - 58, rev ? 'Counter-Gaze: K_b(Seen_a) · ¬C_{a,b}' : 'Keyhole Shock: K_a(Seen_b) · ¬C_{a,b}', palette.error, 0.18, 'second-person-epistemology');
+          drawBadge(cw * 0.5, 22, 'Sartre: Non-Inferential Shame & Asymmetric Objectifying Conflict', palette.error, 0.2, 'the-look');
+          drawBadge(cw * 0.5, ch - 20, 'Click stage or "Counter-Look!" to observe the unstable Subject ↔ Object oscillation', palette.primary, 0.15, 'the-look');
+        } else {
+          // Levinas: The Face overflows conceptual bounding box (Anti-Totalization + Partial Opacity!)
+          ctx.beginPath();
+          ctx.arc(leftX, midY, 30, 0, Math.PI * 2);
+          ctx.fillStyle = rgbStr(palette.card, 0.96);
+          ctx.fill();
+          ctx.strokeStyle = rgbStr(palette.c1, 0.92);
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+          ctx.textAlign = 'center';
+          ctx.font = '700 12px system-ui, sans-serif';
+          ctx.fillStyle = rgbStr(palette.fg, 0.96);
+          ctx.fillText('Self (I)', leftX, midY + 4);
+
+          // Expanding luminous Alterity rings around Other's Face overflowing a dashed "Label" box
+          for (let rIdx = 0; rIdx < 3; rIdx++) {
+            const rad = 46 + rIdx * 16 + Math.sin(t * 2.2 + rIdx) * 3;
+            ctx.beginPath();
+            ctx.arc(rightX, midY, rad, 0, Math.PI * 2);
+            ctx.strokeStyle = rgbStr(palette.c4, 0.55 - rIdx * 0.15);
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+          }
+          // Dashed attempted Totalizing Box (too small!)
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = rgbStr(palette.warning, 0.88);
+          ctx.lineWidth = 1.8;
+          ctx.strokeRect(rightX - 38, midY - 38, 76, 76);
+          ctx.setLineDash([]);
+          ctx.font = '600 9.5px ui-monospace, monospace';
+          ctx.fillStyle = rgbStr(palette.warning, 0.98);
+          ctx.fillText('Concept Box (Overflows!)', rightX, midY - 46, 150);
+
+          ctx.beginPath();
+          ctx.arc(rightX, midY, 31, 0, Math.PI * 2);
+          ctx.fillStyle = rgbStr(palette.card, 0.97);
+          ctx.fill();
+          ctx.strokeStyle = rgbStr(palette.c4, 0.95);
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+          ctx.font = '700 12px system-ui, sans-serif';
+          ctx.fillStyle = rgbStr(palette.fg, 0.96);
+          ctx.fillText('The Face', rightX, midY - 3);
+          ctx.font = '600 10px ui-monospace, monospace';
+          ctx.fillStyle = rgbStr(palette.c4, 0.96);
+          ctx.fillText('P < 1 Open', rightX, midY + 12);
+
+          // Ethical Summons Arrow (Right -> Left)
+          ctx.beginPath();
+          ctx.moveTo(rightX - 42, midY);
+          ctx.lineTo(leftX + 34, midY);
+          ctx.strokeStyle = rgbStr(palette.c2, 0.85);
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+          const u = (t * 0.58) % 1;
+          ctx.beginPath();
+          ctx.arc((rightX - 42) + ((leftX + 34) - (rightX - 42)) * u, midY, 4, 0, Math.PI * 2);
+          ctx.fillStyle = rgbStr(palette.c2, 0.98);
+          ctx.fill();
+          drawBadge(cw * 0.5, midY - 22, '2nd-Personal Summons', palette.c2, 0.16, 'second-person-epistemology');
+          drawBadge(cw * 0.5, 22, 'Levinas: The Face Exceeds Totalization — Fallibilist Partial Opacity (P < 1)', palette.c4, 0.2, 'face-alterity');
+          drawBadge(cw * 0.5, ch - 20, 'Respectful fallible knowing tracks testimony without assigning dogmatic P = 1 stereotypes', palette.c2, 0.16, 'partial-opacity');
+        }
+        return;
+      }
+
+      if (state.otherMode === 'recognition') {
+        const rMet = computeOtherRecognitionMetrics();
+        const leftX = Math.max(88, cw * 0.22);
+        const rightX = Math.min(cw - 88, cw * 0.78);
+        const centerX = cw * 0.5;
+        const leftLabel = rMet.isMasterServant ? 'Master' : 'Agent A';
+        const rightLabel = rMet.isMasterServant ? 'Servant' : 'Agent B';
+        const topCol = rMet.isMasterServant ? palette.error : (rMet.isCommonKnowledge ? palette.c2 : palette.warning);
+
+        // Bidirectional Recognition Links
+        ctx.beginPath();
+        ctx.moveTo(leftX + 34, midY - 12);
+        ctx.lineTo(rightX - 34, midY - 12);
+        ctx.strokeStyle = rgbStr(rMet.isMasterServant ? palette.error : palette.primary, 0.85);
+        ctx.lineWidth = rMet.isMasterServant ? 3 : 2.2;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(rightX - 34, midY + 12);
+        ctx.lineTo(leftX + 34, midY + 12);
+        ctx.strokeStyle = rgbStr(topCol, rMet.isMasterServant ? 0.55 : 0.9);
+        ctx.lineWidth = 2.2;
+        if (rMet.isMasterServant) ctx.setLineDash([4, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Animated pulses along top & bottom channels
+        const u1 = (t * 0.65) % 1;
+        const px1 = (leftX + 34) + ((rightX - 34) - (leftX + 34)) * u1;
+        ctx.beginPath();
+        ctx.arc(px1, midY - 12, 4, 0, Math.PI * 2);
+        ctx.fillStyle = rgbStr(rMet.isMasterServant ? palette.error : palette.primary, 0.98);
+        ctx.fill();
+
+        const u2 = (t * 0.65 + 0.5) % 1;
+        const px2 = (rightX - 34) + ((leftX + 34) - (rightX - 34)) * u2;
+        ctx.beginPath();
+        ctx.arc(px2, midY + 12, 4, 0, Math.PI * 2);
+        ctx.fillStyle = rgbStr(topCol, 0.98);
+        ctx.fill();
+
+        ctx.textAlign = 'center';
+        ctx.font = '600 10.5px ui-monospace, monospace';
+        ctx.fillStyle = rgbStr(rMet.isMasterServant ? palette.error : palette.primary, 0.96);
+        ctx.fillText(rMet.isMasterServant ? 'Coercion Force →' : 'Uncoerced Respect →', centerX, midY - 22);
+        ctx.fillStyle = rgbStr(topCol, 0.96);
+        ctx.fillText(rMet.isMasterServant ? '← Forced Praise (Unsafe!)' : (rMet.isCommonKnowledge ? '← Symmetric [!Recip]' : '← Tentative Respect'), centerX, midY + 30);
+
+        // Agent Circles
+        [
+          { x: leftX, lbl: leftLabel, sub: rMet.isMasterServant ? 'Hollow Warrant' : 'Autonomous', col: palette.c1 },
+          { x: rightX, lbl: rightLabel, sub: rMet.isMasterServant ? 'Coerced' : 'Autonomous', col: topCol }
+        ].forEach(n => {
+          ctx.beginPath();
+          ctx.arc(n.x, midY, 32, 0, Math.PI * 2);
+          ctx.fillStyle = rgbStr(palette.card, 0.97);
+          ctx.fill();
+          ctx.strokeStyle = rgbStr(n.col, 0.95);
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+          ctx.font = '700 12px system-ui, sans-serif';
+          ctx.fillStyle = rgbStr(palette.fg, 0.96);
+          ctx.fillText(n.lbl, n.x, midY - 3);
+          ctx.font = '600 10px ui-monospace, monospace';
+          ctx.fillStyle = rgbStr(n.col, 0.96);
+          ctx.fillText(n.sub, n.x, midY + 12, 60);
+        });
+
+        // Warrant Gauge Pill at Center-Bottom
+        const gW = Math.min(264, cw * 0.48);
+        const gY = midY + 64;
+        roundRectPath(centerX - gW / 2, gY - 13, gW, 26, 8);
+        ctx.fillStyle = rgbStr(palette.card, 0.96);
+        ctx.fill();
+        ctx.strokeStyle = rgbStr(topCol, 0.9);
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.font = '700 11px ui-monospace, monospace';
+        ctx.fillStyle = rgbStr(topCol, 0.98);
+        ctx.fillText(`Recognition Warrant: ${rMet.warrantPct}% (${rMet.isCommonKnowledge ? 'C_{a,b} ✓' : 'No C_{a,b}'})`, centerX, gY + 4, gW - 14);
+
+        drawBadge(cw * 0.5, 22, `Hegel Anerkennung: ${rMet.statusLabel}`, topCol, 0.2, 'recognition');
+        drawBadge(cw * 0.5, ch - 20, 'Click stage or toggle [!Recip] + lower Coercion to achieve Common Knowledge C_{a,b}', palette.primary, 0.15, 'common-knowledge');
+        return;
+      }
+
+      // 4. ASSEMBLAGE MODE: Hegel Interiority vs. DeLanda Exteriority & Territorialization
+      const aMet = computeOtherAssemblageMetrics();
+      const isExt = state.otherTopology === 'exterior';
+      const g1X = cw * 0.29;
+      const g2X = cw * 0.72;
+      const boxW = Math.min(198, cw * 0.35);
+      const boxH = 148;
+      const borderWidth = 1.5 + (aMet.terr / 100) * 5.5;
+      const wallCol = aMet.isOverTerr ? palette.warning : (isExt ? palette.c2 : palette.c4);
+
+      // Group 1 Membrane (rigid solid ring in Interiority / over-territorialized; dashed porous in Open Exteriority)
+      roundRectPath(g1X - boxW / 2, midY - boxH / 2, boxW, boxH, isExt ? 18 : 68);
+      ctx.fillStyle = rgbStr(wallCol, palette.isLight ? 0.12 : 0.09);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(wallCol, 0.88);
+      ctx.lineWidth = borderWidth;
+      if (isExt && !aMet.isOverTerr) ctx.setLineDash([7, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.textAlign = 'center';
+      ctx.font = '700 11px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(wallCol, 0.98);
+      ctx.fillText(aMet.isOverTerr ? 'Group 1 (das Man Wall!)' : (isExt ? 'Assemblage 1 (Local Clique)' : 'Hegelian Totality'), g1X, midY - boxH / 2 - 10, boxW);
+
+      // Group 2 (Open Seminar Assemblage)
+      roundRectPath(g2X - boxW / 2, midY - boxH / 2, boxW, boxH, 18);
+      ctx.fillStyle = rgbStr(palette.c1, palette.isLight ? 0.1 : 0.08);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(palette.c1, 0.72);
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([6, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.font = '700 11px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.c1, 0.98);
+      ctx.fillText('Assemblage 2 (Open Seminar)', g2X, midY - boxH / 2 - 10, boxW);
+
+      // Nodes inside Group 1 and Group 2
+      const g1Nodes = [
+        { x: g1X - 36, y: midY - 26, lbl: 'B' },
+        { x: g1X - 36, y: midY + 30, lbl: 'C' },
+        { x: state.otherDetachedAgent ? (isExt ? g2X - 42 : cw * 0.50) : g1X + 40, y: midY + 2, lbl: 'A', isA: true }
+      ];
+      const g2Nodes = [
+        { x: g2X + 32, y: midY - 26, lbl: 'D' },
+        { x: g2X + 32, y: midY + 30, lbl: 'E' }
+      ];
+
+      // Edges inside Group 1 & across assemblages when Agent A plugs into Group 2!
+      ctx.strokeStyle = rgbStr(isExt ? palette.c2 : palette.c4, 0.7);
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(g1Nodes[0].x, g1Nodes[0].y);
+      ctx.lineTo(g1Nodes[1].x, g1Nodes[1].y);
+      if (!state.otherDetachedAgent || !isExt) {
+        if (state.otherDetachedAgent && !isExt) ctx.setLineDash([3, 4]);
+        ctx.moveTo(g1Nodes[0].x, g1Nodes[0].y);
+        ctx.lineTo(g1Nodes[2].x, g1Nodes[2].y);
+        ctx.moveTo(g1Nodes[1].x, g1Nodes[1].y);
+        ctx.lineTo(g1Nodes[2].x, g1Nodes[2].y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Group 2 edges
+      ctx.strokeStyle = rgbStr(palette.c1, 0.72);
+      ctx.beginPath();
+      ctx.moveTo(g2Nodes[0].x, g2Nodes[0].y);
+      ctx.lineTo(g2Nodes[1].x, g2Nodes[1].y);
+      if (state.otherDetachedAgent && isExt) {
+        ctx.moveTo(g1Nodes[2].x, g1Nodes[2].y);
+        ctx.lineTo(g2Nodes[0].x, g2Nodes[0].y);
+        ctx.moveTo(g1Nodes[2].x, g1Nodes[2].y);
+        ctx.lineTo(g2Nodes[1].x, g2Nodes[1].y);
+      }
+      ctx.stroke();
+
+      // Render Nodes
+      [...g1Nodes, ...g2Nodes].forEach(n => {
+        const dimmedInterior = n.isA && state.otherDetachedAgent && !isExt;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.isA ? 21 : 17, 0, Math.PI * 2);
+        ctx.fillStyle = rgbStr(palette.card, 0.97);
+        ctx.fill();
+        ctx.strokeStyle = rgbStr(dimmedInterior ? palette.error : (n.isA ? palette.primary : (g2Nodes.includes(n) ? palette.c1 : wallCol)), 0.95);
+        ctx.lineWidth = n.isA ? 2.6 : 2;
+        if (dimmedInterior) ctx.setLineDash([3, 3]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = '700 11px ui-monospace, monospace';
+        ctx.fillStyle = rgbStr(palette.fg, dimmedInterior ? 0.52 : 0.96);
+        ctx.fillText(dimmedInterior ? 'A!' : n.lbl, n.x, n.y + 4);
+      });
+
+      hitTargets.push({
+        x: g1Nodes[2].x,
+        y: g1Nodes[2].y,
+        r: 26,
+        onClick: () => {
+          pauseForSandbox();
+          state.otherDetachedAgent = !state.otherDetachedAgent;
+          renderControls();
+        }
+      });
+
+      drawBadge(cw * 0.5, 22, `${aMet.regimeLabel} · Autonomy ${aMet.autonomyPct}% · Capacities ${aMet.capacityPct}%`, wallCol, 0.2, 'relations-exteriority');
+      drawBadge(
+        cw * 0.5,
+        ch - 20,
+        isExt
+          ? 'Click Agent A to unplug & re-plug across assemblages with intrinsic identity intact!'
+          : 'Interiority: detaching Part A damages both Part A and the closed Totality!',
+        palette.primary,
+        0.15,
+        'relations-exteriority'
+      );
+    }
+
     // Main Animation Loop
     let lastTs = performance.now();
     function frame(now) {
-      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      const dt = Math.max(0, Math.min(0.05, (now - lastTs) / 1000));
       lastTs = now;
       const reducedMotion = Boolean(prefersReducedMotionQuery && prefersReducedMotionQuery.matches);
       if (!reducedMotion) {
@@ -11472,6 +12468,7 @@
         else if (state.chapterIndex === 9) drawScene10(state.time);
         else if (state.chapterIndex === 10) drawScene9(state.time);
         else if (state.chapterIndex === 11) drawScene11(state.time);
+        else if (state.chapterIndex === 12) drawScene12(state.time);
 
         // Evaluate Interactive Hit Targets & Hover Zones (Dynamic Cursor + Outer Hover Halo + '?' Pin)
         if (lastMouseCanvas.inside) {
@@ -11756,6 +12753,28 @@
         ],
         answer: 0,
         explain: 'Without external grounding (retrieval, sensors, or formal verification), fluent statistical continuation can detach from truth (Symbol Grounding & AI Hallucination), and synthetic-only feedback loops progressively lose contact with empirical reality.'
+      },
+      {
+        q: '15. How do modern epistemological distinctions reconcile Deleuze\'s a priori Other-structure, Sartre\'s sudden "Look," and Hegel\'s reciprocal recognition (Anerkennung)?',
+        options: [
+          'They are mathematically identical claims expressed in different languages',
+          'They operate on distinct epistemic strata: Deleuze models the constitutive perceptual frame prior, Sartre models an asymmetric token encounter (K_a(Seen) without Common Knowledge), and Hegel models the uncoerced Common Knowledge equilibrium C_{a,b}(Free_a ∧ Free_b)',
+          'All three reduce to Mill\'s n = 1 analogical inference from bodily movements',
+          'Modern epistemology proves that only Master-Servant coercion generates reliable warrant'
+        ],
+        answer: 1,
+        explain: 'Separating frame priors (Deleuze), non-inferential second-personal token encounters (Sartre/Levinas), and symmetric Common Knowledge equilibria (Hegel) dissolves the apparent contradiction between them.'
+      },
+      {
+        q: '16. How does distinguishing "intrinsic agent properties" from "emergent relational capacities" reconcile Manuel DeLanda\'s relations of exteriority with Hegel\'s relational account of recognition?',
+        options: [
+          'Agents are ontologically dissolved inside a single social organism and cannot exit oppressive groups',
+          'Relational social statuses are an illusion with zero real causal power',
+          'Agents stay autonomous and detachable across assemblages (DeLanda\'s exteriority), while discursive authority and epistemic standing emerge only as relational capacities inside networks of recognition (Hegel)',
+          'Over-territorializing an assemblage maximizes both autonomy and truth convergence'
+        ],
+        answer: 2,
+        explain: 'An agent can unplug from an oppressive assemblage with intrinsic cognitive autonomy intact (DeLanda), yet exercising peer authority requires symmetric recognition within an open inquiry network (Hegel/Longino/Fricker).'
       }
     ];
 
@@ -11772,7 +12791,8 @@
       { conceptId: 'falsificationism', term: 'Falsificationism & Paradigm Shifts', def: 'Popper demarcated science by risky falsifiable predictions; Kuhn showed accumulating anomalies trigger revolutionary paradigm shifts.' },
       { conceptId: 'epistemic-logic', term: 'Formal Epistemic Logic (Kₐp)', def: 'Models knowledge across Kripke possible worlds: Kₐp holds iff p is true in every world compatible with agent a\'s information.' },
       { conceptId: 'social-epistemology', term: 'Social Epistemology & Testimony', def: 'Studies how communities generate knowledge via testimony and peer checks — and how echo chambers or epistemic injustice distort it.' },
-      { conceptId: 'algorithmic-epistemology', term: 'AI & Algorithmic Epistemology', def: 'Analyzes black-box epistemic opacity, process reliabilism, symbol grounding, LLM hallucination, and recursive model collapse.' }
+      { conceptId: 'algorithmic-epistemology', term: 'AI & Algorithmic Epistemology', def: 'Analyzes black-box epistemic opacity, process reliabilism, symbol grounding, LLM hallucination, and recursive model collapse.' },
+      { conceptId: 'other-structure', term: 'The Other & Intersubjectivity', def: 'Reconciles Sartre, Heidegger, Hegel, Levinas, Deleuze, and DeLanda via perceptual priors, know-how, 2nd-person address, Common Knowledge, partial opacity, and exteriority.' }
     ];
 
     const bridgePracticeMeta = [
@@ -11812,7 +12832,9 @@
       { reviewCh: 8, reviewBeat: 1, nudge: 'If an excuse bends a claim to fit EVERY conceivable outcome, what happens to its empirical risk and predictive power?' },
       { reviewCh: 10, reviewBeat: 2, nudge: 'Focus on pre-emptive distrust: why does mere exposure fix an accidental bubble yet bounce off an echo chamber?' },
       { reviewCh: 9, reviewBeat: 3, nudge: 'Both Alice and Bob know p at w₁ — check whether Alice knows at w₃ that Bob knows p (since w₃ ~_b w₄(¬p))!' },
-      { reviewCh: 11, reviewBeat: 3, nudge: 'Think about next-token syntax without world grounding and what happens when synthetic outputs train future models recursively.' }
+      { reviewCh: 11, reviewBeat: 3, nudge: 'Think about next-token syntax without world grounding and what happens when synthetic outputs train future models recursively.' },
+      { reviewCh: 12, reviewBeat: 2, nudge: 'Distinguish frame priors (Deleuze), asymmetric second-personal exposure (Sartre), and symmetric Common Knowledge C_{a,b} (Hegel).' },
+      { reviewCh: 12, reviewBeat: 3, nudge: 'Separate detachable intrinsic autonomy (DeLanda\'s exteriority) from relational epistemic capacities that require recognition networks (Hegel).' }
     ];
 
     function renderQuizAndGlossary() {
@@ -12306,7 +13328,7 @@
         { key: 'all', label: `All (${quizData.length})`, match: () => true },
         { key: 'classical', label: 'Arc I · Classical (1–5)', match: (i) => i <= 4 },
         { key: 'foundations', label: 'Arc II · Foundations (6–9)', match: (i) => i >= 5 && i <= 8 },
-        { key: 'science-ai', label: 'Arc III–IV · Science, Logic & AI (10–14)', match: (i) => i >= 9 },
+        { key: 'science-ai', label: 'Arc III–IV · Science, Logic, AI & Other (10–16)', match: (i) => i >= 9 },
         { key: 'todo', label: `To Do / Retry (${todoIndices.length})`, match: (i) => state.quizAnswers[i] !== quizData[i].answer }
       ];
       const activeSpec = filterSpecs.find(f => f.key === state.quizFilter) || filterSpecs[0];
@@ -12489,8 +13511,8 @@
         const doneMsg = document.createElement('div');
         doneMsg.className = 'p-4 rounded-xl bg-[var(--content)] border border-[var(--success)]/60 text-xs text-center space-y-2';
         doneMsg.innerHTML = `
-          <div class="font-semibold text-[var(--success)]">All 14 Scenario Diagnostic Questions Solved ✓</div>
-          <button type="button" id="showAllSolvedQuizBtn" class="px-3 py-1 rounded-lg bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] font-medium transition">Show All 14 Questions</button>
+          <div class="font-semibold text-[var(--success)]">All ${quizData.length} Scenario Diagnostic Questions Solved ✓</div>
+          <button type="button" id="showAllSolvedQuizBtn" class="px-3 py-1 rounded-lg bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] font-medium transition">Show All ${quizData.length} Questions</button>
         `;
         doneMsg.querySelector('#showAllSolvedQuizBtn').addEventListener('click', () => {
           state.quizFilter = 'all';
