@@ -1,7 +1,7 @@
 {
   "name": "epistemology-tutorial",
   "version": "1.0.0",
-  "description": "Epistemology: How Do We Know What We Know? — Interactive 14-module philosophy lab with HTML5 Canvas simulations, formal Kripke & Bayesian engines, and grounded Socratic AI labs.",
+  "description": "Epistemology: How Do We Know What We Know? — Interactive 15-module philosophy lab with HTML5 Canvas simulations, formal Kripke & Bayesian engines, and grounded Socratic AI labs.",
   "type": "module",
   "main": "server.mjs",
   "scripts": {

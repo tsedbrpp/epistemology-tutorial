@@ -145,7 +145,7 @@
             Interactive Philosophy Lab
           </span>
           <span id="headerProgressText" class="text-xs text-[var(--muted-foreground)] font-mono tabular-nums">
-            Visited 1 / 14 &middot; Completed 0 / 14
+            Visited 1 / 15 &middot; Completed 0 / 15
           </span>
         </div>
         <h1 class="text-lg md:text-xl font-bold tracking-tight mt-0.5 truncate">
@@ -207,10 +207,10 @@
       <div class="flex flex-wrap items-center gap-2">
         <span class="font-semibold text-[var(--foreground)]">Learning Track:</span>
         <button id="selectFullTrackBtn" type="button" class="px-2.5 py-1 rounded-md font-medium border transition">
-          Full 14-Module Seminar
+          Full 15-Module Seminar
         </button>
         <button id="selectCoreTrackBtn" type="button" class="px-2.5 py-1 rounded-md font-medium border transition">
-          15-Minute Core Track (Ch 1 &rarr; 2 &rarr; 3 &rarr; 4 &rarr; 8 &rarr; 14)
+          15-Minute Core Track (Ch 1 &rarr; 2 &rarr; 3 &rarr; 4 &rarr; 8 &rarr; 15)
         </button>
       </div>
       <div class="flex items-center gap-3 text-[var(--muted-foreground)]">
@@ -227,12 +227,12 @@
 
     <!-- Mobile Collapsible Chapter Drawer Toggle (< 640px) + 2-Row Desktop Arc Pods -->
     <button id="mobileNavToggleBtn" type="button" aria-expanded="false" aria-controls="chapterNav" class="sm:hidden w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)]">
-      <span id="mobileNavCurrentLabel" class="truncate">Module 1 / 14: What Is Knowledge?</span>
+      <span id="mobileNavCurrentLabel" class="truncate">Module 1 / 15: What Is Knowledge?</span>
       <span id="mobileNavChevron" class="font-mono text-[11px] text-[var(--link)] shrink-0">Chapters &#9662;</span>
     </button>
     <nav id="chapterNav" class="hidden sm:flex flex-wrap items-center gap-1" aria-label="Tutorial Chapters"></nav>
 
-    <!-- Main Animated Stage (Chapters 1 - 13) -->
+    <!-- Main Animated Stage (Chapters 1 - 14) -->
     <main id="stageView" class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
 
       <!-- Left 8 Cols (or 9 Cols in Wide Stage): Animated Canvas + Playback Controls + Narrated Caption -->
@@ -408,15 +408,15 @@
       </aside>
     </main>
 
-    <!-- Chapter 14: Mastery Quiz, Footbridge Case Lab & Study Cards View -->
+    <!-- Chapter 15: Mastery Quiz, Footbridge Case Lab & Study Cards View -->
     <section id="quizView" class="hidden space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
         <div class="flex items-center gap-2">
-          <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">CH 14</span>
+          <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">CH 15</span>
           <span class="text-sm font-semibold">Mastery Lab: Footbridge Case Practice, Quiz &amp; Study Reference</span>
         </div>
         <button id="quizBackToPrevChapterBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 border border-[var(--border)] transition">
-          &#8592; Prev Chapter (13. The Other)
+          &#8592; Prev Chapter (14. Stakes &amp; Pramāṇa)
         </button>
       </div>
       <!-- Interactive 4-Case Footbridge Practice Lab -->
@@ -424,12 +424,12 @@
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
           <div>
             <span class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Guided Case Diagnostic</span>
-            <h2 class="text-lg font-bold mt-0.5">Practice Applying the Distinctions: Five Footbridge Cases (A–E)</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">For each scenario, ask: What is the target belief? Is it justified? Is it true? And what explains the match, mismatch, or intersubjective relation?</p>
+            <h2 class="text-lg font-bold mt-0.5">Practice Applying the Distinctions: Six Footbridge Cases (A–F)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">For each scenario, ask: What is the target belief? Is it justified? Is it true? And how do luck, stakes, or intersubjective recognition shift the verdict?</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <span id="bridgeScoreBadge" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">
-              Cases Solved: 0 / 5
+              Cases Solved: 0 / 6
             </span>
             <button id="generateAiCaseBtn" type="button" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
               + Generate AI Transfer Case &#10022;
@@ -453,7 +453,7 @@
             </div>
             <div class="flex items-center gap-2">
               <span id="quizScoreBadge" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">
-                Score: 0 / 16
+                Score: 0 / 18
               </span>
               <button id="resetQuizBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
                 Reset Quiz
@@ -1503,6 +1503,102 @@
         chapter: 12, beat: 1,
         related: ['face-alterity', 'fallibilism', 'epistemic-safety', 'epistemic-opacity'],
         aliases: ['Partial Epistemic Opacity', 'partial opacity', 'epistemic humility']
+      },
+      'meno-value': {
+        title: 'Meno Problem (Epistemic Value)',
+        category: 'Value & Virtue Epistemology',
+        etymology: 'Plato, Meno (97a–98b): Road to Larissa',
+        short: 'Why is knowledge more valuable than mere true belief if both guide action to the exact same destination?',
+        definition: 'In Plato\'s Meno, Socrates notes that a lucky true belief about the road to Larissa gets you there just as well as knowing the road — raising the Value Problem: what extra value does knowledge add over mere true belief? Plato answers with stability (tethering), while Virtue Epistemology explains that knowledge is a creditable achievement (aptness) whose success belongs to your competence.',
+        example: 'Two hikers both take the right trail fork — one by consulting a reliable map, one by coin flip. Why value the first more?',
+        thinkers: 'Plato, Linda Zagzebski, Ernest Sosa, Duncan Pritchard',
+        chapter: 13, beat: 0,
+        related: ['swamping-problem', 'platos-tether', 'virtue-epistemology', 'aptness'],
+        aliases: ['Meno Problem', 'Epistemic Value', 'Value Problem']
+      },
+      'swamping-problem': {
+        title: 'The Swamping Problem',
+        category: 'Value & Virtue Epistemology',
+        etymology: 'Linda Zagzebski (1996, 2003): Reliable Espresso Machine analogy',
+        short: 'If truth is the only final value, then reliable production "swamps" away — adding zero value to an already good cup.',
+        definition: 'Zagzebski compares true belief to a delicious cup of espresso: once the espresso is already great, knowing it came from a reliable machine adds no extra flavor value (its instrumental value is "swamped"). That challenges simple Process Reliabilism to explain why reliable true belief beats mere true belief — pushing epistemology toward Virtue Epistemology (creditable achievement) or Knowledge-First value.',
+        example: 'An espresso made by a flaky broken machine that accidentally pulls a perfect shot tastes identical to one from a calibrated café machine.',
+        thinkers: 'Linda Zagzebski, Jonathan Kvanvig, Ernest Sosa, Alvin Goldman',
+        chapter: 13, beat: 0,
+        related: ['meno-value', 'reliabilism', 'virtue-epistemology', 'knowledge-first'],
+        aliases: ['Swamping Problem', 'swamping problem', 'espresso analogy']
+      },
+      'contextualism': {
+        title: 'Epistemic Contextualism',
+        category: 'Contemporary Epistemology',
+        etymology: 'Keith DeRose (1992, 1995) · David Lewis (1996) · Bank Cases',
+        short: 'The semantic truth-conditions of the word "knows" shift up or down with the speaker\'s conversational stakes.',
+        definition: 'DeRose\'s Bank Cases compare Friday afternoon (low stakes: depositing a $20 check) against an urgent mortgage deadline (high stakes: losing the house if the bank is closed Saturday). Contextualism holds that the standard for truthfully saying "I know the bank is open" shifts with the attributor\'s conversational context — explaining why ordinary knowledge and skeptical doubts can both sound compelling in different rooms.',
+        example: 'Saying "I know my car is outside" in casual conversation vs. raising the bar to "Do you KNOW it wasn\'t towed?" under a police audit.',
+        thinkers: 'Keith DeRose, David Lewis, Stewart Cohen',
+        chapter: 13, beat: 1,
+        related: ['pragmatic-encroachment', 'skepticism', 'epistemic-closure'],
+        aliases: ['Contextualism', 'contextualism', 'Bank Cases', 'Bank Case']
+      },
+      'pragmatic-encroachment': {
+        title: 'Pragmatic Encroachment',
+        category: 'Contemporary Epistemology',
+        etymology: 'Jason Stanley (2005) · John Hawthorne (2004) · Jeremy Fantl & Matthew McGrath',
+        short: 'Whether a subject actually knows depends partly on practical stakes — not just pure evidence or truth.',
+        definition: 'While Contextualism treats shifting standards as a linguistic feature of the attributor\'s word "knows," Pragmatic Encroachment makes a bolder metaphysical claim: raising the practical cost of being wrong directly raises the epistemic threshold the subject must meet to count as knowing — violating traditional "Purism" (that only truth-conducive factors determine knowledge).',
+        example: 'With identical 88% memory evidence that the bank is open, you know when $20 is at stake, yet fail to know when your mortgage depends on it.',
+        thinkers: 'Jason Stanley, John Hawthorne, Jeremy Fantl, Matthew McGrath',
+        chapter: 13, beat: 1,
+        related: ['contextualism', 'credence', 'bayesian-epistemology'],
+        aliases: ['Pragmatic Encroachment', 'pragmatic encroachment', 'high stakes']
+      },
+      'lottery-paradox': {
+        title: 'The Lottery Paradox',
+        category: 'Formal Epistemology & Paradoxes',
+        etymology: 'Henry E. Kyburg Jr. (1961): 1,000-Ticket Fair Lottery',
+        short: 'Every ticket has a 99.9% chance of losing — yet believing each will lose contradicts knowing one ticket must win!',
+        definition: 'If 99.9% probability suffices for rational belief (the Lockean Thesis), then for each of 1,000 tickets you may rationally believe "Ticket i will lose." By deductive conjunction, you would believe "NO ticket will win" — directly contradicting the known fact that one ticket MUST win! The paradox forces us to give up High-Probability Belief, Conjunction Closure, or Consistency.',
+        example: 'You have 99.9% credence your ticket won\'t win, yet epistemologists argue you don\'t KNOW it lost before the drawing.',
+        thinkers: 'Henry E. Kyburg Jr., John Hawthorne, Timothy Williamson',
+        chapter: 13, beat: 2,
+        related: ['preface-paradox', 'knowledge-first', 'epistemic-closure', 'fallibilism'],
+        aliases: ['Lottery Paradox', 'lottery paradox', 'Lockean thesis']
+      },
+      'preface-paradox': {
+        title: 'The Preface Paradox',
+        category: 'Formal Epistemology & Paradoxes',
+        etymology: 'D. C. Makinson (1965): The Fallible Author\'s Preface',
+        short: 'An author rationally believes every individual claim in her book — yet modestly writes in the preface that at least one claim is false.',
+        definition: 'Like the Lottery Paradox, Makinson\'s Preface Paradox exposes the clash between (1) strong individual fallible justification for each proposition p_i, (2) Closure under Conjunction (believing p_1 ∧ p_2 ∧ ... ∧ p_n), and (3) Epistemic Consistency. Intellectual humility demands recognizing near-certain error somewhere in a huge corpus without abandoning the individual chapters.',
+        example: 'Believing every verified citation in a 400-page textbook individually while rationally accepting "at least one typo slipped past proofreading."',
+        thinkers: 'D. C. Makinson, Richard Foley, Simon Blackburn',
+        chapter: 13, beat: 2,
+        related: ['lottery-paradox', 'fallibilism', 'partial-opacity'],
+        aliases: ['Preface Paradox', 'preface paradox']
+      },
+      'knowledge-first': {
+        title: 'Knowledge-First Epistemology (E = K)',
+        category: 'Contemporary Epistemology',
+        etymology: 'Timothy Williamson, Knowledge and Its Limits (2000)',
+        short: 'Reverses Plato\'s project: treat Knowledge as primitive and unanalyzable, and define Evidence in terms of Knowledge (E = K).',
+        definition: 'After decades of post-Gettier epicycles trying to build Knowledge out of Belief + Truth + Justification + X, Timothy Williamson proposes inverting the direction of explanation: Knowledge is the most general factive mental state, unanalyzable into simpler components. From E = K, a proposition counts as evidence for you iff you know it — resolving the Lottery Paradox by denying you know your ticket lost.',
+        example: 'Instead of patching JTB with ever more conditions, analyze "justified" and "evidence" using Knowledge itself.',
+        thinkers: 'Timothy Williamson, John McDowell',
+        chapter: 13, beat: 2,
+        related: ['jtb', 'lottery-paradox', 'gettier-problem', 'epistemic-safety'],
+        aliases: ['Knowledge-First', 'knowledge-first', 'E = K']
+      },
+      'pramana-theory': {
+        title: 'Pramāṇa Theory (Nyāya & Buddhist)',
+        category: 'Global & Comparative Epistemology',
+        etymology: 'Sanskrit: pramāṇa ("valid instrument/source of knowledge")',
+        short: 'Classical Indian epistemology maps valid knowledge sources and asks whether warrant is self-validating (svataḥ) or externally tested (parataḥ).',
+        definition: 'Centuries before Descartes, Locke, and Reid, classical Indian schools forged rigorous epistemological debates around pramāṇas (reliable cognitive sources). Nyāya recognizes four: Pratyakṣa (perception), Anumāna (inference), Upamāna (comparison), and Śabda (testimony); Buddhist logicians (Dignāga, Dharmakīrti) recognize only perception and inference. Meanwhile, the svataḥ (intrinsic) vs. parataḥ (extrinsic) debate anticipates modern Internalism vs. Externalism and Reid vs. Hume.',
+        example: 'Recognizing smoke on a mountain as a reliable inferential mark (hetu) of fire (Anumāna) alongside trustworthy expert report (Śabda).',
+        thinkers: 'Gautama (Nyāya), Dignāga, Dharmakīrti, Kumārila Bhaṭṭa, Gaṅgeśa',
+        chapter: 13, beat: 3,
+        related: ['testimony', 'reliabilism', 'empiricism', 'foundationalism'],
+        aliases: ['Pramāṇa', 'pramana', 'Nyāya', 'Nyaya', 'svataḥ', 'parataḥ', 'Śabda']
       }
     };
 
@@ -1585,6 +1681,12 @@
         ['the-look', 'face-alterity', 'second-person-epistemology', 'partial-opacity'],
         ['recognition', 'common-knowledge', 'epistemic-safety'],
         ['relations-exteriority', 'recognition', 'mitsein', 'echo-chamber']
+      ],
+      13: [
+        ['meno-value', 'swamping-problem', 'platos-tether', 'virtue-epistemology'],
+        ['contextualism', 'pragmatic-encroachment', 'skepticism'],
+        ['lottery-paradox', 'preface-paradox', 'knowledge-first', 'epistemic-closure'],
+        ['pramana-theory', 'testimony', 'reliabilism', 'empiricism']
       ]
     };
 
@@ -1945,7 +2047,7 @@
 
     const STORAGE_KEY = 'epistemology_tutorial_v2_state';
     const UI_PREFS_KEY = 'epistemology_tutorial_ui_prefs';
-    const CORE_TRACK_INDICES = [0, 1, 2, 3, 7, 13]; // Ch 1 -> 2 -> 3 -> 4 -> 8 -> 14
+    const CORE_TRACK_INDICES = [0, 1, 2, 3, 7, 14]; // Ch 1 -> 2 -> 3 -> 4 -> 8 -> 15
 
     const state = {
       chapterIndex: 0,
@@ -2064,7 +2166,17 @@
       otherTerritorializationPct: 38,
       otherDetachedAgent: false,
 
-      // Ch 13 (Module 14): Quiz & 4-Case Footbridge Practice + Phase 3–4 Active Learning
+      // Ch 13 (Module 14): Value, Stakes, Paradoxes & Pramana
+      vspMode: 'value', // 'value' | 'stakes' | 'paradox' | 'pramana'
+      vspValueType: 'knowledge', // 'lucky' | 'reliable' | 'knowledge'
+      vspStakesPct: 22, // 0..100 practical stakes (Low = $20 Friday, High = Mortgage!)
+      vspStakesTheory: 'contextualism', // 'invariantism' | 'contextualism' | 'encroachment'
+      vspParadoxKind: 'lottery', // 'lottery' | 'preface'
+      vspParadoxDrop: 'none', // 'none' | 'probability' | 'closure' | 'consistency'
+      vspPramanaSchool: 'nyaya', // 'nyaya' | 'buddhist'
+      vspWarrantView: 'paratah', // 'svatah' | 'paratah'
+
+      // Ch 14 (Module 15): Quiz & 6-Case Footbridge Practice + Phase 3–4 Active Learning
       quizFilter: 'all', // 'all' | 'classical' | 'foundations' | 'science-ai' | 'todo'
       quizAnswers: {},
       bridgeAnswers: {},
@@ -2736,8 +2848,41 @@
         ]
       },
       {
+        id: 'value-stakes-pramana',
+        shortTitle: '14. Stakes & Pramāṇa',
+        title: 'Value, Stakes, Paradoxes & Global Pramāṇa Epistemology',
+        hint: 'Switch regimes, drag the Stakes slider, or click triad vertices on stage',
+        anchor: {
+          thinkers: 'Plato · Zagzebski (2003) · DeRose (1992) · Stanley (2005) · Kyburg & Makinson · Williamson (2000) · Nyāya & Dignāga',
+          summary: 'Rounding out the contemporary frontier: why knowledge beats lucky true belief (Swamping Problem), how practical stakes test "knows" (Bank Cases), how high probability collides with Closure (Lottery & Preface Paradoxes), and how classical Indian Pramāṇa theory anticipated modern debates.',
+          formula: 'Stakes ↑ ⇒ Threshold(K) ↑  |  Pramāṇa: Pratyakṣa · Anumāna · Upamāna · Śabda'
+        },
+        beats: [
+          {
+            heading: 'Step 1 · Meno\'s Value Problem & The Swamping Challenge',
+            text: 'If a lucky guess gets you to Larissa just as fast as knowing the road, why value knowledge more? Zagzebski\'s Espresso Machine shows pure reliability "swamps" away into identical cup quality — pushing us toward creditable achievement (Aptness).',
+            apply: () => { state.vspMode = 'value'; state.vspValueType = 'reliable'; }
+          },
+          {
+            heading: 'Step 2 · Bank Cases: Contextualism vs. Pragmatic Encroachment',
+            text: 'With fixed 88% memory evidence that the bank is open Saturday, drag Practical Stakes from $20 Friday to an Urgent Mortgage! Contextualism shifts the meaning of "knows" in conversation; Pragmatic Encroachment shifts knowledge itself.',
+            apply: () => { state.vspMode = 'stakes'; state.vspStakesPct = 22; state.vspStakesTheory = 'contextualism'; }
+          },
+          {
+            heading: 'Step 3 · Lottery & Preface Paradoxes (E = K Knowledge-First)',
+            text: 'Every ticket in a 1,000-ticket lottery has a 99.9% chance of losing, yet you know one MUST win! Click one vertex of the inconsistent triad to adopt Fallibilism, drop Conjunction Closure, or apply Williamson\'s Knowledge-First (E = K).',
+            apply: () => { state.vspMode = 'paradox'; state.vspParadoxKind = 'lottery'; state.vspParadoxDrop = 'none'; }
+          },
+          {
+            heading: 'Step 4 · Classical Indian Pramāṇa Theory (Nyāya & Buddhist)',
+            text: 'Centuries before Descartes and Reid, Nyāya mapped 4 valid sources (Pratyakṣa, Anumāna, Upamāna, Śabda) while Buddhist logicians accepted 2 — and debated whether warrant is self-validating (svataḥ) or externally tested (parataḥ)!',
+            apply: () => { state.vspMode = 'pramana'; state.vspPramanaSchool = 'nyaya'; state.vspWarrantView = 'paratah'; }
+          }
+        ]
+      },
+      {
         id: 'quiz',
-        shortTitle: '14. Mastery Lab',
+        shortTitle: '15. Mastery Lab',
         title: 'Footbridge Case Practice, Quiz & Study Reference',
         isQuiz: true
       }
@@ -2821,6 +2966,27 @@
       return { terr, isOverTerr, autonomyPct, capacityPct, regimeLabel };
     }
 
+    function computeBankStakesMetrics() {
+      const evidencePct = 88;
+      const stakes = Math.max(0, Math.min(100, Number(state.vspStakesPct) || 0));
+      const theory = state.vspStakesTheory;
+      const thresholdPct = theory === 'invariantism'
+        ? 85
+        : Math.round(70 + stakes * 0.27); // 70% (low stakes) -> 97% (mortgage stakes)
+      const knowsHolds = evidencePct >= thresholdPct;
+      const verdict = theory === 'invariantism'
+        ? `Invariant Threshold (${thresholdPct}%): "Knows" = TRUE (Fixed)`
+        : (knowsHolds
+          ? `Low/Mod Stakes (${thresholdPct}% bar): "Knows" = TRUE ✓`
+          : `High Stakes (${thresholdPct}% bar > 88%!): "Knows" = FALSE ✗`);
+      const mechanism = theory === 'invariantism'
+        ? 'Purist invariantism: stakes never move the bar (85% fixed).'
+        : (theory === 'contextualism'
+          ? 'Semantic shift: attributor\'s conversation raises the bar for saying "knows."'
+          : 'Metaphysical shift: subject\'s practical cost raises the bar for knowing itself.');
+      return { evidencePct, stakes, thresholdPct, knowsHolds, verdict, mechanism };
+    }
+
     const CONTINUITY_FOOTBRIDGE_THREAD = [
       {
         lens: 'Kinds of Knowing',
@@ -2873,6 +3039,10 @@
       {
         lens: 'Encountering the Other',
         note: 'Meeting a hiker halfway across the narrow footbridge layers Deleuze\'s virtual perspective prior, Heidegger\'s shared path know-how, Sartre\'s sudden gaze, Hegel\'s uncoerced yield/recognition, Levinasian humility, and DeLanda\'s detachable autonomy.'
+      },
+      {
+        lens: 'Value, Stakes & Pramāṇa',
+        note: 'With identical 88% bridge memory, stakes jump when carrying heavy medical supplies vs. taking a casual stroll (Contextualism / Pragmatic Encroachment); Nyāya evaluates your perception (Pratyakṣa), wet-plank inference (Anumāna), and ranger report (Śabda).'
       }
     ];
 
@@ -2903,7 +3073,7 @@
                   ${prevIdx !== null
                     ? `<button type="button" class="cont-prev-btn px-2 py-0.5 rounded bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">&larr; Ch ${prevIdx + 1}</button>`
                     : '<span></span>'}
-                  <button type="button" class="cont-cases-btn text-[var(--link)] hover:underline">Ch 14 Bridge Cases &rarr;</button>
+                  <button type="button" class="cont-cases-btn text-[var(--link)] hover:underline">Ch 15 Bridge Cases &rarr;</button>
                   ${nextIdx !== null && !chapters[nextIdx].isQuiz
                     ? `<button type="button" class="cont-next-btn px-2 py-0.5 rounded bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Ch ${nextIdx + 1} &rarr;</button>`
                     : '<span></span>'}
@@ -3239,15 +3409,15 @@
       },
       {
         id: 'social-ai',
-        tag: 'IV · Social & AI',
-        fullLabel: 'Arc IV: Social, AI & Intersubjectivity (Ch 11–13)',
-        indices: [10, 11, 12]
+        tag: 'IV · Contemporary',
+        fullLabel: 'Arc IV: Social, AI, The Other & Global Debates (Ch 11–14)',
+        indices: [10, 11, 12, 13]
       },
       {
         id: 'capstone',
         tag: 'Capstone',
-        fullLabel: 'Capstone: Mastery Lab (Ch 14)',
-        indices: [13]
+        fullLabel: 'Capstone: Mastery Lab (Ch 15)',
+        indices: [14]
       }
     ];
 
@@ -3387,7 +3557,7 @@
         banner.classList.toggle('hidden', Boolean(state.bannerDismissed));
       }
       if (headerTrackBtn) {
-        headerTrackBtn.textContent = isCore ? 'Track: Core (6)' : 'Track: Full (14)';
+        headerTrackBtn.textContent = isCore ? 'Track: Core (6)' : 'Track: Full (15)';
       }
       if (fullBtn) {
         fullBtn.setAttribute('aria-pressed', String(!isCore));
@@ -3576,7 +3746,8 @@
       ['Why can Mutual Knowledge hold while Common Knowledge fails?', 'Explain what dropping Axiom T changes on this Kripke graph'],
       ['How does Nguyen separate an echo chamber from a bubble?', 'Press me on Reid vs. Hume regarding default testimonial trust'],
       ['Why doesn\'t fluent token probability equal semantic grounding?', 'Compare Process Reliabilism with Black-Box Opacity'],
-      ['How do Sartre\'s Look and Hegel\'s Anerkennung model different equilibria?', 'Reconcile DeLanda\'s relations of exteriority with Hegel\'s totality']
+      ['How do Sartre\'s Look and Hegel\'s Anerkennung model different equilibria?', 'Reconcile DeLanda\'s relations of exteriority with Hegel\'s totality'],
+      ['Compare Contextualism vs. Pragmatic Encroachment on DeRose\'s Bank Cases', 'How do Nyāya\'s four pramāṇas and svataḥ/parataḥ map onto modern epistemology?']
     ];
 
     function renderAiHeaderStatus() {
@@ -3651,7 +3822,7 @@
       const ch = chapters[idx];
       if (!ch || ch.isQuiz) {
         return {
-          chapterTitle: '14. Mastery Lab',
+          chapterTitle: '15. Mastery Lab',
           stepHeading: 'Diagnostic Practice & Calibration',
           stepNarration: '',
           formalState: { solvedBridgeCases: Object.keys(state.bridgeAnswers).length, answeredQuizItems: Object.keys(state.quizAnswers).length },
@@ -3779,6 +3950,16 @@
           otherGazeReversed: state.otherGazeReversed,
           recognitionMetrics: computeOtherRecognitionMetrics(),
           assemblageMetrics: computeOtherAssemblageMetrics()
+        };
+      } else if (idx === 13) {
+        formalState = {
+          vspMode: state.vspMode,
+          vspValueType: state.vspValueType,
+          bankStakes: computeBankStakesMetrics(),
+          vspParadoxKind: state.vspParadoxKind,
+          vspParadoxDrop: state.vspParadoxDrop,
+          vspPramanaSchool: state.vspPramanaSchool,
+          vspWarrantView: state.vspWarrantView
         };
       }
 
@@ -4516,6 +4697,38 @@
         };
         return map[state.otherMode];
       }
+      if (idx === 13) {
+        const bMet = computeBankStakesMetrics();
+        const map = {
+          value: {
+            heading: `Sandbox Lens · Meno & Swamping Problem (${state.vspValueType === 'knowledge' ? 'Apt Achievement ✓' : (state.vspValueType === 'reliable' ? 'Reliable Only — Swamped!' : 'Lucky True Belief')})`,
+            text: 'Zagzebski\'s Espresso Machine shows why truth alone or mere reliable production gets "swamped": knowledge holds final epistemic value when accurate belief manifests the knower\'s competence (Aptness).',
+            concepts: ['meno-value', 'swamping-problem', 'aptness']
+          },
+          stakes: {
+            heading: `Sandbox Lens · Bank Cases (${state.vspStakesTheory} · Stakes ${state.vspStakesPct}%)`,
+            text: `${bMet.verdict}. ${bMet.mechanism}`,
+            concepts: ['contextualism', 'pragmatic-encroachment', 'skepticism']
+          },
+          paradox: {
+            heading: `Sandbox Lens · ${state.vspParadoxKind === 'lottery' ? 'Lottery Paradox' : 'Preface Paradox'} (${state.vspParadoxDrop === 'none' ? 'CONTRADICTION ⊥' : `Dropped: ${state.vspParadoxDrop}`})`,
+            text: state.vspParadoxDrop === 'probability'
+              ? 'Dropping high-probability belief (Lockean Thesis) aligns with Williamson\'s Knowledge-First (E = K): even 99.9% probability does not make you KNOW your ticket lost!'
+              : (state.vspParadoxDrop === 'closure'
+                ? 'Dropping Conjunction Closure lets you rationally accept each individual claim without forcing belief in the huge conjunction.'
+                : (state.vspParadoxDrop === 'consistency'
+                  ? 'Relaxing strict consistency acknowledges human fallibility across large books — accepting at least one error exists somewhere.'
+                  : 'All three individually plausible principles cannot hold simultaneously — click one vertex on stage to resolve the contradiction!')),
+            concepts: ['lottery-paradox', 'preface-paradox', 'knowledge-first', 'epistemic-closure']
+          },
+          pramana: {
+            heading: `Sandbox Lens · ${state.vspPramanaSchool === 'nyaya' ? 'Nyāya (4 Pramāṇas)' : 'Buddhist (2 Pramāṇas)'} · ${state.vspWarrantView === 'paratah' ? 'Parataḥ (External Check)' : 'Svataḥ (Intrinsic)'}`,
+            text: 'Classical Indian epistemology mapped reliable sources (pramāṇas) and debated intrinsic default trust (svataḥ) vs. external empirical verification (parataḥ) centuries before modern Internalism, Externalism, Reid, and Hume.',
+            concepts: ['pramana-theory', 'testimony', 'reliabilism']
+          }
+        };
+        return map[state.vspMode];
+      }
       return null;
     }
 
@@ -4894,6 +5107,14 @@
         state.otherTopology = 'exterior';
         state.otherTerritorializationPct = 38;
         state.otherDetachedAgent = false;
+        state.vspMode = 'value';
+        state.vspValueType = 'knowledge';
+        state.vspStakesPct = 22;
+        state.vspStakesTheory = 'contextualism';
+        state.vspParadoxKind = 'lottery';
+        state.vspParadoxDrop = 'none';
+        state.vspPramanaSchool = 'nyaya';
+        state.vspWarrantView = 'paratah';
         state.bayesConvergence = false;
         setOptionsMenuOpen(false);
         state.socratic.busy = false;
@@ -5039,6 +5260,12 @@
         'Compare Sartre\'s "The Look" (Counter-Look!) against Levinas\'s overflowing "Face".',
         'Lower Power Asymmetry & emit [!Recip] to watch coerced praise become Common Knowledge.',
         'Switch Interiority ↔ Exteriority and click Agent A to detach across assemblages!'
+      ],
+      [
+        'Click cards to compare Lucky True Belief, Reliable Espresso, and Apt Achievement.',
+        'Drag Practical Stakes from $20 Friday to Mortgage Deadline across all 3 theories!',
+        'Click one vertex of the Lottery/Preface triad to test Knowledge-First (E = K).',
+        'Toggle Nyāya (4) ↔ Buddhist (2) Pramāṇas and compare Svataḥ ↔ Parataḥ warrant!'
       ]
     ];
 
@@ -5144,6 +5371,15 @@
           assemblage: 'Whole vs. Parts: toggle Interiority/Exteriority & click Agent A to detach/re-plug.'
         };
         return map[state.otherMode];
+      }
+      if (idx === 13) {
+        const map = {
+          value: 'Meno & Swamping: click cards to compare Lucky Guess, Reliable Cup, and Apt Knowledge.',
+          stakes: 'DeRose Bank Cases: drag Stakes slider to move the bar past fixed 88% evidence!',
+          paradox: 'Inconsistent Triad: click any vertex to break the Lottery/Preface contradiction.',
+          pramana: 'Global Pramāṇa Lab: toggle Nyāya (4) ↔ Buddhist (2) and Svataḥ ↔ Parataḥ.'
+        };
+        return map[state.vspMode];
       }
       return null;
     }
@@ -5618,7 +5854,7 @@
       } else if (res) {
         const uAudit = res.ungrounded?.audit || { verifiedAnchors: [], unanchoredYears: [], authorYearMismatches: [], unverifiedDoiCount: 0 };
         const gAudit = res.grounded?.audit || { verifiedAnchors: [], invalidAnchors: [], unverifiedDoiCount: 0, outsideCorpusFlagged: false, cleanedDisplayAnswer: '' };
-        const corpusCount = res.corpusSize || 30;
+        const corpusCount = res.corpusSize || 34;
 
         const uWarnings = [];
         if (uAudit.unverifiedDoiCount > 0) uWarnings.push(`${uAudit.unverifiedDoiCount} unverified DOI`);
@@ -8017,6 +8253,201 @@
         interactiveControls.appendChild(aiWrap);
       }
 
+      else if (idx === 13) {
+        const modes = [
+          { key: 'value', name: '1. Meno & Swamping Value', sub: 'Lucky Guess vs. Reliable Cup vs. Aptness' },
+          { key: 'stakes', name: '2. Bank Cases & Stakes', sub: 'Invariantism, Contextualism & Encroachment' },
+          { key: 'paradox', name: '3. Lottery & Preface Triad', sub: 'Probability vs. Closure vs. Consistency (E=K)' },
+          { key: 'pramana', name: '4. Pramāṇa (Nyāya/Buddhist)', sub: '4 vs. 2 Sources & Svataḥ vs. Parataḥ' }
+        ];
+        modes.forEach(m => {
+          const active = state.vspMode === m.key;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `w-full text-left p-2 rounded-lg border transition ${
+            active ? 'bg-[var(--secondary)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--card-border)] hover:bg-[var(--secondary)]'
+          }`;
+          btn.innerHTML = `
+            <div class="text-xs font-semibold">${m.name}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">${m.sub}</div>
+          `;
+          btn.addEventListener('click', () => {
+            pauseForSandbox();
+            state.vspMode = m.key;
+            renderControls();
+          });
+          interactiveControls.appendChild(btn);
+        });
+
+        if (state.vspMode === 'value') {
+          const vRow = document.createElement('div');
+          vRow.className = 'grid grid-cols-3 gap-1.5';
+          [
+            { k: 'lucky', label: 'Lucky True' },
+            { k: 'reliable', label: 'Reliable Only' },
+            { k: 'knowledge', label: 'Apt Knowledge' }
+          ].forEach(opt => {
+            const on = state.vspValueType === opt.k;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `py-1.5 px-1.5 rounded-lg text-[11px] font-semibold border transition ${
+              on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)] hover:bg-[var(--secondary)]'
+            }`;
+            b.textContent = opt.label;
+            b.addEventListener('click', () => {
+              pauseForSandbox();
+              state.vspValueType = opt.k;
+              renderControls();
+            });
+            vRow.appendChild(b);
+          });
+          interactiveControls.appendChild(vRow);
+        } else if (state.vspMode === 'stakes') {
+          const bMet = computeBankStakesMetrics();
+          const tRow = document.createElement('div');
+          tRow.className = 'grid grid-cols-3 gap-1';
+          [
+            { k: 'invariantism', label: 'Invariant' },
+            { k: 'contextualism', label: 'Context' },
+            { k: 'encroachment', label: 'Encroach' }
+          ].forEach(opt => {
+            const on = state.vspStakesTheory === opt.k;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `py-1.5 px-1 rounded-lg text-[11px] font-semibold border transition ${
+              on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)] hover:bg-[var(--secondary)]'
+            }`;
+            b.textContent = opt.label;
+            b.addEventListener('click', () => {
+              pauseForSandbox();
+              state.vspStakesTheory = opt.k;
+              renderControls();
+            });
+            tRow.appendChild(b);
+          });
+          interactiveControls.appendChild(tRow);
+
+          const box = document.createElement('div');
+          box.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2 text-xs';
+          box.innerHTML = `
+            <div class="flex justify-between gap-2">
+              <span class="font-semibold">Practical Stakes (Bank Case):</span>
+              <span id="vspStakesVal" class="font-mono font-bold">${state.vspStakesPct}%</span>
+            </div>
+            <input id="vspStakesSlider" aria-label="Bank case practical stakes percentage" type="range" min="0" max="100" value="${state.vspStakesPct}" class="w-full accent-[var(--primary)]" />
+            <div class="flex justify-between text-[10px] text-[var(--muted-foreground)]">
+              <span>$20 Check (Fri)</span>
+              <span>Mortgage Deadline!</span>
+            </div>
+            <div id="vspStakesVerdict" class="text-[11px] font-mono font-semibold ${bMet.knowsHolds ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${escapeHtml(bMet.verdict)}</div>
+          `;
+          box.querySelector('#vspStakesSlider').addEventListener('input', (e) => {
+            state.vspStakesPct = Number(e.target.value);
+            pauseForSandbox();
+            const mNow = computeBankStakesMetrics();
+            const sv = box.querySelector('#vspStakesVal');
+            const vd = box.querySelector('#vspStakesVerdict');
+            if (sv) sv.textContent = `${state.vspStakesPct}%`;
+            if (vd) {
+              vd.textContent = mNow.verdict;
+              vd.className = `text-[11px] font-mono font-semibold ${mNow.knowsHolds ? 'text-[var(--success)]' : 'text-[var(--error)]'}`;
+            }
+          });
+          interactiveControls.appendChild(box);
+        } else if (state.vspMode === 'paradox') {
+          const pRow = document.createElement('div');
+          pRow.className = 'grid grid-cols-2 gap-1.5';
+          [
+            { k: 'lottery', label: 'Lottery (1,000 Tickets)' },
+            { k: 'preface', label: 'Preface (Book Claims)' }
+          ].forEach(opt => {
+            const on = state.vspParadoxKind === opt.k;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition ${
+              on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)] hover:bg-[var(--secondary)]'
+            }`;
+            b.textContent = opt.label;
+            b.addEventListener('click', () => {
+              pauseForSandbox();
+              state.vspParadoxKind = opt.k;
+              renderControls();
+            });
+            pRow.appendChild(b);
+          });
+          interactiveControls.appendChild(pRow);
+
+          const dWrap = document.createElement('div');
+          dWrap.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1.5 text-xs';
+          dWrap.innerHTML = '<div class="font-semibold">Pick Which Principle to Give Up:</div>';
+          [
+            { k: 'none', label: 'Keep All 3 → CONTRADICTION ⊥' },
+            { k: 'probability', label: 'Drop Prob → Knowledge-First (E = K)' },
+            { k: 'closure', label: 'Drop Conjunction Closure (Non-Adjunctive)' },
+            { k: 'consistency', label: 'Relax Consistency (Accept Modest Error)' }
+          ].forEach(opt => {
+            const on = state.vspParadoxDrop === opt.k;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `w-full text-left px-2.5 py-1.5 rounded border text-[11px] transition ${
+              on ? 'bg-[var(--secondary)] border-[var(--primary)] font-semibold' : 'bg-[var(--card)] border-[var(--border)] hover:bg-[var(--secondary)]'
+            }`;
+            b.textContent = opt.label;
+            b.addEventListener('click', () => {
+              pauseForSandbox();
+              state.vspParadoxDrop = opt.k;
+              renderControls();
+            });
+            dWrap.appendChild(b);
+          });
+          interactiveControls.appendChild(dWrap);
+        } else if (state.vspMode === 'pramana') {
+          const sRow = document.createElement('div');
+          sRow.className = 'grid grid-cols-2 gap-1.5';
+          [
+            { k: 'nyaya', label: 'Nyāya (4 Pramāṇas)' },
+            { k: 'buddhist', label: 'Buddhist (2 Pramāṇas)' }
+          ].forEach(opt => {
+            const on = state.vspPramanaSchool === opt.k;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition ${
+              on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)] hover:bg-[var(--secondary)]'
+            }`;
+            b.textContent = opt.label;
+            b.addEventListener('click', () => {
+              pauseForSandbox();
+              state.vspPramanaSchool = opt.k;
+              renderControls();
+            });
+            sRow.appendChild(b);
+          });
+          interactiveControls.appendChild(sRow);
+
+          const wRow = document.createElement('div');
+          wRow.className = 'grid grid-cols-2 gap-1.5';
+          [
+            { k: 'svatah', label: 'Svataḥ (Intrinsic)' },
+            { k: 'paratah', label: 'Parataḥ (External Check)' }
+          ].forEach(opt => {
+            const on = state.vspWarrantView === opt.k;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition ${
+              on ? 'bg-[var(--secondary)] border-[var(--primary)] font-semibold' : 'bg-[var(--content)] border-[var(--border)] hover:bg-[var(--secondary)]'
+            }`;
+            b.textContent = opt.label;
+            b.addEventListener('click', () => {
+              pauseForSandbox();
+              state.vspWarrantView = opt.k;
+              renderControls();
+            });
+            wRow.appendChild(b);
+          });
+          interactiveControls.appendChild(wRow);
+        }
+      }
+
       syncBeatOrSandboxNarrative();
       if (labPanelEl && prevScrollTop > 0) {
         labPanelEl.scrollTop = prevScrollTop;
@@ -8236,6 +8667,19 @@
           else state.otherEncounterLens = 'sartre';
         } else if (state.otherMode === 'recognition') state.otherMutualSignal = !state.otherMutualSignal;
         else if (state.otherMode === 'assemblage') state.otherDetachedAgent = !state.otherDetachedAgent;
+        renderControls();
+      } else if (state.chapterIndex === 13) {
+        pauseForSandbox();
+        if (state.vspMode === 'value') {
+          state.vspValueType = state.vspValueType === 'lucky' ? 'reliable' : (state.vspValueType === 'reliable' ? 'knowledge' : 'lucky');
+        } else if (state.vspMode === 'stakes') {
+          state.vspStakesPct = state.vspStakesPct < 55 ? 88 : 20;
+        } else if (state.vspMode === 'paradox') {
+          const order = ['none', 'probability', 'closure', 'consistency'];
+          state.vspParadoxDrop = order[(order.indexOf(state.vspParadoxDrop) + 1) % order.length];
+        } else if (state.vspMode === 'pramana') {
+          state.vspPramanaSchool = state.vspPramanaSchool === 'nyaya' ? 'buddhist' : 'nyaya';
+        }
         renderControls();
       }
     });
@@ -12571,6 +13015,313 @@
       );
     }
 
+    // -------------------------------------------------------------------------
+    // SCENE 13 (CH 14): VALUE, STAKES, PARADOXES & GLOBAL PRAMĀṆA
+    // -------------------------------------------------------------------------
+    function drawScene13(t) {
+      const midY = ch * 0.53;
+
+      if (state.vspMode === 'value') {
+        const cards = [
+          {
+            k: 'lucky',
+            x: cw * 0.19,
+            title: 'Lucky True Belief',
+            sub: 'Broken Machine (Chance)',
+            cup: 'Cup Quality: 9/10',
+            credit: 'Credit: 0% (Swamped)',
+            col: palette.warning,
+            cid: 'meno-value'
+          },
+          {
+            k: 'reliable',
+            x: cw * 0.50,
+            title: 'Reliable Only',
+            sub: 'Good Machine (Instrument)',
+            cup: 'Cup Quality: 9/10',
+            credit: 'Swamping Threat!',
+            col: palette.c1,
+            cid: 'swamping-problem'
+          },
+          {
+            k: 'knowledge',
+            x: cw * 0.81,
+            title: 'Apt Knowledge',
+            sub: 'Accurate via Competence',
+            cup: 'Cup Quality: 9/10',
+            credit: 'Achievement Value ✓',
+            col: palette.c2,
+            cid: 'aptness'
+          }
+        ];
+        const cardW = Math.min(182, cw * 0.27);
+        const cardH = 148;
+
+        cards.forEach(c => {
+          const active = state.vspValueType === c.k;
+          roundRectPath(c.x - cardW / 2, midY - cardH / 2, cardW, cardH, 12);
+          ctx.fillStyle = rgbStr(palette.card, active ? 0.98 : 0.88);
+          ctx.fill();
+          ctx.strokeStyle = rgbStr(c.col, active ? 1 : 0.45);
+          ctx.lineWidth = active ? 3 : 1.5;
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.font = '700 12px system-ui, sans-serif';
+          ctx.fillStyle = rgbStr(palette.fg, active ? 1 : 0.78);
+          ctx.fillText(c.title, c.x, midY - 46, cardW - 14);
+          ctx.font = '500 10px system-ui, sans-serif';
+          ctx.fillStyle = rgbStr(palette.muted, 0.94);
+          ctx.fillText(c.sub, c.x, midY - 27, cardW - 14);
+
+          // Espresso Cup Fill
+          const fillH = 26;
+          roundRectPath(c.x - 18, midY - 6, 36, fillH, 5);
+          ctx.fillStyle = rgbStr(c.col, 0.28 + (active ? 0.14 : 0));
+          ctx.fill();
+          ctx.strokeStyle = rgbStr(c.col, 0.9);
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+          // Rising steam
+          if (active) {
+            ctx.beginPath();
+            for (let s = 0; s < 12; s += 2) {
+              const sy = midY - 9 - s;
+              const sx = c.x + Math.sin(t * 4 + s * 0.5) * 4;
+              if (s === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+            }
+            ctx.strokeStyle = rgbStr(c.col, 0.8);
+            ctx.stroke();
+          }
+
+          ctx.font = '600 10.5px ui-monospace, monospace';
+          ctx.fillStyle = rgbStr(palette.fg, 0.95);
+          ctx.fillText(c.cup, c.x, midY + 38, cardW - 14);
+          ctx.font = '700 10.5px system-ui, sans-serif';
+          ctx.fillStyle = rgbStr(c.col, 0.98);
+          ctx.fillText(c.credit, c.x, midY + 56, cardW - 14);
+
+          hitTargets.push({
+            x: c.x, y: midY, w: cardW, h: cardH, r: 44,
+            onClick: () => { pauseForSandbox(); state.vspValueType = c.k; renderControls(); }
+          });
+        });
+
+        drawBadge(cw * 0.5, 22, 'Meno & Zagzebski\'s Swamping Problem: Identical Cup Quality, Different Epistemic Credit!', palette.c2, 0.2, 'swamping-problem');
+        drawBadge(cw * 0.5, ch - 20, 'Click a card to compare mere True Belief, instrumental Reliability, and Apt Achievement', palette.primary, 0.16, 'meno-value');
+        return;
+      }
+
+      if (state.vspMode === 'stakes') {
+        const bMet = computeBankStakesMetrics();
+        const barX = Math.max(46, cw * 0.12);
+        const barW = cw - barX * 2;
+        const barY = midY + 6;
+        const barH = 38;
+        const pctToX = (p) => barX + ((Math.max(50, Math.min(100, p)) - 50) / 50) * barW;
+
+        // Track background (50% .. 100%)
+        roundRectPath(barX, barY - barH / 2, barW, barH, 10);
+        ctx.fillStyle = rgbStr(palette.card, 0.96);
+        ctx.fill();
+        ctx.strokeStyle = rgbStr(palette.border, 0.9);
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        // Qualifying green zone >= thresholdPct
+        const threshX = pctToX(bMet.thresholdPct);
+        roundRectPath(threshX, barY - barH / 2 + 2, Math.max(4, (barX + barW) - threshX - 2), barH - 4, 8);
+        ctx.fillStyle = rgbStr(palette.c2, palette.isLight ? 0.22 : 0.18);
+        ctx.fill();
+
+        // Tick labels
+        ctx.font = '600 10px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = rgbStr(palette.muted, 0.92);
+        [50, 60, 70, 80, 90, 100].forEach(val => {
+          ctx.fillText(`${val}%`, pctToX(val), barY + barH / 2 + 15);
+        });
+
+        // Fixed Evidence Marker (88% Memory of Bank Hours)
+        const evX = pctToX(bMet.evidencePct);
+        ctx.strokeStyle = rgbStr(palette.c1, 0.98);
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(evX, barY - 46);
+        ctx.lineTo(evX, barY + barH / 2 + 4);
+        ctx.stroke();
+        ctx.font = '700 11px ui-monospace, monospace';
+        ctx.fillStyle = rgbStr(palette.c1, 0.98);
+        ctx.fillText('Evidence: 88% (Fixed)', evX, barY - 54);
+
+        // Moving Threshold Marker
+        const thCol = bMet.knowsHolds ? palette.c2 : palette.error;
+        ctx.strokeStyle = rgbStr(thCol, 0.98);
+        ctx.lineWidth = 3.2;
+        ctx.setLineDash([5, 3]);
+        ctx.beginPath();
+        ctx.moveTo(threshX, barY - barH / 2 - 6);
+        ctx.lineTo(threshX, barY + 52);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = '700 11px ui-monospace, monospace';
+        ctx.fillStyle = rgbStr(thCol, 0.98);
+        ctx.fillText(`Bar: ${bMet.thresholdPct}%`, threshX, barY + 66);
+
+        // Theory & Verdict Banner Card
+        const cardW = Math.min(430, cw * 0.86);
+        roundRectPath(cw * 0.5 - cardW / 2, midY + 80, cardW, 28, 8);
+        ctx.fillStyle = rgbStr(palette.card, 0.96);
+        ctx.fill();
+        ctx.strokeStyle = rgbStr(thCol, 0.85);
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.font = '600 11px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(palette.fg, 0.95);
+        ctx.fillText(bMet.mechanism, cw * 0.5, midY + 98, cardW - 18);
+
+        drawBadge(cw * 0.5, 22, `DeRose Bank Case (${state.vspStakesTheory}): ${bMet.verdict}`, thCol, 0.2, state.vspStakesTheory === 'encroachment' ? 'pragmatic-encroachment' : 'contextualism');
+        drawBadge(cw * 0.5, ch - 20, 'Drag Stakes slider on right ($20 Friday ↔ Mortgage Deadline) or click stage to toggle!', palette.primary, 0.15, 'contextualism');
+        return;
+      }
+
+      if (state.vspMode === 'paradox') {
+        const isLot = state.vspParadoxKind === 'lottery';
+        const drop = state.vspParadoxDrop;
+        const cx = cw * 0.5;
+        const pts = [
+          { k: 'probability', x: cx, y: 82, lbl: isLot ? '1. High Prob (99.9% ⇒ B)' : '1. Individual Claims (Each Justified)', sub: isLot ? 'Lockean Thesis' : 'Author checked each claim', cid: isLot ? 'lottery-paradox' : 'preface-paradox' },
+          { k: 'closure', x: Math.max(108, cw * 0.22), y: ch - 78, lbl: '2. Conjunction Closure', sub: 'K(p) ∧ K(q) ⇒ K(p ∧ q)', cid: 'epistemic-closure' },
+          { k: 'consistency', x: Math.min(cw - 108, cw * 0.78), y: ch - 78, lbl: '3. Consistency', sub: isLot ? 'Knows 1 Ticket Wins!' : 'Preface: ≥1 Error Exists', cid: 'fallibilism' }
+        ];
+
+        // Triad Triangle
+        const clash = drop === 'none';
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        ctx.lineTo(pts[1].x, pts[1].y);
+        ctx.lineTo(pts[2].x, pts[2].y);
+        ctx.closePath();
+        ctx.fillStyle = rgbStr(clash ? palette.error : palette.c2, palette.isLight ? 0.1 : 0.08);
+        ctx.fill();
+        ctx.strokeStyle = rgbStr(clash ? palette.error : palette.c2, clash ? 0.85 : 0.6);
+        ctx.lineWidth = 2.2;
+        if (clash) ctx.setLineDash([5, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Center Status Badge
+        ctx.textAlign = 'center';
+        ctx.font = '700 11.5px ui-monospace, monospace';
+        ctx.fillStyle = rgbStr(clash ? palette.error : palette.c2, 0.98);
+        ctx.fillText(
+          clash ? 'CONTRADICTION ⊥' : (drop === 'probability' ? 'Resolved: E = K ✓' : 'Resolved ✓'),
+          cx,
+          midY + 24
+        );
+
+        const vw = Math.min(204, cw * 0.36);
+        const vh = 46;
+        pts.forEach(pt => {
+          const dropped = drop === pt.k;
+          roundRectPath(pt.x - vw / 2, pt.y - vh / 2, vw, vh, 10);
+          ctx.fillStyle = rgbStr(palette.card, 0.97);
+          ctx.fill();
+          ctx.strokeStyle = rgbStr(dropped ? palette.warning : (clash ? palette.error : palette.c2), dropped ? 0.95 : 0.88);
+          ctx.lineWidth = dropped ? 2.8 : 2;
+          if (dropped) ctx.setLineDash([4, 3]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.font = '700 11px system-ui, sans-serif';
+          ctx.fillStyle = rgbStr(dropped ? palette.warning : palette.fg, dropped ? 0.72 : 0.96);
+          ctx.fillText(dropped ? `DROPPED: ${pt.lbl}` : pt.lbl, pt.x, pt.y - 4, vw - 14);
+          ctx.font = '500 10px ui-monospace, monospace';
+          ctx.fillStyle = rgbStr(palette.muted, 0.94);
+          ctx.fillText(pt.sub, pt.x, pt.y + 12, vw - 14);
+
+          hitTargets.push({
+            x: pt.x, y: pt.y, w: vw, h: vh, r: 30,
+            onClick: () => { pauseForSandbox(); state.vspParadoxDrop = pt.k; renderControls(); }
+          });
+        });
+
+        drawBadge(cw * 0.5, 22, isLot ? 'Lottery Paradox (Kyburg 1961): Inconsistent Triad' : 'Preface Paradox (Makinson 1965): Inconsistent Triad', clash ? palette.error : palette.c2, 0.2, isLot ? 'lottery-paradox' : 'preface-paradox');
+        drawBadge(cw * 0.5, ch - 20, 'Click any vertex to drop it — Drop #1 adopts Williamson\'s Knowledge-First (E = K)!', palette.primary, 0.16, 'knowledge-first');
+        return;
+      }
+
+      // 4. PRAMĀṆA MODE: Nyāya (4 Sources) vs. Buddhist (2 Sources) + Svataḥ vs. Parataḥ
+      const isNyaya = state.vspPramanaSchool === 'nyaya';
+      const isParatah = state.vspWarrantView === 'paratah';
+      const sources = [
+        { lbl: 'Pratyakṣa', sub: 'Perception', active: true, col: palette.c2 },
+        { lbl: 'Anumāna', sub: 'Inference (hetu)', active: true, col: palette.c1 },
+        { lbl: 'Upamāna', sub: 'Comparison', active: isNyaya, col: palette.c4 },
+        { lbl: 'Śabda', sub: 'Testimony', active: isNyaya, col: palette.c3 }
+      ];
+      const sw = Math.min(122, (cw - 64) / 4);
+      const totalW = sw * 4 + 14 * 3;
+      const startX = (cw - totalW) / 2 + sw / 2;
+      const topY = midY - 34;
+      const targetX = cw * 0.5;
+      const targetY = midY + 58;
+
+      sources.forEach((src, i) => {
+        const sx = startX + i * (sw + 14);
+        // Flow line down into Valid Knowledge (Pramā)
+        ctx.beginPath();
+        ctx.moveTo(sx, topY + 26);
+        ctx.lineTo(targetX, targetY - 22);
+        ctx.strokeStyle = rgbStr(src.active ? src.col : palette.border, src.active ? 0.78 : 0.35);
+        ctx.lineWidth = src.active ? 2.2 : 1.4;
+        if (!src.active) ctx.setLineDash([4, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (src.active) {
+          const u = (t * 0.55 + i * 0.22) % 1;
+          ctx.beginPath();
+          ctx.arc(sx + (targetX - sx) * u, (topY + 26) + ((targetY - 22) - (topY + 26)) * u, 3.4, 0, Math.PI * 2);
+          ctx.fillStyle = rgbStr(src.col, 0.96);
+          ctx.fill();
+        }
+
+        roundRectPath(sx - sw / 2, topY - 26, sw, 52, 10);
+        ctx.fillStyle = rgbStr(palette.card, src.active ? 0.97 : 0.7);
+        ctx.fill();
+        ctx.strokeStyle = rgbStr(src.active ? src.col : palette.border, src.active ? 0.95 : 0.5);
+        ctx.lineWidth = src.active ? 2.2 : 1.4;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.font = '700 11px system-ui, sans-serif';
+        ctx.fillStyle = rgbStr(src.active ? palette.fg : palette.muted, src.active ? 0.98 : 0.6);
+        ctx.fillText(src.lbl, sx, topY - 5, sw - 10);
+        ctx.font = '500 10px ui-monospace, monospace';
+        ctx.fillStyle = rgbStr(src.active ? src.col : palette.muted, src.active ? 0.96 : 0.55);
+        ctx.fillText(src.active ? src.sub : 'Reduces to Inf.', sx, topY + 12, sw - 10);
+      });
+
+      // Valid Knowledge (Pramā) Node + Svataḥ / Parataḥ Check Ring
+      const pw = Math.min(286, cw * 0.62);
+      roundRectPath(targetX - pw / 2, targetY - 22, pw, 44, 12);
+      ctx.fillStyle = rgbStr(palette.card, 0.98);
+      ctx.fill();
+      ctx.strokeStyle = rgbStr(isParatah ? palette.c2 : palette.c4, 0.95);
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+      ctx.font = '700 11.5px system-ui, sans-serif';
+      ctx.fillStyle = rgbStr(palette.fg, 0.98);
+      ctx.fillText(isParatah ? 'Pramā · Tested Externally (Parataḥ ✓)' : 'Pramā · Self-Validating (Svataḥ)', targetX, targetY - 3, pw - 18);
+      ctx.font = '500 10px ui-monospace, monospace';
+      ctx.fillStyle = rgbStr(isParatah ? palette.c2 : palette.c4, 0.96);
+      ctx.fillText(isParatah ? 'Parallels: Hume / Externalist Check' : 'Parallels: Reid / Internalist Default', targetX, targetY + 13, pw - 18);
+
+      drawBadge(cw * 0.5, 22, isNyaya ? 'Nyāya School: 4 Independent Pramāṇas (Valid Sources)' : 'Buddhist Logicians (Dignāga/Dharmakīrti): 2 Pramāṇas Only', isNyaya ? palette.c4 : palette.c1, 0.2, 'pramana-theory');
+      drawBadge(cw * 0.5, ch - 20, 'Click stage to toggle Nyāya (4) ↔ Buddhist (2), or switch Svataḥ ↔ Parataḥ on right', palette.primary, 0.15, 'pramana-theory');
+    }
+
     // Main Animation Loop
     let lastTs = performance.now();
     function frame(now) {
@@ -12621,6 +13372,7 @@
         else if (state.chapterIndex === 10) drawScene9(state.time);
         else if (state.chapterIndex === 11) drawScene11(state.time);
         else if (state.chapterIndex === 12) drawScene12(state.time);
+        else if (state.chapterIndex === 13) drawScene13(state.time);
 
         // Evaluate Interactive Hit Targets & Hover Zones (Dynamic Cursor + Outer Hover Halo + '?' Pin)
         if (lastMouseCanvas.inside) {
@@ -12763,6 +13515,21 @@
         justified: 'Yes (uncoerced public signal [!Recip] + shared practical cues)',
         isTrue: 'Yes (symmetric mutual crossing achieved)',
         analysis: 'This single crossing layers Ch 13\'s synthesis: Deleuze\'s virtual vantage prior, Heidegger\'s shared path know-how, Sartre\'s sudden encounter, and the decisive uncoerced wave [!Recip] that upgrades Mutual Knowledge to Hegel\'s symmetric Common Knowledge C_{a,b}(Free_a ∧ Free_b) — while both hikers retain DeLanda\'s detachable autonomy once across!'
+      },
+      {
+        title: 'Case F — High-Stakes Flood Crossing (Stakes & Pramāṇa)',
+        scenario: 'With identical 88% memory evidence that the north footbridge holds, crossing empty-handed on a dry Friday feels clearly "known," whereas carrying fragile emergency insulin in darkness triggers doubt and a demand for direct flashlight verification (Pratyakṣa) or a ranger check (Śabda).',
+        targetBelief: '"Even with identical 88% evidence, practical stakes shift whether \'knows\' holds."',
+        options: [
+          'A pure Gettier double-luck case (Maya & Leon style)',
+          'Contextualism (semantic shift in "knows") vs. Pragmatic Encroachment (metaphysical shift in knowledge) — backed by Nyāya cross-checking',
+          'Logical Omniscience in S5 Kripke frames',
+          'Tournier\'s island collapse of the Other-structure'
+        ],
+        answer: 1,
+        justified: 'Yes (identical 88% memory support, shifting practical cost)',
+        isTrue: 'Yes (illustrates non-evidential stakes sensitivity)',
+        analysis: 'DeRose\'s Bank Cases reveal why stakes matter: Contextualism says your conversational context raises the bar for truthfully saying "I know," while Pragmatic Encroachment says the urgent stakes themselves raise the bar for knowing — inviting fresh Pratyakṣa (perception) and Śabda (expert testimony)!'
       }
     ];
 
@@ -12942,6 +13709,28 @@
         ],
         answer: 2,
         explain: 'An agent can unplug from an oppressive assemblage with intrinsic cognitive autonomy intact (DeLanda), yet exercising peer authority requires symmetric recognition within an open inquiry network (Hegel/Longino/Fricker).'
+      },
+      {
+        q: '17. In Keith DeRose\'s Bank Cases (identical 88% memory evidence: $20 Friday check vs. urgent mortgage deadline), what separates Epistemic Contextualism from Pragmatic Encroachment?',
+        options: [
+          'Contextualism claims practical stakes shift the semantic standards for the attributor\'s word "knows," whereas Pragmatic Encroachment claims the subject\'s own practical stakes shift whether the subject actually knows',
+          'Both claim stakes never affect knowledge or knowledge attributions',
+          'Contextualism rejects human testimony completely',
+          'Pragmatic Encroachment is identical to the Swamping Problem'
+        ],
+        answer: 0,
+        explain: 'Invariantists keep the threshold fixed; Contextualists shift the truth-conditions of the spoken verb "knows" by conversational context; Pragmatic Encroachment puts practical stakes directly inside the metaphysics of knowing itself.'
+      },
+      {
+        q: '18. How does Timothy Williamson\'s Knowledge-First epistemology (E = K) resolve the Lottery Paradox (1,000 tickets, 99.9% chance each ticket loses)?',
+        options: [
+          'By asserting that you know every single ticket will lose and rejecting consistency',
+          'By denying that mere high probability (even 99.9%) makes you KNOW your ticket lost — dropping the Lockean high-probability premise while keeping Knowledge primitive',
+          'By claiming a fair lottery has no winner',
+          'By replacing logic with pure enumerative induction'
+        ],
+        answer: 1,
+        explain: 'Williamson treats knowledge as a primitive factive state (E = K) rather than high-probability belief, cleanly avoiding the inconsistent triad of Probability, Conjunction Closure, and Consistency.'
       }
     ];
 
@@ -12959,7 +13748,8 @@
       { conceptId: 'epistemic-logic', term: 'Formal Epistemic Logic (Kₐp)', def: 'Models knowledge across Kripke possible worlds: Kₐp holds iff p is true in every world compatible with agent a\'s information.' },
       { conceptId: 'social-epistemology', term: 'Social Epistemology & Testimony', def: 'Studies how communities generate knowledge via testimony and peer checks — and how echo chambers or epistemic injustice distort it.' },
       { conceptId: 'algorithmic-epistemology', term: 'AI & Algorithmic Epistemology', def: 'Analyzes black-box epistemic opacity, process reliabilism, symbol grounding, LLM hallucination, and recursive model collapse.' },
-      { conceptId: 'other-structure', term: 'The Other & Intersubjectivity', def: 'Reconciles Sartre, Heidegger, Hegel, Levinas, Deleuze, and DeLanda via perceptual priors, know-how, 2nd-person address, Common Knowledge, partial opacity, and exteriority.' }
+      { conceptId: 'other-structure', term: 'The Other & Intersubjectivity', def: 'Reconciles Sartre, Heidegger, Hegel, Levinas, Deleuze, and DeLanda via perceptual priors, know-how, 2nd-person address, Common Knowledge, partial opacity, and exteriority.' },
+      { conceptId: 'pramana-theory', term: 'Value, Stakes, Paradoxes & Pramāṇa', def: 'Covers Meno/Swamping Value, DeRose Bank Cases, Lottery & Preface Paradoxes, Knowledge-First (E = K), and Nyāya/Buddhist pramāṇas.' }
     ];
 
     const bridgePracticeMeta = [
@@ -12987,6 +13777,11 @@
         reviewCh: 12,
         reviewBeat: 2,
         nudge: 'Ask what the uncoerced wave adds beyond both hikers merely seeing the pin privately: how does it move from ¬C_{a,b} to symmetric recognition?'
+      },
+      {
+        reviewCh: 13,
+        reviewBeat: 1,
+        nudge: 'Evidence stays fixed at 88% — ask whether changing the practical stakes shifts the meaning of "knows" (semantic) or knowing itself (metaphysical).'
       }
     ];
 
@@ -13006,7 +13801,9 @@
       { reviewCh: 9, reviewBeat: 3, nudge: 'Both Alice and Bob know p at w₁ — check whether Alice knows at w₃ that Bob knows p (since w₃ ~_b w₄(¬p))!' },
       { reviewCh: 11, reviewBeat: 3, nudge: 'Think about next-token syntax without world grounding and what happens when synthetic outputs train future models recursively.' },
       { reviewCh: 12, reviewBeat: 2, nudge: 'Distinguish frame priors (Deleuze), asymmetric second-personal exposure (Sartre), and symmetric Common Knowledge C_{a,b} (Hegel).' },
-      { reviewCh: 12, reviewBeat: 3, nudge: 'Separate detachable intrinsic autonomy (DeLanda\'s exteriority) from relational epistemic capacities that require recognition networks (Hegel).' }
+      { reviewCh: 12, reviewBeat: 3, nudge: 'Separate detachable intrinsic autonomy (DeLanda\'s exteriority) from relational epistemic capacities that require recognition networks (Hegel).' },
+      { reviewCh: 13, reviewBeat: 1, nudge: 'Compare conversational/semantic shifts (attributor\'s room) against subject-centered practical costs (metaphysics of knowing).' },
+      { reviewCh: 13, reviewBeat: 2, nudge: 'In the Lottery Paradox, ask which vertex Williamson drops instead of abandoning Consistency or Closure.' }
     ];
 
     function renderQuizAndGlossary() {
@@ -13501,7 +14298,7 @@
         { key: 'all', label: `All (${quizData.length})`, match: () => true },
         { key: 'classical', label: 'Arc I · Classical (1–5)', match: (i) => i <= 4 },
         { key: 'foundations', label: 'Arc II · Foundations (6–9)', match: (i) => i >= 5 && i <= 8 },
-        { key: 'science-ai', label: 'Arc III–IV · Science, Logic, AI & Other (10–16)', match: (i) => i >= 9 },
+        { key: 'science-ai', label: 'Arc III–IV · Science, Logic, AI, Other & Global (10–18)', match: (i) => i >= 9 },
         { key: 'todo', label: `To Do / Retry (${todoIndices.length})`, match: (i) => state.quizAnswers[i] !== quizData[i].answer }
       ];
       const activeSpec = filterSpecs.find(f => f.key === state.quizFilter) || filterSpecs[0];

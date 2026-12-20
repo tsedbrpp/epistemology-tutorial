@@ -25,7 +25,7 @@ assert(/#stageView\s*\{/.test(html) && /\.hidden\s*\{\s*display:\s*none/i.test(h
 
 // 3. Server bibliography & task coverage
 const bibMatches = serverSrc.match(/id:\s*'SRC-[A-Z0-9-]+'/g) || [];
-assert.equal(bibMatches.length, 30, `Expected 30 verified bibliography sources, got ${bibMatches.length}`);
+assert.equal(bibMatches.length, 34, `Expected 34 verified bibliography sources, got ${bibMatches.length}`);
 for (const reqTask of ['socratic', 'judge_case', 'bayes_translate', 'demarcate_claim', 'social_audit', 'other_audit', 'grounding_compare', 'generate_case', 'quiz_debrief']) {
   assert(serverSrc.includes(`task === '${reqTask}'`), `Missing server AI task: ${reqTask}`);
 }
@@ -44,7 +44,7 @@ const instrumentedJs = appJs.replace(
     selectChapter, setBeat, renderControls, applyTheme, applyWideStageUI,
     savePersistedState, loadPersistedState, saveUiPrefs, loadUiPrefs,
     getSandboxNarrative, computeAgrippaWarrant, computeOtherRecognitionMetrics,
-    computeOtherAssemblageMetrics, pointInZone, drawBadge, frame,
+    computeOtherAssemblageMetrics, computeBankStakesMetrics, pointInZone, drawBadge, frame,
     getHitTargets: () => hitTargets,
     getGraphNodes: () => graphNodes,
     setCanvasDims: (w, h) => { cw = w; ch = h; }
@@ -186,18 +186,19 @@ vm.runInContext(instrumentedJs, sandbox);
 const T = sandbox.__TEST__;
 
 // Structural assertions
-assert.equal(T.chapters.length, 14);
+assert.equal(T.chapters.length, 15);
 assert.equal(T.chapters[12].id, 'the-other');
-assert.equal(T.chapters[13].isQuiz, true);
-assert.equal(Object.keys(T.CONCEPTS).length, 74);
-assert.equal(T.bridgePracticeData.length, 5);
-assert.equal(T.bridgePracticeMeta.length, 5);
-assert.equal(T.quizData.length, 16);
-assert.equal(T.quizPracticeMeta.length, 16);
-assert.equal(T.CONTINUITY_FOOTBRIDGE_THREAD.length, 13);
-assert.equal(T.glossaryItems.length, 14);
+assert.equal(T.chapters[13].id, 'value-stakes-pramana');
+assert.equal(T.chapters[14].isQuiz, true);
+assert.equal(Object.keys(T.CONCEPTS).length, 82);
+assert.equal(T.bridgePracticeData.length, 6);
+assert.equal(T.bridgePracticeMeta.length, 6);
+assert.equal(T.quizData.length, 18);
+assert.equal(T.quizPracticeMeta.length, 18);
+assert.equal(T.CONTINUITY_FOOTBRIDGE_THREAD.length, 14);
+assert.equal(T.glossaryItems.length, 15);
 assert(T.CHAPTERS_WITH_EMBEDDED_AI.has(12), 'Ch 13 must be registered in CHAPTERS_WITH_EMBEDDED_AI');
-assert.equal(T.CORE_TRACK_INDICES[T.CORE_TRACK_INDICES.length - 1], 13);
+assert.equal(T.CORE_TRACK_INDICES[T.CORE_TRACK_INDICES.length - 1], 14);
 
 // Rectangular pill hitbox & baseline reset
 mockCtx.textBaseline = 'alphabetic';
@@ -267,7 +268,16 @@ T.state.roomTemp = 20;
 T.state.backupThermometer = false;
 assert(!/frozen|stuck/i.test(T.getSandboxNarrative(3).text));
 
-// Full 14-chapter x 4-step x Dark/Light x 560x312 & 880x440 render sweep
+// Ch 14 Bank Cases zero-lag stakes threshold flip
+T.selectChapter(13, 1);
+assert.equal(T.computeBankStakesMetrics().knowsHolds, true);
+elementsById.get('vspStakesSlider').dispatchEvent({ type: 'input', target: { value: '90' } });
+assert(elementsById.get('beatHeading').textContent.includes('90%'));
+assert.equal(T.computeBankStakesMetrics().knowsHolds, false);
+T.state.vspStakesTheory = 'invariantism';
+assert.equal(T.computeBankStakesMetrics().knowsHolds, true);
+
+// Full 15-chapter x 4-step x Dark/Light x 560x312 & 880x440 render sweep
 for (const theme of ['dark', 'light']) {
   T.applyTheme(theme);
   for (const [w, h] of [[560, 312], [880, 440]]) {
@@ -284,7 +294,9 @@ for (const theme of ['dark', 'light']) {
     T.selectChapter(12, 0); T.state.otherStructureCollapsed = true; ts += 25; T.frame(ts);
     T.selectChapter(12, 1); T.state.otherEncounterLens = 'levinas'; ts += 25; T.frame(ts);
     T.selectChapter(12, 3); T.state.otherTopology = 'interior'; T.state.otherDetachedAgent = true; ts += 25; T.frame(ts);
+    T.selectChapter(13, 2); T.state.vspParadoxKind = 'preface'; T.state.vspParadoxDrop = 'probability'; ts += 25; T.frame(ts);
+    T.selectChapter(13, 3); T.state.vspPramanaSchool = 'buddhist'; T.state.vspWarrantView = 'svatah'; ts += 25; T.frame(ts);
   }
 }
 
-console.log('TEST_SUITE_OK: 14 modules, 74 concepts, 5 Footbridge cases, 16 quiz items, 30 bibliography sources, security clean.');
+console.log('TEST_SUITE_OK: 15 modules, 82 concepts, 6 Footbridge cases, 18 quiz items, 34 bibliography sources, security clean.');

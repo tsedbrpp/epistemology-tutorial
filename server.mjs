@@ -351,6 +351,42 @@ const VERIFIED_BIBLIOGRAPHY = [
     year: '2006',
     work: 'The Second-Person Standpoint: Morality, Respect, and Accountability (Harvard University Press)',
     claim: 'Demonstrates that distinctive epistemic and normative accountability arises irreducibly within reciprocal I-You second-personal address.'
+  },
+  {
+    id: 'SRC-DEROSE-1992',
+    author: 'Keith DeRose & Jason Stanley',
+    lastNames: ['derose', 'stanley', 'hawthorne'],
+    years: ['1992', '1995', '2004', '2005'],
+    year: '1992 / 2005',
+    work: 'Contextualism and Knowledge Attributions (DeRose, 1992) & Knowledge and Practical Interests (Stanley, 2005)',
+    claim: 'Introduces the Bank Cases to contrast conversational Contextualism (attributor stakes shift "knows") against Pragmatic Encroachment (subject stakes affect knowledge itself).'
+  },
+  {
+    id: 'SRC-KYBURG-1961-MAKINSON-1965',
+    author: 'Henry E. Kyburg Jr. (1961) & D. C. Makinson (1965)',
+    lastNames: ['kyburg', 'makinson'],
+    years: ['1961', '1965'],
+    year: '1961 / 1965',
+    work: 'Probability and the Logic of Rational Belief (Kyburg, 1961) & The Paradox of the Preface (Analysis, 25, 205–207)',
+    claim: 'Formulates the Lottery and Preface paradoxes exposing the tension among high-probability justification, deductive conjunction closure, and logical consistency.'
+  },
+  {
+    id: 'SRC-WILLIAMSON-2000',
+    author: 'Timothy Williamson',
+    lastNames: ['williamson'],
+    years: ['2000'],
+    year: '2000',
+    work: 'Knowledge and Its Limits (Oxford University Press)',
+    claim: 'Advances Knowledge-First epistemology: knowledge is a primitive factive mental state unanalyzable into JTB, and one\'s total evidence equals one\'s knowledge (E = K).'
+  },
+  {
+    id: 'SRC-NYAYA-DHARMAKIRTI',
+    author: 'Gautama (Nyāya Sūtra) · Dignāga · Dharmakīrti',
+    lastNames: ['gautama', 'nyaya', 'dignaga', 'dharmakirti'],
+    years: ['200', '500', '650'],
+    year: 'c. 2nd–7th c. CE',
+    work: 'Nyāya Sūtra & Pramāṇasamuccaya / Pramāṇavārttika',
+    claim: 'Systematizes valid sources of knowledge (pramāṇas: perception, inference, comparison, testimony) and debates intrinsic (svataḥ) vs. extrinsic (parataḥ) warrant.'
   }
 ];
 
@@ -367,7 +403,8 @@ const CHAPTER_SHORT_TITLES = [
   'Ch 10: Epistemic Logic',
   'Ch 11: Social & Testimony',
   'Ch 12: AI & Grounding',
-  'Ch 13: The Other & Intersubjectivity'
+  'Ch 13: The Other & Intersubjectivity',
+  'Ch 14: Value, Stakes, Paradoxes & Pramāṇa'
 ];
 
 // ---------------------------------------------------------------------------
@@ -978,7 +1015,7 @@ async function handleEpistemologyTask(body, signal) {
       'Avoid repeating any scenario theme in avoidTitles. Pick a fresh everyday domain (aviation, harbor lighthouse, museum restoration, hospital paging, mountain weather station, robotics lab, cryptography).',
       'Design 4 distinct answer choices where exactly ONE option (index 0..3) accurately diagnoses the epistemic status.',
       'Include a 1-sentence Socratic nudge (hint for a wrong 1st attempt that does NOT name the answer index) and a clear 2-sentence explanation.',
-      'ZERO-BASED INDEXING FOR DEEP LINK: reviewCh MUST be 0-indexed (0=Ch 1 Kinds, 1=Ch 2 JTB, 2=Ch 3 Gettier, 3=Ch 4 Barns/Safety, 4=Ch 5 Rationalism/Empiricism, 5=Ch 6 Agrippa, 6=Ch 7 Skepticism, 7=Ch 8 Bayesian, 8=Ch 9 Popper/Kuhn, 9=Ch 10 Epistemic Logic, 10=Ch 11 Social/Testimony, 11=Ch 12 AI/Grounding, 12=Ch 13 The Other/Intersubjectivity) and reviewBeat MUST be 0-indexed (0..3 for Steps 1..4).',
+      'ZERO-BASED INDEXING FOR DEEP LINK: reviewCh MUST be 0-indexed (0=Ch 1 Kinds, 1=Ch 2 JTB, 2=Ch 3 Gettier, 3=Ch 4 Barns/Safety, 4=Ch 5 Rationalism/Empiricism, 5=Ch 6 Agrippa, 6=Ch 7 Skepticism, 7=Ch 8 Bayesian, 8=Ch 9 Popper/Kuhn, 9=Ch 10 Epistemic Logic, 10=Ch 11 Social/Testimony, 11=Ch 12 AI/Grounding, 12=Ch 13 The Other/Intersubjectivity, 13=Ch 14 Value/Stakes/Paradoxes/Pramana) and reviewBeat MUST be 0-indexed (0..3 for Steps 1..4).',
       'Return strictly valid JSON:',
       '{',
       '  "badge": "AI Case · <Topic>",',
@@ -1023,7 +1060,7 @@ async function handleEpistemologyTask(body, signal) {
         answer: clampInt(p.answer, 0, 3, 1),
         nudge: strOr(p.nudge, 'Ask what the agent\'s belief-forming method would report in a nearby possible world where the backup factor had not intervened.', 260),
         explain: strOr(p.explain, 'Although the belief is both true and supported by prima facie good evidence, its truth is disconnected from the defective basis, failing post-Gettier modal safety and aptness.', 420),
-        reviewCh: clampInt(p.reviewCh, 0, 12, 3),
+        reviewCh: clampInt(p.reviewCh, 0, 13, 3),
         reviewBeat: clampInt(p.reviewBeat, 0, 3, 1)
       }
     };
@@ -1034,7 +1071,7 @@ async function handleEpistemologyTask(body, signal) {
     const systemPrompt = [
       'You are an encouraging, incisive epistemology seminar coach reviewing a learner\'s Mastery Lab performance and credence calibration.',
       'Pay exact attention to missedOrAssistedDetails (each entry gives the exact question topic/stem and its 0-based reviewCh and reviewBeat!). Do NOT confuse a Justification/Lucky-Guess miss with JTB Sufficiency.',
-      'ZERO-BASED INDEXING RULE: In recommendedReviews, chapterIndex MUST be 0-indexed (0 = Ch 1 Kinds, 1 = Ch 2 JTB & Sufficiency, 2 = Ch 3 Gettier, 3 = Ch 4 Barns & Safety, 4 = Ch 5 Rationalism/Empiricism, 5 = Ch 6 Agrippa, 6 = Ch 7 Skepticism, 7 = Ch 8 Bayesian, 8 = Ch 9 Popper & Kuhn, 9 = Ch 10 Epistemic Logic, 10 = Ch 11 Social & Testimony, 11 = Ch 12 AI & Grounding, 12 = Ch 13 The Other & Intersubjectivity) and beatIndex MUST be 0-indexed (0 = Step 1, 1 = Step 2, 2 = Step 3, 3 = Step 4).',
+      'ZERO-BASED INDEXING RULE: In recommendedReviews, chapterIndex MUST be 0-indexed (0 = Ch 1 Kinds, 1 = Ch 2 JTB & Sufficiency, 2 = Ch 3 Gettier, 3 = Ch 4 Barns & Safety, 4 = Ch 5 Rationalism/Empiricism, 5 = Ch 6 Agrippa, 6 = Ch 7 Skepticism, 7 = Ch 8 Bayesian, 8 = Ch 9 Popper & Kuhn, 9 = Ch 10 Epistemic Logic, 10 = Ch 11 Social & Testimony, 11 = Ch 12 AI & Grounding, 12 = Ch 13 The Other & Intersubjectivity, 13 = Ch 14 Value, Stakes, Paradoxes & Pramana) and beatIndex MUST be 0-indexed (0 = Step 1, 1 = Step 2, 2 = Step 3, 3 = Step 4).',
       'Analyze (a) their calibration gap (comparing mean confidence % vs. 1st-try accuracy %) and (b) exact conceptual patterns across 1st-try hits vs. missed/assisted items.',
       'Return strictly valid JSON:',
       '{',
@@ -1058,14 +1095,14 @@ async function handleEpistemologyTask(body, signal) {
     // Deterministic index normalization: ensure label and 0-based (chapterIndex, beatIndex) NEVER disagree!
     const rawRecs = Array.isArray(p.recommendedReviews) ? p.recommendedReviews.slice(0, 2) : [];
     const recs = rawRecs.map(r => {
-      let chIdx = clampInt(r.chapterIndex, 0, 12, 1);
+      let chIdx = clampInt(r.chapterIndex, 0, 13, 1);
       let bIdx = clampInt(r.beatIndex, 0, 3, 1);
       // If LLM included an explicit "Ch X, Step Y" in label/topic, trust the human-readable numbers (X-1, Y-1)
       const rawLabel = String(r.label || r.topic || '');
       const m = rawLabel.match(/\bCh(?:apter)?\s*(\d{1,2})\s*(?:[·,/-]\s*Step\s*(\d))?/i);
       if (m) {
         const parsedCh = Number(m[1]) - 1;
-        if (parsedCh >= 0 && parsedCh <= 12) chIdx = parsedCh;
+        if (parsedCh >= 0 && parsedCh <= 13) chIdx = parsedCh;
         if (m[2]) {
           const parsedStep = Number(m[2]) - 1;
           if (parsedStep >= 0 && parsedStep <= 3) bIdx = parsedStep;
