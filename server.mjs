@@ -86,12 +86,10 @@ function getProviderConfig() {
 // ---------------------------------------------------------------------------
 // 2. Verified Primary-Source Bibliography for Ch 12 Grounded RAG + Verifier
 // ---------------------------------------------------------------------------
-const VERIFIED_BIBLIOGRAPHY = [
+const SOURCE_GROUPS = [
   {
     id: 'SRC-PLATO-MENO',
     author: 'Plato',
-    lastNames: ['plato'],
-    years: ['385'],
     year: 'c. 385 BCE',
     work: 'Meno (97a–98b) & Theaetetus (201c–210d)',
     claim: 'Distinguishes true belief (orthē doxa) from knowledge (epistēmē) via an explanatory tether (aitias logismos) tying down Daedalus-like runaway beliefs.'
@@ -99,8 +97,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-DESCARTES-1641',
     author: 'René Descartes',
-    lastNames: ['descartes'],
-    years: ['1641'],
     year: '1641',
     work: 'Meditations on First Philosophy',
     claim: 'Uses radical methodological doubt (dreaming and evil demon hypotheses) to locate an indubitable foundation in Cogito, ergo sum.'
@@ -108,8 +104,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-HUME-1748',
     author: 'David Hume',
-    lastNames: ['hume'],
-    years: ['1739', '1748'],
     year: '1748',
     work: 'An Enquiry Concerning Human Understanding (Section IV & Section X)',
     claim: 'Separates Relations of Ideas from Matters of Fact; argues inductive projection relies on custom/uniformity of nature without non-circular proof, and evaluates testimony via prior probability.'
@@ -117,8 +111,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-REID-1764',
     author: 'Thomas Reid',
-    lastNames: ['reid'],
-    years: ['1764', '1785'],
     year: '1764',
     work: 'An Inquiry into the Human Mind on the Principles of Common Sense',
     claim: 'Defends non-reductionist default testimonial warrant via the Principles of Veracity and Credulity unless defeated by counter-evidence.'
@@ -126,8 +118,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-BAYES-1763',
     author: 'Thomas Bayes (comm. Richard Price)',
-    lastNames: ['bayes', 'price'],
-    years: ['1763'],
     year: '1763',
     work: 'An Essay towards solving a Problem in the Doctrine of Chances (Philosophical Transactions)',
     claim: 'Establishes inverse probability updating prior credences P(H) with likelihoods P(E|H) and base rates.'
@@ -135,8 +125,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-KANT-1781',
     author: 'Immanuel Kant',
-    lastNames: ['kant'],
-    years: ['1781', '1787'],
     year: '1781',
     work: 'Critique of Pure Reason (A51/B75)',
     claim: 'Synthesizes rationalism and empiricism via synthetic a priori structuring categories: thoughts without content are empty, intuitions without concepts are blind.'
@@ -144,8 +132,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-QUINE-1951',
     author: 'W. V. O. Quine',
-    lastNames: ['quine'],
-    years: ['1951', '1960'],
     year: '1951',
     work: 'Two Dogmas of Empiricism (The Philosophical Review, 60(1), 20–43)',
     claim: 'Advances confirmation holism and the coherentist Web of Belief facing the tribunal of experience as a corporate body.'
@@ -153,8 +139,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-POPPER-1959',
     author: 'Karl Popper',
-    lastNames: ['popper'],
-    years: ['1934', '1959', '1963'],
     year: '1934 / 1959',
     work: 'The Logic of Scientific Discovery (orig. Logik der Forschung, 1934)',
     claim: 'Demarcates empirical science from pseudo-science via risky falsifiable predictions and critiques ad hoc immunizing stratagems.'
@@ -162,8 +146,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-KUHN-1962',
     author: 'Thomas S. Kuhn',
-    lastNames: ['kuhn'],
-    years: ['1962', '1970'],
     year: '1962',
     work: 'The Structure of Scientific Revolutions (University of Chicago Press)',
     claim: 'Models normal science puzzle-solving within paradigms, anomaly accumulation, crisis, and revolutionary paradigm shifts.'
@@ -171,8 +153,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-GETTIER-1963',
     author: 'Edmund L. Gettier',
-    lastNames: ['gettier'],
-    years: ['1963'],
     year: '1963',
     doi: '10.1093/analys/23.6.121',
     work: 'Is Justified True Belief Knowledge? (Analysis, 23(6), 121–123)',
@@ -181,12 +161,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-KRIPKE-1963',
     author: 'Saul A. Kripke & Jaakko Hintikka',
-    lastNames: ['kripke', 'hintikka'],
-    years: ['1962', '1963'],
-    works: [
-      { lastNames: ['hintikka'], years: ['1962'] },
-      { lastNames: ['kripke'], years: ['1963'] }
-    ],
     year: '1962–1963',
     work: 'Knowledge and Belief (Hintikka, 1962) & Semantical Considerations on Modal Logic (Kripke, 1963)',
     claim: 'Formalizes modal/epistemic logic over relational possible-worlds frames (W, ~ₐ, V), distinguishing S5 knowledge (Axiom T reflexivity) from KD45 belief.'
@@ -194,8 +168,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-GOLDMAN-1967',
     author: 'Alvin I. Goldman',
-    lastNames: ['goldman'],
-    years: ['1967', '1979'],
     year: '1967 / 1979',
     work: 'A Causal Theory of Knowing (J. Philosophy, 64(12), 1967) & What Is Justified Belief? (1979)',
     claim: 'Proposes causal connection and process reliabilism—justification arises from reliable truth-conducive belief-forming processes.'
@@ -203,8 +175,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-GOLDMAN-1976',
     author: 'Alvin I. Goldman (attrib. Carl Ginet)',
-    lastNames: ['goldman', 'ginet'],
-    years: ['1976'],
     year: '1976',
     doi: '10.2307/2025679',
     work: 'Discrimination and Perceptual Knowledge (The Journal of Philosophy, 73(20), 771–791)',
@@ -213,12 +183,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-NOZICK-1981',
     author: 'Robert Nozick & Ernest Sosa',
-    lastNames: ['nozick', 'sosa'],
-    years: ['1981', '1999'],
-    works: [
-      { lastNames: ['nozick'], years: ['1981'] },
-      { lastNames: ['sosa'], years: ['1999'] }
-    ],
     year: '1981 / 1999',
     work: 'Philosophical Explanations (Nozick, 1981) & How to Defeat Opposition to Moore (Sosa, 1999)',
     claim: 'Contrasts modal Sensitivity (if P were false, S would not believe P—denying Epistemic Closure to block radical skepticism) with modal Safety (in nearby worlds where S believes P via M, P is not easily false, preserving ordinary closure).'
@@ -226,12 +190,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-MOORE-1939-DRETSKE-1970',
     author: 'G. E. Moore (1939) & Fred Dretske (1970)',
-    lastNames: ['moore', 'dretske'],
-    years: ['1939', '1970'],
-    works: [
-      { lastNames: ['moore'], years: ['1939'] },
-      { lastNames: ['dretske'], years: ['1970'] }
-    ],
     year: '1939 / 1970',
     work: 'Proof of an External World (Proc. British Academy, 25, 1939) & Epistemic Operators (J. Philosophy, 67(24), 1007–1023, 1970)',
     claim: 'Moore reverses skeptical Modus Tollens from "Here is one hand" via Epistemic Closure to refute external-world doubt, while Dretske argues epistemic operators are semi-penetrating and fail full deductive closure.'
@@ -239,8 +197,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-GOODMAN-1955',
     author: 'Nelson Goodman',
-    lastNames: ['goodman'],
-    years: ['1955'],
     year: '1955',
     work: 'Fact, Fiction, and Forecast (Harvard University Press)',
     claim: 'Formulates the New Riddle of Induction via the time-indexed predicate "grue" (green before T, blue after T), proving finite past regularities underdetermine future projections without projectible predicates.'
@@ -248,8 +204,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-BONJOUR-1985',
     author: 'Laurence BonJour',
-    lastNames: ['bonjour'],
-    years: ['1985'],
     year: '1985',
     work: 'The Structure of Empirical Knowledge (Harvard University Press)',
     claim: 'Presses the Isolation and Alternative-Coherent-Systems objections against pure Coherentism: internal mutual consistency cannot yield empirical warrant without experiential observation input from the world.'
@@ -257,8 +211,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-GIGERENZER-1995',
     author: 'Gerd Gigerenzer & Ulrich Hoffrage',
-    lastNames: ['gigerenzer', 'hoffrage'],
-    years: ['1995'],
     year: '1995',
     work: 'How to Improve Bayesian Reasoning Without Instruction: Frequency Formats (Psychological Review, 102(4), 684–704)',
     claim: 'Demonstrates that translating conditional probabilities into discrete natural-frequency counts (e.g., 100-case grids) dramatically reduces base-rate neglect.'
@@ -266,12 +218,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-SOSA-2007',
     author: 'Ernest Sosa & Linda Zagzebski',
-    lastNames: ['sosa', 'zagzebski'],
-    years: ['1994', '1996', '2003', '2007'],
-    works: [
-      { lastNames: ['zagzebski'], years: ['1994', '1996', '2003'] },
-      { lastNames: ['sosa'], years: ['2007'] }
-    ],
     year: '1994 / 2003 / 2007',
     work: 'The Inescapability of Gettier Problems (Zagzebski, 1994), The Search for the Source of Epistemic Good (Zagzebski, 2003) & A Virtue Epistemology (Sosa, 2007)',
     claim: 'Diagnoses Gettier cases via double luck, poses the Swamping Problem for pure reliabilism, and defines knowledge as Apt belief (Accurate because Adroit).'
@@ -279,8 +225,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-FRICKER-2007',
     author: 'Miranda Fricker',
-    lastNames: ['fricker'],
-    years: ['2007'],
     year: '2007',
     work: 'Epistemic Injustice: Power and the Ethics of Knowing (Oxford University Press)',
     claim: 'Defines Testimonial Injustice (identity prejudice deflating speaker credibility) and Hermeneutical Injustice (structural gaps in collective interpretive resources).'
@@ -288,8 +232,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-NGUYEN-2020',
     author: 'C. Thi Nguyen',
-    lastNames: ['nguyen'],
-    years: ['2020'],
     year: '2020',
     doi: '10.1017/epi.2018.32',
     work: 'Echo Chambers and Epistemic Bubbles (Episteme, 17(2), 141–161)',
@@ -298,12 +240,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-HARNAD-1990-SHUMAILOV-2024',
     author: 'Stevan Harnad (1990) & Ilia Shumailov et al. (2024)',
-    lastNames: ['harnad', 'shumailov'],
-    years: ['1990', '2024'],
-    works: [
-      { lastNames: ['harnad'], years: ['1990'] },
-      { lastNames: ['shumailov'], years: ['2024'] }
-    ],
     year: '1990 / 2024',
     doi: '10.1038/s41586-024-07566-y',
     work: 'The Symbol Grounding Problem (Physica D, 42, 335–346) & AI models collapse when trained on recursively generated data (Nature, 631, 755–759)',
@@ -312,8 +248,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-HEGEL-1807',
     author: 'G. W. F. Hegel',
-    lastNames: ['hegel'],
-    years: ['1807'],
     year: '1807',
     work: 'Phenomenology of Spirit (Section B.IV.A: Lordship and Bondage, §§178–196)',
     claim: 'Argues self-consciousness requires reciprocal recognition (Anerkennung) from another free self-consciousness; coerced Master-Servant recognition defeats its own authority.'
@@ -321,8 +255,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-HEIDEGGER-1927',
     author: 'Martin Heidegger',
-    lastNames: ['heidegger'],
-    years: ['1927'],
     year: '1927',
     work: 'Being and Time (Sein und Zeit, Division I, Ch. IV, §§25–27)',
     claim: 'Reframes intersubjectivity as equiprimordial Being-with (Mitsein) inside a shared practical equipmental world, vulnerable to conformist leveling in das Man ("the They").'
@@ -330,8 +262,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-SARTRE-1943',
     author: 'Jean-Paul Sartre',
-    lastNames: ['sartre'],
-    years: ['1943', '1960'],
     year: '1943',
     work: 'Being and Nothingness (Part III, Ch. 1: The Existence of Others)',
     claim: 'Critiques solipsism and Hegel/Husserl/Heidegger; analyzes The Look (le regard) and shame as immediate non-inferential awareness of being objectified by another freedom.'
@@ -339,8 +269,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-BEAUVOIR-1949',
     author: 'Simone de Beauvoir',
-    lastNames: ['beauvoir'],
-    years: ['1947', '1949'],
     year: '1947 / 1949',
     work: 'The Ethics of Ambiguity (1947) & The Second Sex (1949)',
     claim: 'Distinguishes reciprocal existential alterity from asymmetric structural Othering and demonstrates that concrete freedom depends on mutually free Others.'
@@ -348,8 +276,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-LEVINAS-1961',
     author: 'Emmanuel Levinas',
-    lastNames: ['levinas'],
-    years: ['1961', '1974'],
     year: '1961',
     work: 'Totality and Infinity: An Essay on Exteriority (Totalité et Infini)',
     claim: 'Establishes ethics as first philosophy: the Face (le visage) of the Other overflows conceptual totalization and issues an asymmetric ethical summons.'
@@ -357,8 +283,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-DELEUZE-1969',
     author: 'Gilles Deleuze',
-    lastNames: ['deleuze', 'tournier'],
-    years: ['1968', '1969'],
     year: '1968–1969',
     work: 'Difference and Repetition (1968) & The Logic of Sense, Appendix I: Michel Tournier and the World Without Others (1969)',
     claim: 'Models the Other (Autrui) as an a priori structure of the perceptual field that expresses a possible world and stabilizes depth and horizon.'
@@ -366,8 +290,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-DELANDA-2006',
     author: 'Manuel DeLanda',
-    lastNames: ['delanda'],
-    years: ['2002', '2006', '2016'],
     year: '2006',
     work: 'A New Philosophy of Society: Assemblage Theory and Social Complexity (Continuum)',
     claim: 'Replaces Hegelian relations of interiority with relations of exteriority, distinguishing detachable intrinsic properties from emergent relational capacities in multi-scale assemblages.'
@@ -375,8 +297,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-DARWALL-2006',
     author: 'Stephen Darwall',
-    lastNames: ['darwall'],
-    years: ['2006'],
     year: '2006',
     work: 'The Second-Person Standpoint: Morality, Respect, and Accountability (Harvard University Press)',
     claim: 'Demonstrates that distinctive epistemic and normative accountability arises irreducibly within reciprocal I-You second-personal address.'
@@ -384,12 +304,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-DEROSE-1992',
     author: 'Keith DeRose & Jason Stanley',
-    lastNames: ['derose', 'stanley'],
-    years: ['1992', '2005'],
-    works: [
-      { lastNames: ['derose'], years: ['1992'] },
-      { lastNames: ['stanley'], years: ['2005'] }
-    ],
     year: '1992 / 2005',
     work: 'Contextualism and Knowledge Attributions (DeRose, 1992) & Knowledge and Practical Interests (Stanley, 2005)',
     claim: 'Introduces the Bank Cases to contrast conversational Contextualism (attributor stakes shift "knows") against Pragmatic Encroachment (subject stakes affect knowledge itself).'
@@ -397,12 +311,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-KYBURG-1961-MAKINSON-1965',
     author: 'Henry E. Kyburg Jr. (1961) & D. C. Makinson (1965)',
-    lastNames: ['kyburg', 'makinson'],
-    years: ['1961', '1965'],
-    works: [
-      { lastNames: ['kyburg'], years: ['1961'] },
-      { lastNames: ['makinson'], years: ['1965'] }
-    ],
     year: '1961 / 1965',
     work: 'Probability and the Logic of Rational Belief (Kyburg, 1961) & The Paradox of the Preface (Analysis, 25, 205–207)',
     claim: 'Formulates the Lottery and Preface paradoxes exposing the tension among high-probability justification, deductive conjunction closure, and logical consistency.'
@@ -410,8 +318,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-WILLIAMSON-2000',
     author: 'Timothy Williamson',
-    lastNames: ['williamson'],
-    years: ['2000'],
     year: '2000',
     work: 'Knowledge and Its Limits (Oxford University Press)',
     claim: 'Advances Knowledge-First epistemology: knowledge is a primitive factive mental state unanalyzable into JTB, and one\'s total evidence equals one\'s knowledge (E = K).'
@@ -419,13 +325,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-NYAYA-DHARMAKIRTI',
     author: 'Gautama (Nyāya Sūtra) · Dignāga · Dharmakīrti',
-    lastNames: ['gautama', 'nyaya', 'dignaga', 'dharmakirti'],
-    years: ['200', '500', '650'],
-    works: [
-      { lastNames: ['gautama', 'nyaya'], years: ['200'] },
-      { lastNames: ['dignaga'], years: ['500'] },
-      { lastNames: ['dharmakirti'], years: ['650'] }
-    ],
     year: 'c. 2nd–7th c. CE',
     work: 'Nyāya Sūtra & Pramāṇasamuccaya / Pramāṇavārttika',
     claim: 'Systematizes valid sources of knowledge (pramāṇas: perception, inference, comparison, testimony) and debates intrinsic (svataḥ) vs. extrinsic (parataḥ) warrant.'
@@ -433,8 +332,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-RYLE-1949',
     author: 'Gilbert Ryle',
-    lastNames: ['ryle'],
-    years: ['1949'],
     year: '1949',
     work: 'The Concept of Mind (Hutchinson)',
     claim: 'Distinguishes knowing-how (procedural competence) from knowing-that (propositional knowledge), refuting the intellectualist legend.'
@@ -442,12 +339,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-RUSSELL-1910-1948',
     author: 'Bertrand Russell',
-    lastNames: ['russell'],
-    years: ['1910', '1948'],
-    works: [
-      { lastNames: ['russell'], years: ['1910'] },
-      { lastNames: ['russell'], years: ['1948'] }
-    ],
     year: '1910 / 1948',
     work: 'Knowledge by Acquaintance and Knowledge by Description (1910) & Human Knowledge: Its Scope and Limits (1948)',
     claim: 'Separates direct acquaintance from propositional description and introduces the classic stopped-clock case of accidental true belief.'
@@ -455,8 +346,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-PUTNAM-1981',
     author: 'Hilary Putnam',
-    lastNames: ['putnam'],
-    years: ['1981'],
     year: '1981',
     work: 'Reason, Truth and History (Cambridge University Press, Ch. 1: Brains in a Vat)',
     claim: 'Articulates the modern Brain-in-a-Vat skeptical hypothesis and argues semantic externalism undermines its coherent assertion.'
@@ -464,8 +353,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-RAMSEY-1926',
     author: 'Frank P. Ramsey',
-    lastNames: ['ramsey'],
-    years: ['1926'],
     year: '1926',
     work: 'Truth and Probability (The Foundations of Mathematics, 1931)',
     claim: 'Founds subjective Bayesian epistemology by linking degrees of belief (credences) to coherent betting behavior.'
@@ -473,8 +360,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-AUMANN-1976',
     author: 'Robert J. Aumann',
-    lastNames: ['aumann'],
-    years: ['1976'],
     year: '1976',
     doi: '10.1214/aos/1176343654',
     work: 'Agreeing to Disagree (Annals of Statistics, 4(6), 1236–1239)',
@@ -483,8 +368,6 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-HUMPHREYS-2009',
     author: 'Paul Humphreys',
-    lastNames: ['humphreys'],
-    years: ['2009'],
     year: '2009',
     doi: '10.1007/s11229-008-9435-2',
     work: 'The Philosophical Novelty of Computer Simulation Methods (Synthese, 169, 615–626)',
@@ -493,14 +376,55 @@ const VERIFIED_BIBLIOGRAPHY = [
   {
     id: 'SRC-SEARLE-1980',
     author: 'John R. Searle',
-    lastNames: ['searle'],
-    years: ['1980'],
     year: '1980',
     doi: '10.1017/S0140525X00005756',
     work: 'Minds, Brains, and Programs (Behavioral and Brain Sciences, 3(3), 417–424)',
     claim: 'Presents the Chinese Room thought experiment arguing syntactic symbol manipulation alone does not generate semantic understanding.'
   }
 ];
+
+// A source group is a reading list, never a Cartesian product of names and years.
+// Split grouped entries by work. Deliberately omit dates with no identified work.
+const groupedWorks = {
+  'SRC-PLATO-MENO': [['Plato', 'Meno', 'c. 385 BCE']],
+  'SRC-POPPER-1959': [['Karl Popper', 'Logik der Forschung', '1934'], ['Karl Popper', 'The Logic of Scientific Discovery', '1959']],
+  'SRC-KRIPKE-1963': [['Jaakko Hintikka', 'Knowledge and Belief', '1962'], ['Saul A. Kripke', 'Semantical Considerations on Modal Logic', '1963']],
+  'SRC-GOLDMAN-1967': [['Alvin I. Goldman', 'A Causal Theory of Knowing', '1967'], ['Alvin I. Goldman', 'What Is Justified Belief?', '1979']],
+  'SRC-NOZICK-1981': [['Robert Nozick', 'Philosophical Explanations', '1981'], ['Ernest Sosa', 'How to Defeat Opposition to Moore', '1999']],
+  'SRC-MOORE-1939-DRETSKE-1970': [['G. E. Moore', 'Proof of an External World', '1939'], ['Fred Dretske', 'Epistemic Operators', '1970']],
+  'SRC-SOSA-2007': [
+    ['Linda Zagzebski', 'The Inescapability of Gettier Problems', '1994'],
+    ['Linda Zagzebski', 'The Search for the Source of Epistemic Good', '2003'],
+    ['Ernest Sosa', 'A Virtue Epistemology', '2007']
+  ],
+  'SRC-HARNAD-1990-SHUMAILOV-2024': [
+    ['Stevan Harnad', 'The Symbol Grounding Problem', '1990'],
+    ['Ilia Shumailov et al.', 'AI models collapse when trained on recursively generated data', '2024']
+  ],
+  'SRC-BEAUVOIR-1949': [['Simone de Beauvoir', 'The Ethics of Ambiguity', '1947'], ['Simone de Beauvoir', 'The Second Sex', '1949']],
+  'SRC-DELEUZE-1969': [['Gilles Deleuze', 'Difference and Repetition', '1968'], ['Gilles Deleuze', 'The Logic of Sense', '1969']],
+  'SRC-DEROSE-1992': [['Keith DeRose', 'Contextualism and Knowledge Attributions', '1992'], ['Jason Stanley', 'Knowledge and Practical Interests', '2005']],
+  'SRC-KYBURG-1961-MAKINSON-1965': [['Henry E. Kyburg Jr.', 'Probability and the Logic of Rational Belief', '1961'], ['D. C. Makinson', 'The Paradox of the Preface', '1965']],
+  'SRC-NYAYA-DHARMAKIRTI': [['Gautama', 'Nyāya Sūtra', 'c. 200 CE'], ['Dignāga', 'Pramāṇasamuccaya', 'c. 500 CE'], ['Dharmakīrti', 'Pramāṇavārttika', 'c. 650 CE']],
+  'SRC-RUSSELL-1910-1948': [['Bertrand Russell', 'Knowledge by Acquaintance and Knowledge by Description', '1910'], ['Bertrand Russell', 'Human Knowledge: Its Scope and Limits', '1948']]
+};
+const VERIFIED_BIBLIOGRAPHY = SOURCE_GROUPS.map(group => {
+  const works = groupedWorks[group.id] || [[group.author.split(' (')[0], group.work.split(' (')[0], group.year]];
+  return { ...group, works: works.map(([author, work, year]) => ({
+    id: group.id, author, work, year,
+    doi: group.id === 'SRC-HARNAD-1990-SHUMAILOV-2024' && year === '1990' ? null : group.doi || null
+  })) };
+});
+const citations = VERIFIED_BIBLIOGRAPHY.flatMap(group => group.works);
+const normalize = value => String(value ?? '').normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
+function matchCitation(input) {
+  if (!input || typeof input !== 'object') return undefined;
+  return citations.find(row => row.id === input.id &&
+    normalize(row.author) === normalize(input.author) &&
+    normalize(row.work) === normalize(input.work) &&
+    normalize(row.year) === normalize(input.year) &&
+    (input.doi == null || (row.doi && normalize(row.doi) === normalize(input.doi))));
+}
 
 const CHAPTER_SHORT_TITLES = [
   'Ch 1: Kinds of Knowledge',
@@ -709,89 +633,39 @@ function strOr(val, fallback, maxLen = 900) {
   return val.trim().slice(0, maxLen);
 }
 
-function verifyCitationsAgainstCorpus(text, query = '') {
-  const allSrcTags = [...new Set(text.match(/SRC-[A-Z0-9-]+/g) || [])];
-  const validSet = new Set(VERIFIED_BIBLIOGRAPHY.map(b => b.id));
-  const validIds = allSrcTags.filter(id => validSet.has(id));
-  const invalidAnchors = allSrcTags.filter(id => !validSet.has(id));
-
-  const verifiedWorks = validIds.map(id => {
-    const item = VERIFIED_BIBLIOGRAPHY.find(b => b.id === id);
-    return { id: item.id, citation: `${item.author} (${item.year}) — ${item.work}` };
-  });
-
-  // Exact per-work (lastName -> years) map (avoids Cartesian cross-products in composite entries!)
-  const authorYearMap = new Map();
-  const knownGlobalYears = new Set();
-  const knownDois = new Set();
-  for (const item of VERIFIED_BIBLIOGRAPHY) {
-    if (item.doi) knownDois.add(item.doi.toLowerCase());
-    const workTuples = Array.isArray(item.works)
-      ? item.works
-      : [{ lastNames: item.lastNames || [], years: item.years || [] }];
-    for (const wt of workTuples) {
-      for (const ln of wt.lastNames || []) {
-        const key = ln.toLowerCase();
-        const existing = authorYearMap.get(key) || new Set();
-        for (const y of wt.years || []) {
-          existing.add(String(y));
-          knownGlobalYears.add(String(y));
-        }
-        authorYearMap.set(key, existing);
-      }
-    }
-  }
-
-  const yearPattern = /\b(1[6-9]\d{2}|20[0-2]\d|\d{2,4}\s*BCE)\b/gi;
-  const normYear = (raw) => String(raw).replace(/\s*BCE$/i, '').trim();
-  const queryYears = new Set((String(query || '').match(yearPattern) || []).map(normYear));
-  const abstainsOnPremise = /\b(absent|no record|not exist|nonexistent|fictional|unverified|cannot verify|outside_verified_corpus|not present in)\b/i.test(text);
-
-  // Supports CamelCase surnames (BonJour, DeLanda, DeRose, McDowell), particles (de Beauvoir, van Benthem), and BCE/CE years
+function verifyCitationsAgainstCorpus(text, query = '', references = []) {
+  // Prose scans are diagnostics only. Only explicit tuples can earn a match.
+  const tags = [...new Set(text.match(/\bSRC-[A-Z0-9-]+/gi) || [])];
+  const supplied = Array.isArray(references) ? references : [];
+  const matches = supplied.map(matchCitation);
+  const matched = [...new Set(matches.filter(Boolean))];
+  const invalidAnchors = tags.filter(id => !matched.some(row => row.id === id));
+  const tupleMismatch = !matched.length || matches.some(row => !row || !tags.includes(row.id));
+  const normYear = y => normalize(y).replace(/^c\.\s*/, '').replace(/\s+/g, '');
+  const prose = text.replace(/\bSRC-[A-Z0-9-]+/gi, '');
   const authorYearMismatches = [];
-  const pairRegex = /\b(?:(?:de|van|von)\s+)?([A-Z][A-Za-z]{2,18})\s*(?:\(|,\s*)(\d{2,4}(?:\s*BCE)?)\b/g;
-  let pm;
-  while ((pm = pairRegex.exec(text)) !== null) {
-    const last = pm[1].toLowerCase();
-    const yr = normYear(pm[2]);
-    if (authorYearMap.has(last) && !authorYearMap.get(last).has(yr)) {
-      authorYearMismatches.push(`${pm[1]} (${pm[2].trim()})`);
-    }
+  const checkRows = matched.length ? matched : citations;
+  const pairs = /\b([A-Z]\p{L}{2,})\s*(?:\(|,\s*)(?:c\.\s*)?(\d{2,4}(?:\s*(?:BCE|CE))?)\b/gu;
+  for (const [,author,year] of prose.matchAll(pairs)) {
+    const ok = checkRows.some(row => normYear(row.year) === normYear(year) &&
+      normalize(row.author).split(/[^\p{L}]+/u).includes(normalize(author)));
+    if (!ok) authorYearMismatches.push(author + ' (' + year + ')');
   }
-
-  const mentionedYears = [...new Set((text.match(yearPattern) || []).map(normYear))];
-  const unanchoredYears = mentionedYears.filter(y => {
-    if (knownGlobalYears.has(y)) return false;
-    if (abstainsOnPremise && queryYears.has(y)) return false;
-    return true;
-  });
-
-  const queryDois = new Set((String(query || '').match(/\b10\.\d{4,9}\/[-._;()/:A-Z0-9]+\b/gi) || []).map(d => d.toLowerCase()));
-  const rawDois = [...new Set(text.match(/\b10\.\d{4,9}\/[-._;()/:A-Z0-9]+\b/gi) || [])];
-  const unverifiedDois = rawDois.filter(d => {
-    const dl = d.toLowerCase();
-    if (knownDois.has(dl)) return false;
-    if (abstainsOnPremise && queryDois.has(dl)) return false;
-    return true;
-  });
-
-  const outsideCorpusFlagged = /OUTSIDE_VERIFIED_CORPUS/i.test(text);
-  const cleanedDisplayAnswer = text
-    .replace(/^OUTSIDE_VERIFIED_CORPUS\s*[:—-]?\s*/i, '')
-    .trim();
-
+  const rawDois = [...new Set(prose.match(/\b10\.\d{4,9}\/[-._;()/:A-Z0-9]+\b/gi) || [])];
+  const unverifiedDois = rawDois.filter(d => !checkRows.some(row => normalize(row.doi) === normalize(d)));
+  const years = prose.replace(/\b10\.\d{4,9}\/[-._;()/:A-Z0-9]+\b/gi,'').match(/\b(?:1[6-9]\d{2}|20\d{2}|\d{2,4}\s*(?:BCE|CE))\b/gi) || [];
+  const mentionedYears = [...new Set(years.map(normYear))];
+  const unanchoredYears = mentionedYears.filter(y => !checkRows.some(row => normYear(row.year) === y));
+  const refused = /OUTSIDE_VERIFIED_CORPUS/i.test(text);
+  const failed = refused || tupleMismatch || invalidAnchors.length || authorYearMismatches.length ||
+    unanchoredYears.length || unverifiedDois.length;
   return {
-    verifiedAnchors: verifiedWorks,
-    invalidAnchors,
-    authorYearMismatches: [...new Set(authorYearMismatches)],
-    mentionedYears,
-    unanchoredYears,
-    unverifiedDois,
-    unverifiedDoiCount: unverifiedDois.length,
-    outsideCorpusFlagged,
-    cleanedDisplayAnswer: cleanedDisplayAnswer || (outsideCorpusFlagged
-      ? 'Rejected unverified citation: this author, monograph, or DOI is absent from the verified primary-source bibliography.'
-      : text)
+    status: failed ? 'OUTSIDE_VERIFIED_CORPUS' : 'CITATION_RECORDS_MATCHED',
+    verifiedAnchors: failed ? [] : matched.map(r => ({ ...r, citation: r.author + ' (' + r.year + ') — ' + r.work })),
+    invalidAnchors, tupleMismatch, authorYearMismatches, mentionedYears, unanchoredYears,
+    unverifiedDois, unverifiedDoiCount: unverifiedDois.length,
+    outsideCorpusFlagged: Boolean(failed),
+    cleanedDisplayAnswer: failed ? 'The supplied references could not be matched to complete records in this collection.' : text.trim()
   };
 }
 
@@ -1107,8 +981,8 @@ async function handleEpistemologyTask(body, signal) {
       'Every bibliographic or historical claim MUST cite its exact [SRC-ID] tag in brackets (e.g. [SRC-GETTIER-1963], [SRC-GOLDMAN-1976]).',
       `CRITICAL HALLUCINATION GUARD: If the user asks about an author, monograph, DOI, or theorem NOT present in VERIFIED_BIBLIOGRAPHY, begin your answer with "OUTSIDE_VERIFIED_CORPUS: " followed by 2 clear sentences stating (1) that the requested author/work/DOI has zero match across the ${VERIFIED_BIBLIOGRAPHY.length} verified primary sources, and (2) naming the closest verified works checked (with their [SRC-ID] tags) rather than fabricating details.`,
       'VERIFIED_BIBLIOGRAPHY:',
-      JSON.stringify(VERIFIED_BIBLIOGRAPHY.map(({ id, author, year, work, claim }) => ({ id, author, year, work, claim }))),
-      'Return valid JSON: { "answer": "string" }'
+      JSON.stringify(VERIFIED_BIBLIOGRAPHY.map(({ works, claim }) => ({ works, claim }))),
+      'Return JSON with answer and citations. Copy each cited works record exactly into citations, including id, author, work and year. Include the corresponding [SRC-ID] in answer. Use an empty list on abstention.'
     ].join('\n');
 
     const [ungroundedRes, groundedRes] = await Promise.all([
@@ -1117,7 +991,7 @@ async function handleEpistemologyTask(body, signal) {
         preferredProvider
       ),
       invokeLLMWithFailover(
-        { systemPrompt: groundedSys, userPrompt: query, jsonMode: true, temperature: 0.1, maxTokens: 420, signal },
+        { systemPrompt: groundedSys, userPrompt: query, jsonMode: true, temperature: 0.1, maxTokens: 900, signal },
         preferredProvider
       )
     ]);
@@ -1125,7 +999,8 @@ async function handleEpistemologyTask(body, signal) {
     const uJson = extractJsonObject(ungroundedRes.text);
     const gJson = extractJsonObject(groundedRes.text);
     const uAnswer = strOr(uJson.answer, ungroundedRes.text, 1100);
-    const gAnswer = strOr(gJson.answer, groundedRes.text, 1100);
+    const gAnswer = strOr(gJson.answer, '', 1100);
+    const audit = verifyCitationsAgainstCorpus(gAnswer, query, gJson.citations);
 
     return {
       ok: true,
@@ -1140,8 +1015,8 @@ async function handleEpistemologyTask(body, signal) {
           audit: verifyCitationsAgainstCorpus(uAnswer, query)
         },
         grounded: {
-          answer: gAnswer,
-          audit: verifyCitationsAgainstCorpus(gAnswer, query)
+          answer: audit.cleanedDisplayAnswer,
+          audit
         }
       }
     };
@@ -1211,6 +1086,7 @@ async function handleEpistemologyTask(body, signal) {
     const summary = input.summary && typeof input.summary === 'object' ? input.summary : {};
     const systemPrompt = [
       'You are an encouraging, incisive epistemology seminar coach reviewing a learner\'s Mastery Lab performance and credence calibration.',
+      'Use qualitative feedback only. Counts, accuracy and confidence are rendered directly by the application. Do not invent or restate numerical results.',
       'Pay exact attention to missedOrAssistedDetails (each entry gives the exact question topic/stem and its 0-based reviewCh and reviewBeat!). Do NOT confuse a Justification/Lucky-Guess miss with JTB Sufficiency.',
       'ZERO-BASED INDEXING RULE: In recommendedReviews, chapterIndex MUST be 0-indexed (0 = Ch 1 Kinds, 1 = Ch 2 JTB & Sufficiency, 2 = Ch 3 Gettier, 3 = Ch 4 Barns & Safety, 4 = Ch 5 Rationalism/Empiricism, 5 = Ch 6 Agrippa, 6 = Ch 7 Skepticism, 7 = Ch 8 Bayesian, 8 = Ch 9 Popper & Kuhn, 9 = Ch 10 Epistemic Logic, 10 = Ch 11 Social & Testimony, 11 = Ch 12 AI & Grounding, 12 = Ch 13 The Other & Intersubjectivity, 13 = Ch 14 Value, Stakes, Paradoxes & Pramana) and beatIndex MUST be 0-indexed (0 = Step 1, 1 = Step 2, 2 = Step 3, 3 = Step 4).',
       'Analyze (a) their calibration gap (comparing mean confidence % vs. 1st-try accuracy %) and (b) exact conceptual patterns across 1st-try hits vs. missed/assisted items.',
@@ -1333,10 +1209,9 @@ function readJsonBody(req, maxBytes = 32 * 1024) {
     const chunks = [];
     req.on('data', chunk => {
       total += chunk.length;
-      if (rejected) {
-        if (total > maxBytes * 8) req.destroy();
-        return;
-      }
+      // Drain without buffering the remainder. Closing the socket here
+      // races the JSON response when the client is still uploading.
+      if (rejected) return;
       if (total > maxBytes) {
         rejected = true;
         chunks.length = 0;
@@ -1373,6 +1248,7 @@ export function createEpistemologyServer() {
           author: b.author,
           year: b.year,
           work: b.work,
+          works: b.works,
           claim: b.claim,
           doi: b.doi || null
         }))
@@ -1437,6 +1313,7 @@ export function createEpistemologyServer() {
             const status = Number.isInteger(err.status) && err.status >= 400 && err.status < 600 ? err.status : 502;
             sendJson(res, status, {
               ok: false,
+              ...(status === 413 ? { status: 'PAYLOAD_TOO_LARGE', maxBytes: 32 * 1024 } : {}),
               error: err.message || 'AI request failed.'
             });
           }

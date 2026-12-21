@@ -116,8 +116,9 @@
     .hidden { display: none !important; }
     .fixed { position: fixed; }
     .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
-    #stageCanvas { width: 100%; height: 100%; min-width: 560px; }
-    #stageView { display: grid; gap: 0.75rem; align-items: start; }
+    #stageCanvas { width: 100%; height: 100%; min-width: 0; display:block; }
+    #stageLeftCol, #stageSidePanel { min-width: 0; overflow-wrap: anywhere; }
+    #stageView { grid-template-columns: minmax(0, 1fr); display: grid; gap: 0.75rem; align-items: start; }
     #bridgeSection, #quizSection, #glossarySection { scroll-margin-top: 4rem; }
     @media (min-width: 640px) {
       .sm\:hidden { display: none !important; }
@@ -329,13 +330,13 @@
                 <span class="inline-block w-1.5 h-1.5 rounded-full bg-[var(--primary)] opacity-80 shrink-0" aria-hidden="true"></span>
                 <span id="canvasHint" class="truncate">Interactive Stage</span>
               </span>
-              <span class="sm:hidden text-[11px] font-mono text-[var(--link)] shrink-0">Swipe stage &#8596;</span>
+              <span class="sm:hidden text-[11px] font-mono text-[var(--link)] shrink-0">Tap to explore</span>
             </div>
           </div>
 
-          <!-- Responsive High-DPI Canvas Container (horizontally scrollable below 560px to preserve multi-column diagrams) -->
+          <!-- Responsive High-DPI Canvas Container (fit logical coordinates to the visible stage) -->
           <div id="canvasWrap" class="relative w-full bg-[var(--background)] select-none overflow-x-auto overflow-y-hidden" style="height: clamp(312px, 39vh, 362px);">
-            <canvas id="stageCanvas" role="img" aria-label="Interactive epistemology diagram stage" class="min-w-[560px] w-full h-full block cursor-default"></canvas>
+            <canvas id="stageCanvas" role="img" aria-label="Interactive epistemology diagram stage" class="w-full h-full block cursor-default"></canvas>
             <!-- Floating Canvas Hover / Touch Concept Card -->
             <div id="canvasConceptCard" class="hidden absolute z-20 w-64 p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg space-y-1.5 popup-animate">
               <div class="flex items-center justify-between gap-2">
@@ -2339,10 +2340,10 @@
         reflexive: true,
         showBob: false,
         worlds: [
-          { id: 'w₁', actual: true, p: true, active: true, pruned: false, desc: 'Actual: Rain' },
-          { id: 'w₂', actual: false, p: false, active: true, pruned: false, desc: 'Sprinkler' },
-          { id: 'w₃', actual: false, p: true, active: false, pruned: false, desc: 'Rain (Alt)' },
-          { id: 'w₄', actual: false, p: false, active: false, pruned: false, desc: 'Dry Street' }
+          world('w₁', true, true, false),
+          world('w₂', false, true, false),
+          world('w₃', true, false, false),
+          world('w₄', false, false, false)
         ],
         edgesA: [[0, 1]],
         edgesB: []
@@ -2477,6 +2478,14 @@
       return tp / Math.max(1e-9, tp + fp);
     }
 
+    function world(id, p, active, pruned) {
+      return Object.defineProperty({ actual: id === 'w₁', p, active, pruned }, 'id', { value: id, enumerable: true });
+    }
+
+    function worldLabel(w) {
+      return w.id + ': ' + (!w.active ? 'pruned' : w.p ? 'p' : '¬p');
+    }
+
     function applyModalPreset(preset) {
       const m = state.modal;
       m.preset = preset;
@@ -2487,10 +2496,10 @@
         m.reflexive = true;
         m.showBob = false;
         m.worlds = [
-          { id: 'w₁', actual: true, p: true, active: true, pruned: false, desc: 'Actual: Rain' },
-          { id: 'w₂', actual: false, p: false, active: true, pruned: false, desc: 'Sprinkler' },
-          { id: 'w₃', actual: false, p: true, active: false, pruned: false, desc: 'Rain (Alt)' },
-          { id: 'w₄', actual: false, p: false, active: false, pruned: false, desc: 'Dry' }
+          world('w₁', true, true, false),
+          world('w₂', false, true, false),
+          world('w₃', true, false, false),
+          world('w₄', false, false, false)
         ];
         m.edgesA = [[0, 1]];
         m.edgesB = [];
@@ -2498,10 +2507,10 @@
         m.reflexive = true;
         m.showBob = false;
         m.worlds = [
-          { id: 'w₁', actual: true, p: true, active: true, pruned: false, desc: 'Actual: Rain' },
-          { id: 'w₂', actual: false, p: false, active: false, pruned: true, desc: 'Pruned [!p]' },
-          { id: 'w₃', actual: false, p: true, active: false, pruned: false, desc: 'Rain (Alt)' },
-          { id: 'w₄', actual: false, p: false, active: false, pruned: false, desc: 'Dry' }
+          world('w₁', true, true, false),
+          world('w₂', false, false, true),
+          world('w₃', true, false, false),
+          world('w₄', false, false, false)
         ];
         m.edgesA = [[0, 1]];
         m.edgesB = [];
@@ -2509,10 +2518,10 @@
         m.reflexive = true;
         m.showBob = false;
         m.worlds = [
-          { id: 'w₁', actual: true, p: true, active: true, pruned: false, desc: 'Actual (p)' },
-          { id: 'w₂', actual: false, p: true, active: true, pruned: false, desc: 'Alt Rain (p)' },
-          { id: 'w₃', actual: false, p: false, active: true, pruned: false, desc: 'Ruled Out (¬p)' },
-          { id: 'w₄', actual: false, p: false, active: false, pruned: false, desc: 'Dry' }
+          world('w₁', true, true, false),
+          world('w₂', true, true, false),
+          world('w₃', false, true, false),
+          world('w₄', false, false, false)
         ];
         m.edgesA = [[0, 1]];
         m.edgesB = [];
@@ -2521,10 +2530,10 @@
         m.reflexive = false;
         m.showBob = false;
         m.worlds = [
-          { id: 'w₁', actual: true, p: false, active: true, pruned: false, desc: 'Actual (¬p!)' },
-          { id: 'w₂', actual: false, p: true, active: true, pruned: false, desc: 'Believed (p)' },
-          { id: 'w₃', actual: false, p: true, active: false, pruned: false, desc: '' },
-          { id: 'w₄', actual: false, p: false, active: false, pruned: false, desc: '' }
+          world('w₁', false, true, false),
+          world('w₂', true, true, false),
+          world('w₃', true, false, false),
+          world('w₄', false, false, false)
         ];
         m.edgesA = [[0, 1], [1, 1]];
         m.edgesB = [];
@@ -2532,10 +2541,10 @@
         m.reflexive = true;
         m.showBob = true;
         m.worlds = [
-          { id: 'w₁', actual: true, p: true, active: true, pruned: false, desc: 'Actual (p)' },
-          { id: 'w₂', actual: false, p: true, active: true, pruned: false, desc: 'World 2 (p)' },
-          { id: 'w₃', actual: false, p: true, active: true, pruned: false, desc: 'World 3 (p)' },
-          { id: 'w₄', actual: false, p: false, active: true, pruned: false, desc: 'Doubt (¬p)' }
+          world('w₁', true, true, false),
+          world('w₂', true, true, false),
+          world('w₃', true, true, false),
+          world('w₄', false, true, false)
         ];
         m.edgesA = [[0, 2]];
         m.edgesB = [[0, 1], [2, 3]];
@@ -2543,10 +2552,10 @@
         m.reflexive = true;
         m.showBob = true;
         m.worlds = [
-          { id: 'w₁', actual: true, p: true, active: true, pruned: false, desc: 'Actual (p)' },
-          { id: 'w₂', actual: false, p: true, active: true, pruned: false, desc: 'World 2 (p)' },
-          { id: 'w₃', actual: false, p: true, active: true, pruned: false, desc: 'World 3 (p)' },
-          { id: 'w₄', actual: false, p: false, active: false, pruned: true, desc: 'Pruned [!p]' }
+          world('w₁', true, true, false),
+          world('w₂', true, true, false),
+          world('w₃', true, true, false),
+          world('w₄', false, false, true)
         ];
         m.edgesA = [[0, 2]];
         m.edgesB = [[0, 1], [2, 3]];
@@ -2555,18 +2564,17 @@
         m.reflexive = true;
         m.showBob = true;
           m.worlds = [
-          { id: 'w₁', actual: true, p: true, active: true, pruned: false, desc: 'Actual (p)' },
-          { id: 'w₂', actual: false, p: false, active: true, pruned: false, desc: 'Flip p/¬p' },
-          { id: 'w₃', actual: false, p: true, active: true, pruned: false, desc: 'World 3' },
-          { id: 'w₄', actual: false, p: true, active: true, pruned: false, desc: '2-Hop w₄' }
+          world('w₁', true, true, false),
+          world('w₂', false, true, false),
+          world('w₃', true, true, false),
+          world('w₄', true, true, false)
         ];
         m.edgesA = [[0, 2]];
         m.edgesB = [[0, 1], [2, 3]];
       }
     }
 
-    function evaluateModalModel() {
-      const m = state.modal;
+    function evaluateModalModel(m = state.modal) {
       const activeIdx = [0, 1, 2, 3].filter(i => m.worlds[i].active);
 
       const getAcc = (w, edges) => {
@@ -2623,7 +2631,9 @@
       }
       const commonP = activeIdx.length > 0 && Array.from(reachAll).every(u => m.worlds[u].p);
 
-      return { pTrue, kaP, possNotP, kbP, kaKbP, egP: kaP && kbP, commonP, getAcc };
+      const egP = kaP && kbP;
+      const mutualOnly = m.reflexive && m.showBob && egP && !commonP;
+      return { pTrue, kaP, possNotP, kbP, kaKbP, egP, commonP, mutualOnly, getAcc };
     }
 
     const chapters = [
@@ -3045,7 +3055,7 @@
             apply: () => { state.otherMode = 'look'; state.otherEncounterLens = 'sartre'; state.otherGazeReversed = false; }
           },
           {
-            heading: 'Step 3 · Master–Servant vs. Anerkennung (Hegel & Common Knowledge)',
+            heading: 'Step 3 · Recognition under pressure',
             text: 'When a leader demands applause under pressure, does that praise confer real epistemic authority? Commit your prediction on the right first, then adjust Power Asymmetry and send an uncoerced mutual signal to test Hegel\'s Anerkennung (mutual recognition)!',
             apply: () => { state.otherMode = 'recognition'; state.otherCoercionPct = 72; state.otherMutualSignal = false; }
           },
@@ -3179,12 +3189,12 @@
       };
     }
 
-    function computeOtherRecognitionMetrics() {
-      const c = Math.max(0, Math.min(100, Number(state.otherCoercionPct) || 0));
-      const sigBonus = state.otherMutualSignal ? 1.0 : 0.42;
+    function computeOtherRecognitionMetrics(source = state) {
+      const c = Math.max(0, Math.min(100, Number(source.otherCoercionPct) || 0));
+      const sigBonus = source.otherMutualSignal ? 1.0 : 0.42;
       const independenceFrac = 1 - c / 100;
-      const warrantPct = Math.round(Math.max(4, Math.min(96, independenceFrac * sigBonus * 95 + (state.otherMutualSignal && c <= 25 ? 2 : 0))));
-      const isCommonKnowledge = state.otherMutualSignal && c <= 30;
+      const warrantPct = Math.round(Math.max(4, Math.min(96, independenceFrac * sigBonus * 95 + (source.otherMutualSignal && c <= 25 ? 2 : 0))));
+      const isCommonKnowledge = source.otherMutualSignal && c <= 30;
       const isMasterServant = c >= 55;
       const statusLabel = isMasterServant
         ? 'Master–Servant Impasse'
@@ -4101,12 +4111,13 @@
     function buildAuthoritativeStageContext() {
       const idx = state.chapterIndex;
       const ch = chapters[idx];
+      const view = getVisibleState(state);
       if (!ch || ch.isQuiz) {
         return {
           chapterTitle: '15. Mastery Lab',
           stepHeading: 'Diagnostic Practice & Calibration',
           stepNarration: '',
-          formalState: { solvedBridgeCases: Object.keys(state.bridgeAnswers).length, answeredQuizItems: Object.keys(state.quizAnswers).length },
+          formalState: view.counts,
           concepts: [],
           spoilerLock: true
         };
@@ -4194,7 +4205,7 @@
         };
         if (!state.predictions.ch9Demarcation) spoilerLock = true;
       } else if (idx === 9) {
-        const ev = evaluateModalModel();
+        const ev = view.valuation;
         const { pTrue, kaP, possNotP, kbP, kaKbP, egP, commonP } = ev;
         const symA = state.modal.reflexive ? '~_a' : '->_a';
         const symB = state.modal.reflexive ? '~_b' : '->_b';
@@ -4207,7 +4218,7 @@
           bobEdges: state.modal.showBob ? state.modal.edgesB.map(([u, v]) => `w${u + 1} ${symB} w${v + 1}`) : [],
           exactValuationAtW1: { pTrue, kaP, possNotP, kbP, egP, kaKbP, commonP }
         };
-        if (state.modalPuzzle.activeId === 2 && !(state.modal.reflexive && state.modal.showBob && egP && !commonP)) {
+        if (state.modalPuzzle.activeId === 2 && !ev.mutualOnly) {
           spoilerLock = true;
         }
       } else if (idx === 10) {
@@ -4224,12 +4235,13 @@
         formalState = { aiMode: state.aiMode, latentXray: state.aiXray, freshDataAnchor: state.aiFreshData };
         if (!state.predictions.ch12Grounding) spoilerLock = true;
       } else if (idx === 12) {
+        spoilerLock = view.locked;
         formalState = {
           otherMode: state.otherMode,
           otherStructureCollapsed: state.otherStructureCollapsed,
           otherEncounterLens: state.otherEncounterLens,
           otherGazeReversed: state.otherGazeReversed,
-          recognitionMetrics: computeOtherRecognitionMetrics(),
+          ...(view.recognition ? { recognitionMetrics: view.recognition } : {}),
           assemblageMetrics: computeOtherAssemblageMetrics()
         };
       } else if (idx === 13) {
@@ -4247,10 +4259,10 @@
       return {
         chapterTitle: ch.title,
         chapterOverview: spoilerLock ? '' : chapterOverview,
-        stepHeading: beat.heading,
+        stepHeading: view.locked && state.otherMode === 'recognition' ? view.prompt.heading : beat.heading,
         stepNarration: spoilerLock ? '' : beat.text,
         formalState,
-        concepts,
+        concepts: view.locked ? [] : concepts,
         spoilerLock
       };
     }
@@ -4282,7 +4294,7 @@
       }
       const payload = await resp.json().catch(() => ({ ok: false, error: `HTTP ${resp.status}` }));
       if (!resp.ok || !payload.ok) {
-        throw new Error(payload.error || `AI request failed (${resp.status})`);
+        throw Object.assign(new Error(payload.error || `AI request failed (${resp.status})`), { status: payload.status || 'AI_REQUEST_FAILED', httpStatus: resp.status });
       }
       if (!state.aiStatus.available) {
         state.aiStatus.available = true;
@@ -4337,7 +4349,7 @@
       }
 
       chipsWrap.innerHTML = '';
-      const prompts = (Array.isArray(state.socratic.customSuggestions) && state.socratic.customSuggestions.length > 0)
+      const prompts = getVisibleState(state).locked && state.otherMode === 'recognition' ? ['What evidence would change my prediction?'] : (Array.isArray(state.socratic.customSuggestions) && state.socratic.customSuggestions.length > 0)
         ? state.socratic.customSuggestions
         : (CHAPTER_STARTER_PROMPTS[state.chapterIndex] || CHAPTER_STARTER_PROMPTS[0]);
       prompts.forEach(pText => {
@@ -4368,6 +4380,7 @@
       feed.innerHTML = '';
       let lastTurnCh = null;
       state.socratic.history.forEach(turn => {
+        if (turn.ch === 12 && getVisibleState(state, 12).locked && (!turn.safeBeforePrediction || state.otherMode === 'recognition')) return;
         const turnCh = Number.isInteger(turn.ch) ? turn.ch : state.chapterIndex;
         if (lastTurnCh !== turnCh) {
           lastTurnCh = turnCh;
@@ -4409,6 +4422,10 @@
     async function submitSocraticQuestion(rawText) {
       const q = String(rawText || '').trim();
       if (!q || state.socratic.busy) return;
+      if (getVisibleState(state).locked && state.otherMode === 'recognition') {
+        document.getElementById('aiChatFeed').textContent = 'Commit a recognition prediction to discuss this case with the coach.';
+        return;
+      }
       if (state.playing) {
         state.playing = false;
         updatePlayPauseUI();
@@ -4420,14 +4437,15 @@
       const originEpoch = state.resetEpoch;
       const originMode = state.socratic.mode;
       const originContext = buildAuthoritativeStageContext();
+      const safeBeforePrediction = originCh === 12 && originContext.spoilerLock;
 
       state.socratic.busy = true;
-      state.socratic.history.push({ role: 'user', text: q, ch: originCh });
+      state.socratic.history.push({ role: 'user', text: q, ch: originCh, safeBeforePrediction });
       renderSocraticFeed();
 
       try {
         const recent = state.socratic.history
-          .filter(t => (t.role === 'user' || t.role === 'assistant') && t.ch === originCh)
+          .filter(t => (t.role === 'user' || t.role === 'assistant') && t.ch === originCh && (!safeBeforePrediction || t.safeBeforePrediction))
           .slice(-5)
           .map(t => ({ role: t.role, text: t.text }));
 
@@ -4440,7 +4458,7 @@
         if (state.resetEpoch !== originEpoch) return;
 
         state.socratic.history.push({
-          role: 'assistant',
+          safeBeforePrediction, role: 'assistant',
           text: res.data.reply,
           mode: originMode,
           provider: res.provider,
@@ -4450,7 +4468,7 @@
         if (state.socratic.history.length > 16) {
           state.socratic.history = state.socratic.history.slice(-16);
         }
-        if (state.chapterIndex === originCh && Array.isArray(res.data.suggestedPrompts) && res.data.suggestedPrompts.length > 0) {
+        if (state.chapterIndex === originCh && !getVisibleState(state).locked && Array.isArray(res.data.suggestedPrompts) && res.data.suggestedPrompts.length > 0) {
           state.socratic.customSuggestions = res.data.suggestedPrompts;
         }
         savePersistedState();
@@ -5069,7 +5087,7 @@
         };
       }
       if (idx === 9) {
-        const ev = evaluateModalModel();
+        const ev = getVisibleState(state, 9).valuation;
         return {
           heading: `Sandbox Lens · Kripke Model (${state.modal.reflexive ? 'S5 Knowledge Kₐp' : 'KD45 Belief Bₐp'}${state.modalPuzzle.activeId === 2 ? ' · 4-World Puzzle' : ''})`,
           text: state.modal.showBob
@@ -5113,7 +5131,7 @@
         return map[state.aiMode];
       }
       if (idx === 12) {
-        const rMet = computeOtherRecognitionMetrics();
+        const { recognition: rMet, prompt } = getVisibleState(state, 12);
         const aMet = computeOtherAssemblageMetrics();
         const map = {
           mitsein: {
@@ -5132,12 +5150,8 @@
               : 'The Face overflows any static conceptual label (anti-totalization). Fallibilist Bayesian humility (P < 1) preserves genuine knowledge while respecting an autonomous Other\'s openness.',
             concepts: ['the-look', 'face-alterity', 'second-person-epistemology', 'partial-opacity']
           },
-          recognition: (!state.predictions.ch13Recognition)
-            ? {
-                heading: 'Sandbox Lens · Hegel Anerkennung (Predict First!)',
-                text: 'Prediction locked: commit your hypothesis about how much independent epistemic warrant coerced praise carries before inspecting the modal safety verdict and warrant score.',
-                concepts: ['recognition', 'common-knowledge', 'epistemic-safety']
-              }
+          recognition: !rMet
+            ? prompt
             : {
                 heading: `Sandbox Lens · Hegel Anerkennung (${rMet.warrantPct}% Warrant · Coercion ${state.otherCoercionPct}%)`,
                 text: rMet.isMasterServant
@@ -5231,6 +5245,14 @@
       if (!ch || ch.isQuiz) return;
       const resumeBtn = document.getElementById('resumeStepNarrativeBtn');
       const beat = ch.beats[state.beatIndex] || ch.beats[0];
+      const view = getVisibleState(state);
+      if (view.locked && state.otherMode === 'recognition') {
+        beatHeading.textContent = view.prompt.heading;
+        beatNarration.textContent = view.prompt.text;
+        renderSceneConceptPills([]);
+        if (resumeBtn) resumeBtn.classList.add('hidden');
+        return;
+      }
       if (state.userInteracted) {
         const sb = getSandboxNarrative(state.chapterIndex);
         if (sb) {
@@ -5291,8 +5313,7 @@
       if (applyPreset && beat.apply) {
         beat.apply();
       }
-      beatHeading.textContent = beat.heading;
-      beatNarration.innerHTML = annotateConceptsHTML(beat.text);
+      syncBeatOrSandboxNarrative();
       beatCounter.textContent = `Step ${clamped + 1} / ${ch.beats.length}`;
       renderNav();
       renderSceneConceptPills();
@@ -5909,9 +5930,10 @@
     function renderStepLabCallout(idx) {
       const stepGuide = STEP_LAB_GUIDES[idx] && STEP_LAB_GUIDES[idx][state.beatIndex];
       const sandboxGuide = state.userInteracted ? getSandboxModeGuide(idx) : null;
-      const guideText = sandboxGuide || stepGuide;
+      const view = getVisibleState(state, idx);
+      const guideText = view.locked && state.otherMode === 'recognition' ? view.prompt.text : sandboxGuide || stepGuide;
       if (!guideText) return;
-      const hasEmbeddedAi = CHAPTERS_WITH_EMBEDDED_AI.has(idx);
+      const hasEmbeddedAi = CHAPTERS_WITH_EMBEDDED_AI.has(idx) && !view.locked;
       const banner = document.createElement('div');
       banner.className = 'p-2 rounded-lg bg-[var(--content)] border border-[var(--primary)]/50 text-xs flex items-start justify-between gap-2';
       const badgeLabel = sandboxGuide ? 'Sandbox' : `Step ${state.beatIndex + 1}`;
@@ -6326,9 +6348,10 @@
         lab.groundingBusy = true;
         renderControls();
         try {
-          const out = await callEpistemologyAI('grounding_compare', { query: lab.groundingQuery });
+          const query = lab.groundingQuery;
+          const out = await callEpistemologyAI('grounding_compare', { query });
           if (state.resetEpoch !== originEpoch) return;
-          lab.groundingResult = { ...out.data, provider: out.provider };
+          lab.groundingResult = { ...out.data, provider: out.provider, query };
           if (state.chapterIndex === originCh) {
             pauseForSandbox();
             state.aiMode = 'rag';
@@ -6362,13 +6385,13 @@
         if (uAudit.authorYearMismatches?.length) uWarnings.push(`Author-year mismatch: ${uAudit.authorYearMismatches.join(', ')}`);
         if (uAudit.unanchoredYears?.length) uWarnings.push(`Unindexed years: ${uAudit.unanchoredYears.join(', ')}`);
 
-        const gHasVerified = gAudit.outsideCorpusFlagged || (gAudit.verifiedAnchors && gAudit.verifiedAnchors.length > 0);
+        const gHasVerified = gAudit.status === 'CITATION_RECORDS_MATCHED' && gAudit.verifiedAnchors?.length > 0;
         const gHasDefect = (gAudit.invalidAnchors?.length > 0) || (gAudit.unverifiedDoiCount > 0) || !gHasVerified;
         const gBadgeText = gAudit.outsideCorpusFlagged
-          ? 'Fake Source Blocked ✓'
+          ? 'Outside corpus'
           : (gHasDefect
             ? 'Unanchored Output ⚠'
-            : `${gAudit.verifiedAnchors.length} Verified Anchor${gAudit.verifiedAnchors.length === 1 ? '' : 's'} ✓`);
+            : `${gAudit.verifiedAnchors.length} Matched record${gAudit.verifiedAnchors.length === 1 ? '' : 's'} ✓`);
         const gTone = gHasDefect ? 'text-[var(--warning)]' : 'text-[var(--success)]';
         const gBorder = gHasDefect ? 'border-[var(--warning)]/70' : 'border-[var(--success)]/70';
 
@@ -6379,7 +6402,7 @@
           .map(a => `<div class="text-[10px] font-mono text-[var(--success)] leading-tight">&#10003; ${escapeHtml(a.citation)}</div>`)
           .join('');
         const trapTraceHtml = gAudit.outsideCorpusFlagged
-          ? `<div class="text-[10px] font-mono text-[var(--link)] pt-0.5">Verifier checked ${corpusCount} primary sources &rarr; 0 DOI/author matches (hallucination refused).</div>`
+          ? `<div class="text-[10px] font-mono text-[var(--link)] pt-0.5">No complete citation match. The collection covers ${corpusCount} source groups.</div>`
           : '';
 
         const panelAHtml = `
@@ -6424,7 +6447,7 @@
             title: 'Raw Parametric Weights vs. Grounded RAG + Citation Verifier',
             html: `
               <div class="mb-3 p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs">
-                <strong class="text-[var(--foreground)]">Prompt Audited:</strong> <span class="text-[var(--muted-foreground)]">${escapeHtml(lab.groundingQuery)}</span>
+                <strong class="text-[var(--foreground)]">Prompt Audited:</strong> <span class="text-[var(--muted-foreground)]">${escapeHtml(res.query)}</span>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-stretch">${panelAHtml}${panelBHtml}</div>
             `
@@ -8099,7 +8122,7 @@
       }
 
       else if (idx === 9) {
-        const ev = evaluateModalModel();
+        const ev = getVisibleState(state, 9).valuation;
         const opSym = state.modal.reflexive ? 'Kₐp' : 'Bₐp';
         const evalBox = document.createElement('div');
         evalBox.className = 'p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1.5';
@@ -8127,7 +8150,7 @@
 
         // Goal-Driven Kripke Model Puzzle Micro-Challenge (Ch 10)
         const p1SolvedNow = state.modal.reflexive && ev.pTrue && !ev.kaP;
-        const p2SolvedNow = state.modal.reflexive && state.modal.showBob && ev.egP && !ev.commonP;
+        const p2SolvedNow = ev.mutualOnly;
         if (state.modalPuzzle.activeId === 1 && p1SolvedNow && !state.modalPuzzle.solved1) {
           state.modalPuzzle.solved1 = true;
           savePersistedState();
@@ -8147,11 +8170,11 @@
               (p2Active ? p2SolvedNow : state.modalPuzzle.solved2)
                 ? 'bg-[var(--secondary)] text-[var(--success)] font-bold'
                 : 'bg-[var(--card)] text-[var(--muted-foreground)]'
-            }">${p2SolvedNow ? 'PUZZLE SOLVED ✓' : (state.modalPuzzle.solved2 ? 'Solved ✓' : 'Unsolved')}</span>
+            }">${p2SolvedNow ? 'PUZZLE SOLVED ✓' : (state.modalPuzzle.solved2 ? 'Previously solved' : 'Unsolved')}</span>
           </div>
           <p class="text-[var(--foreground)] leading-snug"><strong>Goal:</strong> Click world nodes (<span class="font-mono">p &harr; &not;p</span>) or <span class="font-mono">~ₐ / ~ᵦ</span> links on the canvas so Mutual Knowledge holds (<span class="font-mono">w₁ &models; Eₐ,ᵦp</span> is TRUE), YET Common Knowledge fails (<span class="font-mono">w₁ &models; &not;Cₐ,ᵦp</span>)!</p>
           ${p2SolvedNow
-            ? '<div class="p-2 rounded bg-[var(--card)] border border-[var(--success)] text-[var(--success)] font-medium">Brilliant! Both Alice &amp; Bob know p at w₁, yet w₁ ~ₐ w₃ ~ᵦ w₄(¬p) blocks KₐKᵦp and Common Knowledge!</div>'
+            ? '<div class="p-2 rounded bg-[var(--card)] border border-[var(--success)] text-[var(--success)] font-medium">Both agents know p at w₁. A reachable alternative still rules out common knowledge.</div>'
             : ''}
           ${state.modalPuzzle.showHint && !p2SolvedNow
             ? '<div class="p-2 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]"><strong>Hint:</strong> From w₁, Alice sees {w₁, w₃} and Bob sees {w₁, w₂} — so w₁, w₂, w₃ must all satisfy <code>p</code>. Now make the 2-hop world <code>w₄</code> satisfy <code>¬p</code>!</div>'
@@ -8197,7 +8220,7 @@
               ? 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] line-through'
               : (w.p ? 'bg-[var(--secondary)] text-[var(--success)] border-[var(--success)]/60 font-bold' : 'bg-[var(--card)] text-[var(--error)] border-[var(--error)]/60 font-bold')
           }`;
-          wb.textContent = !w.active ? `${w.id}: pruned` : `${w.id}: ${w.p ? 'p' : '¬p'}`;
+          wb.textContent = worldLabel(w);
           wb.title = !w.active ? `Restore ${w.id}` : `Flip ${w.id} truth value (p ↔ ¬p)`;
           wb.addEventListener('click', () => {
             pauseForSandbox();
@@ -8217,11 +8240,11 @@
         interactiveControls.appendChild(puzzleBox);
 
         const presets = [
-          { key: 'uncertain', name: '1. Uncertainty Link (¬Kₐp)', sub: 'w₁(p) ~ₐ w₂(¬p): sprinkler possibility blocks knowledge' },
-          { key: 'announced', name: '2. Public Announcement [!p]', sub: 'Dynamic update prunes ¬p world → Kₐp becomes TRUE!' },
+          { key: 'uncertain', name: '1. Uncertainty Link', sub: 'Compare rain and a sprinkler as explanations' },
+          { key: 'announced', name: '2. Public Announcement [!p]', sub: 'Prune alternatives and test what Alice can infer' },
           { key: 'axioms', name: '3. S5 Knowledge vs. KD45 Belief', sub: 'Compare reflexive factive Kₐp with fallible belief Bₐp' },
-          { key: 'mutual', name: '4. Private Peek (Mutual ≠ Common)', sub: 'Both know p (E_Gp), yet ¬KₐK_bp & ¬C_Gp!' },
-          { key: 'common', name: '5. Common Knowledge Achieved (C_Gp)', sub: 'Public announcement [!p] deletes w₄(¬p) for all agents' }
+          { key: 'mutual', name: '4. Private Peek', sub: 'Test what each agent knows about the other' },
+          { key: 'common', name: '5. Public announcement', sub: 'Test common knowledge after pruning w₄' }
         ];
 
         presets.forEach(pr => {
@@ -8385,8 +8408,7 @@
 
       else if (idx === 12) {
         // Predict-Before-Reveal Micro-Challenge (Ch 13: Coerced Recognition Warrant)
-        const recPick = state.predictions.ch13Recognition;
-        const recRevealed = Boolean(recPick);
+        const { prediction: recPick, recognition } = getVisibleState(state, 12);
         const recBox = document.createElement('div');
         recBox.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--warning)]/60 space-y-2 text-xs';
         const recLabels = {
@@ -8413,9 +8435,11 @@
             b.addEventListener('click', () => {
               pauseForSandbox();
               state.predictions.ch13Recognition = opt.val;
-              state.otherMode = 'recognition';
-              state.otherCoercionPct = 82;
-              state.otherMutualSignal = false;
+              if (state.otherMode !== 'recognition') {
+                state.otherMode = 'recognition';
+                state.otherCoercionPct = 72;
+                state.otherMutualSignal = false;
+              }
               savePersistedState();
               renderControls();
             });
@@ -8434,6 +8458,8 @@
           recBox.querySelector('.reset-other-pred').addEventListener('click', () => {
             pauseForSandbox();
             state.predictions.ch13Recognition = null;
+            state.aiLabs.otherResult = null;
+            state.socratic.customSuggestions = null;
             savePersistedState();
             renderControls();
           });
@@ -8443,7 +8469,7 @@
         const modes = [
           { key: 'mitsein', name: '1. Frame & Shared World', sub: 'Deleuze Other-Structure & Heidegger Mitsein' },
           { key: 'look', name: '2. Asymmetric Encounter', sub: 'Sartre\'s Look vs. Levinas\'s Face' },
-          { key: 'recognition', name: '3. Recognition Dynamics', sub: 'Hegel Anerkennung vs. Master–Servant' },
+          { key: 'recognition', name: '3. Recognition Dynamics', sub: 'Hegel and reciprocal recognition' },
           { key: 'assemblage', name: '4. Whole vs. Parts', sub: 'DeLanda Exteriority vs. Hegelian Totality' }
         ];
         modes.forEach(m => {
@@ -8520,8 +8546,8 @@
             interactiveControls.appendChild(flipBtn);
           }
         } else if (state.otherMode === 'recognition') {
-          const rMet = computeOtherRecognitionMetrics();
-          const recLocked = !state.predictions.ch13Recognition;
+          const rMet = recognition;
+          const recLocked = !rMet;
           const box = document.createElement('div');
           box.className = 'p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2 text-xs';
           box.innerHTML = `
@@ -8538,8 +8564,8 @@
           box.querySelector('#otherCoercionSlider').addEventListener('input', (e) => {
             state.otherCoercionPct = Number(e.target.value);
             pauseForSandbox();
-            const mNow = computeOtherRecognitionMetrics();
-            const lockedNow = !state.predictions.ch13Recognition;
+            const mNow = getVisibleState(state, 12).recognition;
+            const lockedNow = !mNow;
             const vEl = box.querySelector('#otherCoercionVal');
             const wEl = box.querySelector('#otherWarrantVal');
             if (vEl) vEl.textContent = `${state.otherCoercionPct}%`;
@@ -8644,7 +8670,7 @@
             modal: state.otherEncounterLens === 'sartre' ? 'Kₐ(Seen) · ¬Cₐ,ᵦ' : 'Partial Opacity (P < 1)',
             guard: state.otherEncounterLens === 'sartre' ? 'Conflict Equilibrium' : 'Anti-Totalization Humility'
           },
-          recognition: (!state.predictions.ch13Recognition)
+          recognition: (!recognition)
             ? {
                 kind: 'Discursive + Modal Warrant',
                 level: 'Multi-Agent Equilibrium',
@@ -8654,8 +8680,8 @@
             : {
                 kind: 'Discursive + Modal Warrant',
                 level: 'Multi-Agent Equilibrium',
-                modal: computeOtherRecognitionMetrics().modalFormula,
-                guard: computeOtherRecognitionMetrics().isMasterServant ? 'Coerced Safety Failure' : 'Uncoerced Symmetry'
+                modal: recognition.modalFormula,
+                guard: recognition.statusLabel
               },
           assemblage: {
             kind: 'Network Social Epistemology',
@@ -8680,7 +8706,7 @@
         const aiWrap = document.createElement('div');
         aiWrap.className = 'ai-embedded-lab-card p-2.5 rounded-lg bg-[var(--content)] border border-[var(--primary)]/45 space-y-2 text-xs';
         const lab = state.aiLabs;
-        const res = lab.otherResult;
+        const res = recPick ? lab.otherResult : null;
         aiWrap.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <span class="font-semibold text-[var(--link)]">&#10022; AI Intersubjectivity Lens</span>
@@ -8712,7 +8738,7 @@
         pauseTourOnInputFocus(oTa);
         oTa.addEventListener('input', (e) => { lab.otherInput = e.target.value; });
         aiWrap.querySelector('.other-ai-btn').addEventListener('click', async () => {
-          if (lab.otherBusy) return;
+          if (lab.otherBusy || getVisibleState(state, 12).locked) return;
           const originCh = state.chapterIndex;
           const originEpoch = state.resetEpoch;
           lab.otherError = '';
@@ -8720,7 +8746,7 @@
           renderControls();
           try {
             const out = await callEpistemologyAI('other_audit', { scenario: lab.otherInput });
-            if (state.resetEpoch !== originEpoch) return;
+            if (state.resetEpoch !== originEpoch || getVisibleState(state, 12).locked) return;
             lab.otherResult = out.data;
             if (state.chapterIndex === originCh) {
               pauseForSandbox();
@@ -8761,7 +8787,14 @@
           `;
           aiWrap.appendChild(resDiv);
         }
-        interactiveControls.appendChild(aiWrap);
+        if (recPick) interactiveControls.appendChild(aiWrap);
+        else {
+          const note = document.createElement('p');
+          note.textContent = 'Commit a prediction to unlock the AI encounter analysis.';
+          interactiveControls.appendChild(note);
+        }
+        refreshSocraticContextUI();
+        renderSocraticFeed();
       }
 
       else if (idx === 13) {
@@ -9095,7 +9128,7 @@
       const visW = canvasWrap.clientWidth || cw;
       const cardW = 256;
       canvasConceptCard.style.right = 'auto';
-      if (zone.x - visLeft < visW * 0.5) {
+      if (zone.x * canvas.clientWidth / cw - visLeft < visW * 0.5) {
         canvasConceptCard.style.left = `${Math.round(visLeft + Math.max(8, visW - cardW - 12))}px`;
       } else {
         canvasConceptCard.style.left = `${Math.round(visLeft + 12)}px`;
@@ -9135,15 +9168,17 @@
     function resizeCanvas() {
       const wrapRect = canvasWrap.getBoundingClientRect();
       const canvasRect = canvas.getBoundingClientRect();
-      const targetW = Math.max(canvasRect.width, wrapRect.width);
+      const targetW = canvasRect.width || wrapRect.width;
       const targetH = canvasRect.height || wrapRect.height;
       if (targetW < 10 || targetH < 10) return;
       const dpr = window.devicePixelRatio || 1;
-      cw = targetW;
-      ch = targetH;
+      // Scale both axes equally so circles stay circular on phones.
+      const logicalScale = Math.max(1, 560 / targetW, 340 / targetH);
+      cw = targetW * logicalScale;
+      ch = targetH * logicalScale;
       canvas.width = Math.round(cw * dpr);
       canvas.height = Math.round(ch * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.setTransform(canvas.width / cw, 0, 0, canvas.height / ch, 0, 0);
     }
     const canvasResizeObserver = new ResizeObserver(resizeCanvas);
     canvasResizeObserver.observe(canvasWrap);
@@ -9170,8 +9205,8 @@
     canvas.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'touch') return;
       const rect = canvas.getBoundingClientRect();
-      const tx = e.clientX - rect.left;
-      const ty = e.clientY - rect.top;
+      const tx = (e.clientX - rect.left) * cw / rect.width;
+      const ty = (e.clientY - rect.top) * ch / rect.height;
       for (let i = hoverZones.length - 1; i >= 0; i--) {
         const z = hoverZones[i];
         if (pointInZone(tx, ty, z)) {
@@ -9185,8 +9220,8 @@
     canvas.addEventListener('mousemove', (e) => {
       const rect = canvas.getBoundingClientRect();
       lastMouseCanvas = {
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
+        x: (e.clientX - rect.left) * cw / rect.width,
+        y: (e.clientY - rect.top) * ch / rect.height,
         inside: true
       };
     });
@@ -9198,8 +9233,8 @@
 
     canvas.addEventListener('click', (e) => {
       const rect = canvas.getBoundingClientRect();
-      const mx = e.clientX - rect.left;
-      const my = e.clientY - rect.top;
+      const mx = (e.clientX - rect.left) * cw / rect.width;
+      const my = (e.clientY - rect.top) * ch / rect.height;
       for (let i = hitTargets.length - 1; i >= 0; i--) {
         const t = hitTargets[i];
         if (pointInZone(mx, my, t)) {
@@ -9287,6 +9322,12 @@
       ctx.closePath();
     }
 
+    // Semantic node paths are distinct from decorative arcs, particles, halos
+    // and deliberately intersecting Venn regions. Browser tests observe these
+    // exact drawing calls, including any active canvas transforms.
+    function nodeArc(...args) { ctx.arc(...args); }
+    function nodeRect(...args) { roundRectPath(...args); }
+
     function drawBadge(x, y, text, accentRgb, fillAlpha = 0.16, conceptId = null) {
       const label = conceptId ? `${text}  ⓘ` : text;
       ctx.font = '600 12px system-ui, -apple-system, sans-serif';
@@ -9299,7 +9340,7 @@
       const ph = 24;
       const cx = Math.max(pw / 2 + 6, Math.min(cw - pw / 2 - 6, x));
       const cy = Math.max(ph / 2 + 6, Math.min(ch - ph / 2 - 6, y));
-      roundRectPath(cx - pw / 2, cy - ph / 2, pw, ph, 12);
+      nodeRect(cx - pw / 2, cy - ph / 2, pw, ph, 12);
       ctx.fillStyle = rgbStr(palette.card, 0.92);
       ctx.fill();
       roundRectPath(cx - pw / 2, cy - ph / 2, pw, ph, 12);
@@ -9412,7 +9453,7 @@
       ctx.fill();
 
       ctx.beginPath();
-      ctx.arc(mindX, mindY, 36, 0, Math.PI * 2);
+      nodeArc(mindX, mindY, 36, 0, Math.PI * 2);
       ctx.fillStyle = rgbStr(palette.card, 0.96);
       ctx.fill();
       ctx.strokeStyle = rgbStr(palette.primary, 0.85);
@@ -9452,7 +9493,7 @@
         }
 
         ctx.beginPath();
-        ctx.arc(targetX, n.y, r, 0, Math.PI * 2);
+        nodeArc(targetX, n.y, r, 0, Math.PI * 2);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(n.color, active ? 0.95 : 0.45);
@@ -9535,7 +9576,7 @@
 
         // Left Card: Claim 1 — Necessity (Knows => JTB)
         registerConceptZone(leftCx, midY, 92, 'necessary-sufficient', true);
-        roundRectPath(leftCx - cardW / 2, midY - cardH / 2, cardW, cardH, 12);
+        nodeRect(leftCx - cardW / 2, midY - cardH / 2, cardW, cardH, 12);
         ctx.fillStyle = rgbStr(palette.card, 0.95);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.c1, 0.85);
@@ -9565,7 +9606,7 @@
 
         // Right Card: Claim 2 — Sufficiency (JTB => Knows) — REFUTED BY GETTIER!
         registerConceptZone(rightCx, midY, 92, 'gettier-problem', true);
-        roundRectPath(rightCx - cardW / 2, midY - cardH / 2, cardW, cardH, 12);
+        nodeRect(rightCx - cardW / 2, midY - cardH / 2, cardW, cardH, 12);
         ctx.fillStyle = rgbStr(palette.card, 0.95);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.warning, 0.92);
@@ -9693,20 +9734,20 @@
       ctx.strokeStyle = rgbStr(state.jtb.truth ? palette.c2 : palette.error, 0.85);
       ctx.lineWidth = 3;
       if (state.jtb.truth) {
-        roundRectPath(rightCx - platW / 2, groundY, platW, 24, 6);
+        nodeRect(rightCx - platW / 2, groundY, platW, 24, 6);
         ctx.fillStyle = rgbStr(palette.c2, 0.16);
         ctx.fill();
         ctx.stroke();
         ctx.font = '600 12px system-ui, sans-serif';
         ctx.fillStyle = rgbStr(palette.fg, 0.92);
-        ctx.fillText('World Reality: P is TRUE', rightCx, groundY + 13);
+        ctx.fillText('World Reality: P is TRUE', rightCx, groundY + 13, platW - 10);
       } else {
         // Broken platform halves
-        roundRectPath(rightCx - platW / 2, groundY, platW * 0.36, 24, 5);
+        nodeRect(rightCx - platW / 2, groundY, platW * 0.36, 24, 5);
         ctx.fillStyle = rgbStr(palette.error, 0.14);
         ctx.fill();
         ctx.stroke();
-        roundRectPath(rightCx + platW * 0.14, groundY, platW * 0.36, 24, 5);
+        nodeRect(rightCx + platW * 0.14, groundY, platW * 0.36, 24, 5);
         ctx.fill();
         ctx.stroke();
         ctx.font = '600 12px system-ui, sans-serif';
@@ -9763,7 +9804,7 @@
       // Belief Orb
       registerConceptZone(bx, by, 34, 'belief', true);
       ctx.beginPath();
-      ctx.arc(bx, by, 30, 0, Math.PI * 2);
+      nodeArc(bx, by, 30, 0, Math.PI * 2);
       ctx.fillStyle = rgbStr(palette.card, 0.95);
       ctx.fill();
       if (!state.jtb.belief) ctx.setLineDash([5, 4]);
@@ -9774,7 +9815,7 @@
 
       ctx.font = '600 12px system-ui, sans-serif';
       ctx.fillStyle = rgbStr(palette.fg, state.jtb.belief ? 0.95 : 0.45);
-      ctx.fillText(state.jtb.belief ? 'Believes P' : 'No Belief', bx, by + 1);
+      ctx.fillText(state.jtb.belief ? 'Believes P' : 'No Belief', bx, by + 1, 52);
     }
 
     // -------------------------------------------------------------------------
@@ -9794,7 +9835,7 @@
         // 1. Observer Node ("You at 8:15 p.m.")
         registerConceptZone(youX, midY, 34, 'belief', true);
         ctx.beginPath();
-        ctx.arc(youX, midY, 28, 0, Math.PI * 2);
+        nodeArc(youX, midY, 28, 0, Math.PI * 2);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.c1, 0.92);
@@ -9813,7 +9854,7 @@
           registerConceptZone(evX, midY - 24, 56, 'justification', true);
           const cards = threeSites ? [-10, -5, 0] : [0];
           cards.forEach((off) => {
-            roundRectPath(evX - 68 + off, midY - 58 + off, 136, 66, 10);
+            nodeRect(evX - 68 + off, midY - 58 + off, 136, 66, 10);
             ctx.fillStyle = rgbStr(palette.card, 0.96);
             ctx.fill();
             ctx.strokeStyle = rgbStr(showHidden ? palette.warning : palette.c3, 0.9);
@@ -9858,7 +9899,7 @@
 
         // 3. Café Stage (Right)
         registerConceptZone(stageX, midY, 64, showHidden && !directView ? 'epistemic-luck' : 'gettier-problem', true);
-        roundRectPath(stageX - 72, midY - 64, 144, 128, 12);
+        nodeRect(stageX - 72, midY - 64, 144, 128, 12);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.c2, 0.9);
@@ -9921,7 +9962,7 @@
         // Bottom Two-Proposition Split Strip (stacked 2 rows so narrow 560px stage never collides horizontally!)
         const stripY = ch * 0.80;
         const stripW = cw * 0.86;
-        roundRectPath(cw * 0.07, stripY - 23, stripW, 46, 10);
+        nodeRect(cw * 0.07, stripY - 23, stripW, 46, 10);
         ctx.fillStyle = rgbStr(palette.content, 0.94);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.border, 0.8);
@@ -9967,7 +10008,7 @@
 
         // Premise Box (Justified False Premise!)
         registerConceptZone(leftX, midY, 64, 'fallible-justification', true);
-        roundRectPath(leftX - 78, midY - 48, 156, 96, 10);
+        nodeRect(leftX - 78, midY - 48, 156, 96, 10);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(state.gettierXray ? palette.error : palette.c3, 0.92);
@@ -10004,7 +10045,7 @@
         ctx.fillStyle = rgbStr(palette.primary, 0.98);
         ctx.fill();
 
-        roundRectPath(midX - 64, midY - 26, 128, 52, 10);
+        nodeRect(midX - 64, midY - 26, 128, 52, 10);
         ctx.fillStyle = rgbStr(palette.card, 0.97);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.primary, 0.9);
@@ -10019,7 +10060,7 @@
 
         // Deduced Target Conclusion (Accidentally True!)
         registerConceptZone(rightX, midY, 68, 'epistemic-luck', true);
-        roundRectPath(rightX - 82, midY - 52, 164, 104, 10);
+        nodeRect(rightX - 82, midY - 52, 164, 104, 10);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.c2, 0.95);
@@ -10061,7 +10102,7 @@
 
         registerConceptZone(youX, midY, 40, 'opportunity-luck', true);
         ctx.beginPath();
-        ctx.arc(youX, midY, 30, 0, Math.PI * 2);
+        nodeArc(youX, midY, 30, 0, Math.PI * 2);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.c1, 0.92);
@@ -10075,7 +10116,7 @@
 
         // Open Drawer with Keys Clearly Visible
         registerConceptZone(drwX, midY, 68, 'opportunity-luck', true);
-        roundRectPath(drwX - 84, midY - 46, 168, 92, 12);
+        nodeRect(drwX - 84, midY - 46, 168, 92, 12);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.c2, 0.95);
@@ -10120,7 +10161,7 @@
 
       registerConceptZone(obsX, midY, 32, 'belief', true);
       ctx.beginPath();
-      ctx.arc(obsX, midY, 28, 0, Math.PI * 2);
+      nodeArc(obsX, midY, 28, 0, Math.PI * 2);
       ctx.fillStyle = rgbStr(palette.card, 0.96);
       ctx.fill();
       ctx.strokeStyle = rgbStr(palette.c1, 0.9);
@@ -10129,7 +10170,7 @@
       ctx.font = '600 12px system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = rgbStr(palette.fg, 0.95);
-      ctx.fillText('Observer', obsX, midY + 4);
+      ctx.fillText('Observer', obsX, midY + 4, 49);
       drawBadge(obsX, midY + 48, 'Believes: "11:20"', palette.c1, 0.16, 'belief');
 
       ctx.beginPath();
@@ -10144,7 +10185,7 @@
       // Clock Frozen at 11:20 (Hour ~11.33, Minute at 20m = 4 o'clock)
       registerConceptZone(clockX, midY, 52, 'opportunity-luck', true);
       ctx.beginPath();
-      ctx.arc(clockX, midY, 48, 0, Math.PI * 2);
+      nodeArc(clockX, midY, 48, 0, Math.PI * 2);
       ctx.fillStyle = rgbStr(palette.card, 0.97);
       ctx.fill();
       ctx.strokeStyle = rgbStr(state.gettierXray ? palette.error : palette.c3, 0.92);
@@ -10170,7 +10211,7 @@
       // Actual World Time
       registerConceptZone(worldX, midY, 42, 'truth', true);
       ctx.beginPath();
-      ctx.arc(worldX, midY, 38, 0, Math.PI * 2);
+      nodeArc(worldX, midY, 38, 0, Math.PI * 2);
       ctx.fillStyle = rgbStr(isMatch ? palette.c2 : palette.error, 0.16);
       ctx.fill();
       ctx.strokeStyle = rgbStr(isMatch ? palette.c2 : palette.error, 0.9);
@@ -10235,7 +10276,7 @@
         cards.forEach((c, i) => {
           const x = xs[i];
           registerConceptZone(x, midY, 72, c.concept, true);
-          roundRectPath(x - colW / 2, midY - 78, colW, 156, 12);
+          nodeRect(x - colW / 2, midY - 78, colW, 156, 12);
           ctx.fillStyle = rgbStr(palette.card, 0.96);
           ctx.fill();
           ctx.strokeStyle = rgbStr(c.col, 0.9);
@@ -10329,7 +10370,7 @@
         const henryX = xs[state.barnTargetIdx];
         const lookingReal = state.barnTargetIdx === 2;
 
-        roundRectPath(henryX - 38, roadY - 14, 76, 28, 8);
+        nodeRect(henryX - 38, roadY - 14, 76, 28, 8);
         ctx.fillStyle = rgbStr(palette.card, 0.98);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.c1, 0.95);
@@ -10401,7 +10442,7 @@
 
         rows.forEach((r, idx) => {
           const y = startY + idx * (rowH + rowGap);
-          roundRectPath(tableX, y, tableW, rowH, 10);
+          nodeRect(tableX, y, tableW, rowH, 10);
           ctx.fillStyle = rgbStr(palette.card, 0.95);
           ctx.fill();
           ctx.strokeStyle = rgbStr(r.safeOk ? palette.c2 : palette.error, 0.85);
@@ -10446,7 +10487,7 @@
 
       // Frozen Digital Thermometer #1 (Always displays 20°C!)
       registerConceptZone(thX, midY, 58, 'epistemic-safety', true);
-      roundRectPath(thX - 66, midY - 68, 132, 136, 14);
+      nodeRect(thX - 66, midY - 68, 132, 136, 14);
       ctx.fillStyle = rgbStr(palette.card, 0.97);
       ctx.fill();
       ctx.strokeStyle = rgbStr(thermoRevealed ? palette.warning : palette.c1, 0.92);
@@ -10474,7 +10515,7 @@
 
       // Actual Room & Optional Independent Backup Thermometer
       registerConceptZone(roomX, midY, 54, 'truth', true);
-      roundRectPath(roomX - 60, midY - 68, 120, 136, 14);
+      nodeRect(roomX - 60, midY - 68, 120, 136, 14);
       ctx.fillStyle = rgbStr(palette.card, 0.96);
       ctx.fill();
       ctx.strokeStyle = rgbStr(state.backupThermometer ? palette.c2 : palette.c1, 0.9);
@@ -10498,7 +10539,7 @@
 
       // Right 3-Evaluation Card: Outcome / Support / Method
       const cardW = Math.min(168, cw * 0.28);
-      roundRectPath(evalX - cardW / 2, midY - 68, cardW, 136, 12);
+      nodeRect(evalX - cardW / 2, midY - 68, cardW, 136, 12);
       ctx.fillStyle = rgbStr(palette.card, 0.96);
       ctx.fill();
       ctx.strokeStyle = rgbStr(palette.border, 0.9);
@@ -10575,7 +10616,7 @@
           if (kind === 'grue-emerald') hasGrueNow = true;
 
           ctx.beginPath();
-          ctx.arc(sx, sy, kind === 'white' ? 9 : 11, 0, Math.PI * 2);
+          nodeArc(sx, sy, kind === 'white' ? 9 : 11, 0, Math.PI * 2);
           ctx.fillStyle = kind === 'black'
             ? 'rgba(15, 23, 42, 0.96)'
             : (kind === 'grue-emerald' ? rgbStr(palette.c2, 0.95) : 'rgba(255, 255, 255, 0.98)');
@@ -10635,7 +10676,7 @@
         const sh = 152;
         const falsified = hasBlackNow || hasGrueNow;
         registerConceptZone(slateX, slateY, 76, state.pondMysteryActive ? 'grue-paradox' : (falsified ? 'induction' : 'tabula-rasa'), true);
-        roundRectPath(slateX - sw / 2, slateY - sh / 2, sw, sh, 12);
+        nodeRect(slateX - sw / 2, slateY - sh / 2, sw, sh, 12);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(hasBlackNow ? palette.error : (hasGrueNow ? palette.warning : palette.primary), 0.88);
@@ -10679,7 +10720,7 @@
         const leftX = cw * 0.24;
         const midY = ch * 0.54;
         registerConceptZone(leftX, midY, 70, 'rationalism', true);
-        roundRectPath(leftX - 75, midY - 65, 150, 130, 10);
+        nodeRect(leftX - 75, midY - 65, 150, 130, 10);
         ctx.fillStyle = rgbStr(palette.card, 0.85);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.border, 0.8);
@@ -10705,7 +10746,7 @@
         const rightX = cw * 0.68;
         registerConceptZone(rightX, midY, 88, 'a-priori', true);
         ctx.beginPath();
-        ctx.arc(rightX, midY, 92, 0, Math.PI * 2);
+        nodeArc(rightX, midY, 92, 0, Math.PI * 2);
         ctx.fillStyle = rgbStr(palette.c4, 0.1);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.c4, 0.75);
@@ -11021,7 +11062,7 @@
           ctx.setLineDash([]);
         });
 
-        roundRectPath(tx - 74, ty - 13, 148, 26, 8);
+        nodeRect(tx - 74, ty - 13, 148, 26, 8);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(tOn ? palette.c2 : palette.warning, 0.92);
@@ -11114,10 +11155,10 @@
           : (wInfo.isFiction || score < 65 ? palette.warning : modeCol);
 
         if (n.basic) {
-          roundRectPath(n.x - 25 + wobble, n.y - 16, 50, 32, 6);
+          nodeRect(n.x - 25 + wobble, n.y - 16, 50, 32, 6);
         } else {
           ctx.beginPath();
-          ctx.arc(n.x + wobble, n.y, 21, 0, Math.PI * 2);
+          nodeArc(n.x + wobble, n.y, 21, 0, Math.PI * 2);
         }
         ctx.fillStyle = rgbStr(palette.card, 0.97);
         ctx.fill();
@@ -11175,7 +11216,7 @@
 
       // 1. Left Panel: Objective Reality (Morphs between Real Tree/Sun & Vat Computer!)
       registerConceptZone(leftCx, midY, 68, v > 0.35 ? 'brain-in-a-vat' : 'skepticism', true);
-      roundRectPath(leftCx - boxW / 2, midY - boxH / 2, boxW, boxH, 12);
+      nodeRect(leftCx - boxW / 2, midY - boxH / 2, boxW, boxH, 12);
       ctx.fillStyle = rgbStr(palette.card, 0.92);
       ctx.fill();
       ctx.strokeStyle = rgbStr(v > 0.5 ? palette.c4 : palette.c2, 0.82);
@@ -11226,7 +11267,7 @@
 
       // 2. Right Panel: Subjective Experience (ALWAYS perceives Tree & Sun!)
       registerConceptZone(rightCx, midY, 68, state.skepticResponse === 'cogito' ? 'cogito' : 'acquaintance', true);
-      roundRectPath(rightCx - boxW / 2, midY - boxH / 2, boxW, boxH, 12);
+      nodeRect(rightCx - boxW / 2, midY - boxH / 2, boxW, boxH, 12);
       ctx.fillStyle = rgbStr(palette.card, 0.95);
       ctx.fill();
       ctx.strokeStyle = rgbStr(state.skepticResponse === 'cogito' ? palette.c2 : palette.primary, 0.88);
@@ -11302,7 +11343,7 @@
       }
 
       const drawSyllogismCard = (cyCard, tag, formula, borderCol, crossed, onClickFn, conceptId) => {
-        roundRectPath(midCx - cardW / 2, cyCard - cardH / 2, cardW, cardH, 8);
+        nodeRect(midCx - cardW / 2, cyCard - cardH / 2, cardW, cardH, 8);
         ctx.fillStyle = rgbStr(palette.card, 0.97);
         ctx.fill();
         ctx.strokeStyle = rgbStr(borderCol, 0.92);
@@ -11410,7 +11451,7 @@
         registerConceptZone(gx + gw * 0.5, gy + gh * 0.5, Math.min(gw, gh) * 0.44, 'washing-out-priors', true);
 
         // Plot Frame
-        roundRectPath(gx, gy, gw, gh, 10);
+        nodeRect(gx, gy, gw, gh, 10);
         ctx.fillStyle = rgbStr(palette.card, 0.9);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.border, 0.7);
@@ -11526,7 +11567,7 @@
       registerConceptZone(sqX + sqSize / 2, midY, sqSize * 0.52, state.bayesPrior <= 10 ? 'base-rate-fallacy' : 'bayesian-epistemology', false);
 
       // Background of Left Probability Box
-      roundRectPath(sqX, sqY, sqSize, sqSize, 8);
+      nodeRect(sqX, sqY, sqSize, sqSize, 8);
       ctx.fillStyle = rgbStr(palette.card, 0.94);
       ctx.fill();
 
@@ -11713,7 +11754,7 @@
       const ry = midY - rh / 2;
 
       registerConceptZone(rx + rw / 2, midY, Math.min(92, rw * 0.44), 'prior-posterior', true);
-      roundRectPath(rx, ry, rw, rh, 12);
+      nodeRect(rx, ry, rw, rh, 12);
       ctx.fillStyle = rgbStr(palette.card, 0.94);
       ctx.fill();
       ctx.strokeStyle = rgbStr(palette.border, 0.85);
@@ -11860,7 +11901,7 @@
         // Distant Star / Audited Hypothesis Source
         registerConceptZone(sx, midY - 24, 34, 'falsificationism', true);
         ctx.beginPath();
-        ctx.arc(sx, midY - 24, 12, 0, Math.PI * 2);
+        nodeArc(sx, midY - 24, 12, 0, Math.PI * 2);
         ctx.fillStyle = rgbStr(isVague ? palette.warning : palette.c3, 0.92);
         ctx.fill();
         ctx.font = '600 11.5px system-ui, sans-serif';
@@ -11875,7 +11916,7 @@
         ctx.fillStyle = rgbStr(palette.c3, 0.22);
         ctx.fill();
         ctx.beginPath();
-        ctx.arc(sunX, midY + 12, 22, 0, Math.PI * 2);
+        nodeArc(sunX, midY + 12, 22, 0, Math.PI * 2);
         ctx.fillStyle = rgbStr(palette.card, 0.98);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.c3, 0.95);
@@ -11887,7 +11928,7 @@
         // Empirical Content & Risk Meter Card below Sun
         const mW = 196;
         const mY = Math.min(ch - 52, midY + 74);
-        roundRectPath(sunX - mW / 2, mY - 14, mW, 28, 8);
+        nodeRect(sunX - mW / 2, mY - 14, mW, 28, 8);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         const metCol = pMet.contentPct >= 70 ? palette.c2 : (pMet.contentPct >= 35 ? palette.warning : palette.error);
@@ -12042,7 +12083,7 @@
 
         // Empirical Test Launcher
         registerConceptZone(sx, laneY, 38, 'demarcation-problem', true);
-        roundRectPath(sx - 44, laneY - 18, 88, 36, 8);
+        nodeRect(sx - 44, laneY - 18, 88, 36, 8);
         ctx.fillStyle = rgbStr(palette.card, 0.95);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.primary, 0.9);
@@ -12073,7 +12114,7 @@
 
         registerConceptZone(gx, targetY, 48, 'ad-hoc-hypothesis', true);
         ctx.beginPath();
-        ctx.arc(gx, targetY, 30, 0, Math.PI * 2);
+        nodeArc(gx, targetY, 30, 0, Math.PI * 2);
         ctx.fillStyle = rgbStr(palette.warning, 0.2);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.warning, 0.95);
@@ -12144,7 +12185,7 @@
 
       // Central Star
       ctx.beginPath();
-      ctx.arc(cx, cy, 16, 0, Math.PI * 2);
+      nodeArc(cx, cy, 16, 0, Math.PI * 2);
       ctx.fillStyle = rgbStr(palette.c3, 0.92);
       ctx.fill();
 
@@ -12214,7 +12255,7 @@
       // 1. Objective World Fact Beacon (Left)
       registerConceptZone(factX, midY, 36, 'truth', true);
       ctx.beginPath();
-      ctx.arc(factX, midY, 24 + Math.sin(t * 2.8) * 1.5, 0, Math.PI * 2);
+      nodeArc(factX, midY, 24 + Math.sin(t * 2.8) * 1.5, 0, Math.PI * 2);
       ctx.fillStyle = rgbStr(palette.c2, 0.22);
       ctx.fill();
       ctx.strokeStyle = rgbStr(palette.c2, 0.95);
@@ -12364,7 +12405,7 @@
         // Draw Witness Circle
         registerConceptZone(witX, w.y, 24, idx === 1 && (state.socialMode === 'injustice' || mutedInjustice) ? 'epistemic-injustice' : 'testimony', true);
         ctx.beginPath();
-        ctx.arc(witX, w.y, 18, 0, Math.PI * 2);
+        nodeArc(witX, w.y, 18, 0, Math.PI * 2);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(activeObserver ? palette.primary : palette.muted, 0.9);
@@ -12383,7 +12424,7 @@
         const gy = midY;
         const gateFair = !mutedInjustice;
         registerConceptZone(gx, gy, 34, 'epistemic-injustice', true);
-        roundRectPath(gx - 46, gy - 18, 92, 36, 8);
+        nodeRect(gx - 46, gy - 18, 92, 36, 8);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(gateFair ? palette.c2 : palette.error, 0.95);
@@ -12399,7 +12440,7 @@
       // Draw Community Member Nodes & Central Truth Convergence Readout
       commNodes.forEach((cn, i) => {
         ctx.beginPath();
-        ctx.arc(cn.x, cn.y, 15, 0, Math.PI * 2);
+        nodeArc(cn.x, cn.y, 15, 0, Math.PI * 2);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(commCol, 0.95);
@@ -12439,7 +12480,7 @@
     // -------------------------------------------------------------------------
     function drawScene10(t) {
       const m = state.modal;
-      const ev = evaluateModalModel();
+      const ev = getVisibleState(state, 9).valuation;
       const cx = cw * 0.5;
       const midY = ch * 0.53;
 
@@ -12510,7 +12551,7 @@
         }
 
         // Edge Label Pill (clickable to prune/restore target world in sandbox!)
-        roundRectPath(mx - 22, my - 11, 44, 22, 11);
+        nodeRect(mx - 22, my - 11, 44, 22, 11);
         ctx.fillStyle = rgbStr(palette.card, 0.95);
         ctx.fill();
         ctx.strokeStyle = rgbStr(col, bothActive ? 0.85 : 0.35);
@@ -12580,7 +12621,7 @@
         }
 
         ctx.beginPath();
-        ctx.arc(pos.x, pos.y, worldR, 0, Math.PI * 2);
+        nodeArc(pos.x, pos.y, worldR, 0, Math.PI * 2);
         ctx.fillStyle = rgbStr(palette.card, w.active ? 0.97 : 0.55);
         ctx.fill();
         ctx.strokeStyle = rgbStr(worldCol, w.active ? 0.95 : 0.4);
@@ -12591,11 +12632,11 @@
         ctx.textBaseline = 'middle';
         ctx.font = '700 13.5px system-ui, ui-sans-serif, sans-serif';
         ctx.fillStyle = rgbStr(palette.fg, w.active ? 0.98 : 0.45);
-        ctx.fillText(`${w.id}: ${w.p ? 'p' : '¬p'}`, pos.x, pos.y - 7);
+        ctx.fillText(worldLabel(w), pos.x, pos.y - 7, worldR * 1.72);
 
         ctx.font = '600 10.5px system-ui, sans-serif';
         ctx.fillStyle = rgbStr(w.active ? worldCol : palette.muted, w.active ? 0.95 : 0.55);
-        ctx.fillText(w.active ? (w.actual ? '★ Actual' : w.desc) : 'Pruned [!p]', pos.x, pos.y + 11, worldR * 1.68);
+        ctx.fillText(w.active ? (w.actual ? '★ Actual' : 'Alternative') : 'Restore', pos.x, pos.y + 11, worldR * 1.68);
 
         // Red X over pruned world
         if (!w.active && w.pruned) {
@@ -12640,14 +12681,14 @@
       let topConcept = 'epistemic-logic';
 
       if (!m.reflexive) {
-        topText = `KD45 Doxastic Frame: Actual w₁ has ¬p, yet Bₐp = ${ev.kaP ? 'TRUE' : 'FALSE'} (False Belief Possible!)`;
+        topText = `KD45 · ${worldLabel(m.worlds[0])} · Bₐp = ${ev.kaP ? 'TRUE' : 'FALSE'}${ev.kaP && !ev.pTrue ? ' (False belief)' : ''}`;
         topCol = palette.warning;
         topConcept = 's5-axioms';
       } else if (m.showBob) {
         if (ev.commonP) {
           topText = 'Common Knowledge Achieved: w₁ ⊨ Kₐp ∧ Kᵦp ∧ KₐKᵦp ∧ Cₐ,ᵦp!';
           topCol = palette.c2;
-        } else if (ev.egP) {
+        } else if (ev.mutualOnly) {
           topText = `Mutual ≠ Common: Kₐp=T, Kᵦp=T (Eₐ,ᵦp ✓), yet KₐKᵦp=${ev.kaKbP ? 'T' : 'F'} & Cₐ,ᵦp=FALSE!`;
           topCol = palette.warning;
         } else {
@@ -12688,7 +12729,7 @@
 
         // Input Card
         registerConceptZone(inX, midY, 42, 'algorithmic-epistemology', true);
-        roundRectPath(inX - 44, midY - 34, 88, 68, 10);
+        nodeRect(inX - 44, midY - 34, 88, 68, 10);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.c1, 0.9);
@@ -12764,11 +12805,12 @@
           ctx.fill();
         }
 
-        // Draw Layer Nodes
+        // Hidden layers are occluded by the black-box card.
         layers.forEach((colNodes, lIdx) => {
+          if (!state.aiXray && lIdx > 0 && lIdx < layers.length - 1) return;
           colNodes.forEach(n => {
             ctx.beginPath();
-            ctx.arc(n.x, n.y, 7, 0, Math.PI * 2);
+            nodeArc(n.x, n.y, 7, 0, Math.PI * 2);
             ctx.fillStyle = rgbStr(palette.card, 0.96);
             ctx.fill();
             ctx.strokeStyle = rgbStr(lIdx === 3 ? palette.c2 : palette.c4, 0.9);
@@ -12793,7 +12835,7 @@
         });
 
         if (!state.aiXray) {
-          roundRectPath(boxX, midY - 96, boxW, 192, 14);
+          nodeRect(boxX, midY - 96, boxW, 192, 14);
           ctx.fillStyle = rgbStr(palette.card, 0.92);
           ctx.fill();
           ctx.strokeStyle = rgbStr(palette.c4, 0.9);
@@ -12814,7 +12856,7 @@
 
         // Right Output + Reliabilist Calibration Card
         registerConceptZone(outX, midY, 48, 'reliabilism', true);
-        roundRectPath(outX - 48, midY - 46, 96, 92, 10);
+        nodeRect(outX - 48, midY - 46, 96, 92, 10);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.c2, 0.95);
@@ -12855,7 +12897,7 @@
         const outX = Math.min(cw - 88, cw * 0.79);
 
         // Prompt Node
-        roundRectPath(pX - 48, topY - 22, 96, 44, 9);
+        nodeRect(pX - 48, topY - 22, 96, 44, 9);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.c1, 0.9);
@@ -12871,7 +12913,7 @@
 
         // Token Generator Core
         registerConceptZone(llmX, topY, 54, grounded ? 'algorithmic-epistemology' : 'symbol-grounding', true);
-        roundRectPath(llmX - 66, topY - 28, 132, 56, 12);
+        nodeRect(llmX - 66, topY - 28, 132, 56, 12);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(grounded ? palette.c2 : palette.warning, 0.95);
@@ -12893,10 +12935,12 @@
         ctx.stroke();
 
         // Output Claim Card (Right) — distinguishes Verified Citation vs. Fake-Source Trap Blocked vs. Hallucination
-        const trapBlocked = grounded && Boolean(state.aiLabs?.groundingResult?.grounded?.audit?.outsideCorpusFlagged);
+        const auditStatus = getVisibleState(state, 11).auditStatus;
+        const trapBlocked = grounded && auditStatus === 'OUTSIDE_VERIFIED_CORPUS';
+        const matched = grounded && auditStatus === 'CITATION_RECORDS_MATCHED';
         const outCol = grounded ? (trapBlocked ? palette.warning : palette.c2) : palette.error;
         registerConceptZone(outX, topY, 56, grounded ? 'platos-tether' : 'ai-hallucination', true);
-        roundRectPath(outX - 76, topY - 32, 152, 64, 10);
+        nodeRect(outX - 76, topY - 32, 152, 64, 10);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(outCol, 0.95);
@@ -12906,14 +12950,14 @@
         ctx.font = '700 12px system-ui, sans-serif';
         ctx.fillStyle = rgbStr(outCol, 0.98);
         ctx.fillText(
-          grounded ? (trapBlocked ? 'Fake Source Blocked ✓' : 'Verified Citation ✓') : 'Hallucinated DOI ✗',
+          grounded ? (trapBlocked ? 'Outside corpus' : matched ? 'Citation matched' : 'Awaiting check') : 'No source check',
           outX,
           topY - 9
         );
         ctx.font = '500 12px system-ui, sans-serif';
         ctx.fillStyle = rgbStr(palette.fg, 0.92);
         ctx.fillText(
-          grounded ? (trapBlocked ? 'Verifier Guard Held!' : 'Tethered to Source') : 'Fluent Fabrication!',
+          grounded ? (trapBlocked ? 'Check references' : matched ? 'Check the claim' : 'Run comparison') : 'Check the claim',
           outX,
           topY + 12
         );
@@ -12937,7 +12981,7 @@
         const src1X = cw * 0.35;
         const src2X = cw * 0.68;
 
-        roundRectPath(src1X - 78, botY - 24, 156, 48, 10);
+        nodeRect(src1X - 78, botY - 24, 156, 48, 10);
         ctx.fillStyle = rgbStr(palette.card, 0.95);
         ctx.fill();
         ctx.strokeStyle = rgbStr(grounded ? palette.c2 : palette.muted, 0.85);
@@ -12948,9 +12992,9 @@
         ctx.fillText('Primary Source Corpus', src1X, botY - 4);
         ctx.font = '500 12px ui-monospace, monospace';
         ctx.fillStyle = rgbStr(grounded ? palette.c2 : palette.muted, 0.92);
-        ctx.fillText(grounded ? 'RAG Grounded ✓' : 'Disconnected', src1X, botY + 13);
+        ctx.fillText(grounded ? 'Retrieval enabled' : 'Disconnected', src1X, botY + 13);
 
-        roundRectPath(src2X - 74, botY - 24, 148, 48, 10);
+        nodeRect(src2X - 74, botY - 24, 148, 48, 10);
         ctx.fillStyle = rgbStr(palette.card, 0.95);
         ctx.fill();
         ctx.strokeStyle = rgbStr(grounded ? palette.primary : palette.muted, 0.85);
@@ -12961,7 +13005,7 @@
         ctx.fillText('Formal Logic / Sensor', src2X, botY - 4);
         ctx.font = '500 12px ui-monospace, monospace';
         ctx.fillStyle = rgbStr(grounded ? palette.primary : palette.muted, 0.92);
-        ctx.fillText(grounded ? 'Fact-Checked ✓' : 'Unchecked', src2X, botY + 13);
+        ctx.fillText(matched ? 'Record matched' : 'Unchecked', src2X, botY + 13);
 
         if (grounded) {
           // Active Plato's Tethers connecting LLM & Output to World Evidence!
@@ -13001,7 +13045,7 @@
           grounded
             ? (trapBlocked
               ? 'Grounded Verifier Guard: Unverified Citation Blocked Before Output ✓'
-              : 'Grounded AI Architecture: Retrieval (RAG) + Tool Verification Restore Warrant')
+              : matched ? 'The reference matches. Does it support the claim?' : 'Run a comparison to check the citation against the corpus')
             : 'Ungrounded Hallucination: High Token Probability ≠ Propositional Truth!',
           grounded ? (trapBlocked ? palette.warning : palette.c2) : palette.error,
           0.2,
@@ -13133,7 +13177,7 @@
         // Self (S) Node
         registerConceptZone(selfX, midY, 34, 'propositional-knowledge', true);
         ctx.beginPath();
-        ctx.arc(selfX, midY, 28, 0, Math.PI * 2);
+        nodeArc(selfX, midY, 28, 0, Math.PI * 2);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.c1, 0.95);
@@ -13178,7 +13222,7 @@
 
           // Isometric 3D Cube (rear side implies Other's vantage point!)
           const s = 26;
-          roundRectPath(objX - s, midY - s, s * 2, s * 2, 4);
+          nodeRect(objX - s, midY - s, s * 2, s * 2, 4);
           ctx.fillStyle = rgbStr(palette.card, 0.96);
           ctx.fill();
           ctx.strokeStyle = rgbStr(palette.c2, 0.95);
@@ -13224,7 +13268,7 @@
             ctx.fill();
 
             ctx.beginPath();
-            ctx.arc(vp.x, vp.y, 22, 0, Math.PI * 2);
+            nodeArc(vp.x, vp.y, 22, 0, Math.PI * 2);
             ctx.fillStyle = rgbStr(palette.card, 0.95);
             ctx.fill();
             ctx.strokeStyle = rgbStr(i === 0 ? palette.c4 : palette.c2, 0.9);
@@ -13244,7 +13288,7 @@
           registerConceptZone(marginX, midY + 48, 28, 'mitsein', true);
         } else {
           // Tournier's Island: Flat, harsh depthless object without possible-world margin
-          roundRectPath(objX - 30, midY - 30, 60, 60, 0);
+          nodeRect(objX - 30, midY - 30, 60, 60, 0);
           ctx.fillStyle = rgbStr(palette.warning, 0.22);
           ctx.fill();
           ctx.strokeStyle = rgbStr(palette.warning, 0.95);
@@ -13317,7 +13361,7 @@
           // Left: Self
           const selfFixed = !rev;
           ctx.beginPath();
-          ctx.arc(leftX, midY, 39, 0, Math.PI * 2);
+          nodeArc(leftX, midY, 39, 0, Math.PI * 2);
           ctx.fillStyle = rgbStr(palette.card, 0.97);
           ctx.fill();
           ctx.strokeStyle = rgbStr(selfFixed ? palette.error : palette.c1, 0.95);
@@ -13335,7 +13379,7 @@
           // Right: Other
           const otherFixed = rev;
           ctx.beginPath();
-          ctx.arc(rightX, midY, 39, 0, Math.PI * 2);
+          nodeArc(rightX, midY, 39, 0, Math.PI * 2);
           ctx.fillStyle = rgbStr(palette.card, 0.97);
           ctx.fill();
           ctx.strokeStyle = rgbStr(otherFixed ? palette.error : palette.warning, 0.95);
@@ -13356,7 +13400,7 @@
         } else {
           // Levinas: The Face overflows conceptual bounding box (Anti-Totalization + Partial Opacity!)
           ctx.beginPath();
-          ctx.arc(leftX, midY, 30, 0, Math.PI * 2);
+          nodeArc(leftX, midY, 30, 0, Math.PI * 2);
           ctx.fillStyle = rgbStr(palette.card, 0.96);
           ctx.fill();
           ctx.strokeStyle = rgbStr(palette.c1, 0.92);
@@ -13387,7 +13431,7 @@
           ctx.fillText('Concept Box (Overflows!)', rightX, midY - 52, 154);
 
           ctx.beginPath();
-          ctx.arc(rightX, midY, 38, 0, Math.PI * 2);
+          nodeArc(rightX, midY, 38, 0, Math.PI * 2);
           ctx.fillStyle = rgbStr(palette.card, 0.97);
           ctx.fill();
           ctx.strokeStyle = rgbStr(palette.c4, 0.95);
@@ -13420,28 +13464,28 @@
       }
 
       if (state.otherMode === 'recognition') {
-        const rMet = computeOtherRecognitionMetrics();
+        const rMet = getVisibleState(state, 12).recognition;
         const leftX = Math.max(88, cw * 0.22);
         const rightX = Math.min(cw - 88, cw * 0.78);
         const centerX = cw * 0.5;
-        const leftLabel = rMet.isMasterServant ? 'Master' : 'Agent A';
-        const rightLabel = rMet.isMasterServant ? 'Servant' : 'Agent B';
-        const topCol = rMet.isMasterServant ? palette.error : (rMet.isCommonKnowledge ? palette.c2 : palette.warning);
+        const leftLabel = rMet?.isMasterServant ? 'Master' : 'Agent A';
+        const rightLabel = rMet?.isMasterServant ? 'Servant' : 'Agent B';
+        const topCol = !rMet ? palette.primary : rMet.isMasterServant ? palette.error : (rMet.isCommonKnowledge ? palette.c2 : palette.warning);
 
         // Bidirectional Recognition Links
         ctx.beginPath();
         ctx.moveTo(leftX + 41, midY - 12);
         ctx.lineTo(rightX - 41, midY - 12);
-        ctx.strokeStyle = rgbStr(rMet.isMasterServant ? palette.error : palette.primary, 0.85);
-        ctx.lineWidth = rMet.isMasterServant ? 3 : 2.2;
+        ctx.strokeStyle = rgbStr(rMet?.isMasterServant ? palette.error : palette.primary, 0.85);
+        ctx.lineWidth = rMet?.isMasterServant ? 3 : 2.2;
         ctx.stroke();
 
         ctx.beginPath();
         ctx.moveTo(rightX - 41, midY + 12);
         ctx.lineTo(leftX + 41, midY + 12);
-        ctx.strokeStyle = rgbStr(topCol, rMet.isMasterServant ? 0.55 : 0.9);
+        ctx.strokeStyle = rgbStr(topCol, rMet?.isMasterServant ? 0.55 : 0.9);
         ctx.lineWidth = 2.2;
-        if (rMet.isMasterServant) ctx.setLineDash([4, 4]);
+        if (rMet?.isMasterServant) ctx.setLineDash([4, 4]);
         ctx.stroke();
         ctx.setLineDash([]);
 
@@ -13450,7 +13494,7 @@
         const px1 = (leftX + 41) + ((rightX - 41) - (leftX + 41)) * u1;
         ctx.beginPath();
         ctx.arc(px1, midY - 12, 4, 0, Math.PI * 2);
-        ctx.fillStyle = rgbStr(rMet.isMasterServant ? palette.error : palette.primary, 0.98);
+        ctx.fillStyle = rgbStr(rMet?.isMasterServant ? palette.error : palette.primary, 0.98);
         ctx.fill();
 
         const u2 = (t * 0.65 + 0.5) % 1;
@@ -13462,25 +13506,25 @@
 
         ctx.textAlign = 'center';
         ctx.font = '600 10.5px ui-monospace, monospace';
-        ctx.fillStyle = rgbStr(rMet.isMasterServant ? palette.error : palette.primary, 0.96);
-        ctx.fillText(rMet.isMasterServant ? 'Coercion Force →' : 'Uncoerced Respect →', centerX, midY - 22);
+        ctx.fillStyle = rgbStr(rMet?.isMasterServant ? palette.error : palette.primary, 0.96);
+        ctx.fillText(!rMet ? 'Request →' : rMet.isMasterServant ? 'Coercion Force →' : 'Uncoerced Respect →', centerX, midY - 22);
         ctx.fillStyle = rgbStr(topCol, 0.96);
         ctx.fillText(
-          state.predictions.ch13Recognition
-            ? (rMet.isMasterServant ? '← Forced Praise (Unsafe!)' : (rMet.isCommonKnowledge ? '← Symmetric [!Recip]' : '← Tentative Respect'))
+          rMet
+            ? (rMet?.isMasterServant ? '← Forced Praise (Unsafe!)' : (rMet?.isCommonKnowledge ? '← Symmetric [!Recip]' : '← Tentative Respect'))
             : '← Applause Under Pressure (?)',
           centerX,
           midY + 30
         );
 
         // Agent Circles
-        const recRev = Boolean(state.predictions.ch13Recognition);
+        const recRev = Boolean(rMet);
         [
-          { x: leftX, lbl: leftLabel, sub: rMet.isMasterServant ? (recRev ? 'Hollow' : 'Verdict: ?') : 'Autonomous', col: palette.c1 },
-          { x: rightX, lbl: rightLabel, sub: rMet.isMasterServant ? 'Coerced' : 'Autonomous', col: topCol }
+          { x: leftX, lbl: leftLabel, sub: !recRev ? 'Verdict: ?' : rMet.isMasterServant ? 'Hollow' : 'Autonomous', col: palette.c1 },
+          { x: rightX, lbl: rightLabel, sub: !recRev ? 'Response' : rMet.isMasterServant ? 'Coerced' : 'Autonomous', col: topCol }
         ].forEach(n => {
           ctx.beginPath();
-          ctx.arc(n.x, midY, 40, 0, Math.PI * 2);
+          nodeArc(n.x, midY, 40, 0, Math.PI * 2);
           ctx.fillStyle = rgbStr(palette.card, 0.97);
           ctx.fill();
           ctx.strokeStyle = rgbStr(n.col, 0.95);
@@ -13497,7 +13541,7 @@
         // Warrant Gauge Pill at Center-Bottom
         const gW = Math.min(272, cw * 0.50);
         const gY = midY + 64;
-        roundRectPath(centerX - gW / 2, gY - 13, gW, 26, 8);
+        nodeRect(centerX - gW / 2, gY - 13, gW, 26, 8);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(recRev ? topCol : palette.warning, 0.9);
@@ -13507,7 +13551,7 @@
         ctx.fillStyle = rgbStr(recRev ? topCol : palette.warning, 0.98);
         ctx.fillText(
           recRev
-            ? `Recognition Warrant: ${rMet.warrantPct}% (${rMet.isCommonKnowledge ? 'Cₐ,ᵦ ✓' : 'No Cₐ,ᵦ'})`
+            ? `Recognition Warrant: ${rMet.warrantPct}% (${rMet?.isCommonKnowledge ? 'Cₐ,ᵦ ✓' : 'No Cₐ,ᵦ'})`
             : 'Recognition Warrant: ? (Predict First!)',
           centerX,
           gY + 4,
@@ -13515,7 +13559,7 @@
         );
 
         drawBadge(cw * 0.5, 22, recRev ? `Hegel Anerkennung: ${rMet.statusLabel}` : 'Coerced Recognition — Commit Your Prediction on the Right!', recRev ? topCol : palette.warning, 0.2, 'recognition');
-        drawBadge(cw * 0.5, ch - 20, 'Click stage or toggle [!Recip] + lower Coercion for Common Knowledge Cₐ,ᵦ', palette.primary, 0.15, 'common-knowledge');
+        drawBadge(cw * 0.5, ch - 20, recRev ? 'Vary pressure and the mutual signal to test recognition' : 'What can applause tell you about respect?', palette.primary, 0.15, 'common-knowledge');
         return;
       }
 
@@ -13601,7 +13645,7 @@
       [...g1Nodes, ...g2Nodes].forEach(n => {
         const dimmedInterior = n.isA && state.otherDetachedAgent && !isExt;
         ctx.beginPath();
-        ctx.arc(n.x, n.y, n.isA ? 21 : 17, 0, Math.PI * 2);
+        nodeArc(n.x, n.y, n.isA ? 21 : 17, 0, Math.PI * 2);
         ctx.fillStyle = rgbStr(palette.card, 0.97);
         ctx.fill();
         ctx.strokeStyle = rgbStr(dimmedInterior ? palette.error : (n.isA ? palette.primary : (g2Nodes.includes(n) ? palette.c1 : wallCol)), 0.95);
@@ -13682,7 +13726,7 @@
 
         cards.forEach(c => {
           const active = state.vspValueType === c.k;
-          roundRectPath(c.x - cardW / 2, midY - cardH / 2, cardW, cardH, 12);
+          nodeRect(c.x - cardW / 2, midY - cardH / 2, cardW, cardH, 12);
           ctx.fillStyle = rgbStr(palette.card, active ? 0.98 : 0.88);
           ctx.fill();
           ctx.strokeStyle = rgbStr(c.col, active ? 1 : 0.45);
@@ -13744,7 +13788,7 @@
         const pctToX = (p) => barX + ((Math.max(50, Math.min(100, p)) - 50) / 50) * barW;
 
         // Track background (50% .. 100%)
-        roundRectPath(barX, barY - barH / 2, barW, barH, 10);
+        nodeRect(barX, barY - barH / 2, barW, barH, 10);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(palette.border, 0.9);
@@ -13793,7 +13837,7 @@
 
         // Theory & Verdict Banner Card
         const cardW = Math.min(430, cw * 0.86);
-        roundRectPath(cw * 0.5 - cardW / 2, midY + 80, cardW, 28, 8);
+        nodeRect(cw * 0.5 - cardW / 2, midY + 80, cardW, 28, 8);
         ctx.fillStyle = rgbStr(palette.card, 0.96);
         ctx.fill();
         ctx.strokeStyle = rgbStr(thCol, 0.85);
@@ -13847,7 +13891,7 @@
         const vh = 46;
         pts.forEach(pt => {
           const dropped = drop === pt.k;
-          roundRectPath(pt.x - vw / 2, pt.y - vh / 2, vw, vh, 10);
+          nodeRect(pt.x - vw / 2, pt.y - vh / 2, vw, vh, 10);
           ctx.fillStyle = rgbStr(palette.card, 0.97);
           ctx.fill();
           ctx.strokeStyle = rgbStr(dropped ? palette.warning : (clash ? palette.error : palette.c2), dropped ? 0.95 : 0.88);
@@ -13910,7 +13954,7 @@
           ctx.fill();
         }
 
-        roundRectPath(sx - sw / 2, topY - 26, sw, 52, 10);
+        nodeRect(sx - sw / 2, topY - 26, sw, 52, 10);
         ctx.fillStyle = rgbStr(palette.card, src.active ? 0.97 : 0.7);
         ctx.fill();
         ctx.strokeStyle = rgbStr(src.active ? src.col : palette.border, src.active ? 0.95 : 0.5);
@@ -13928,7 +13972,7 @@
 
       // Valid Knowledge (Pramā) Node + Svataḥ / Parataḥ Check Ring
       const pw = Math.min(286, cw * 0.62);
-      roundRectPath(targetX - pw / 2, targetY - 22, pw, 44, 12);
+      nodeRect(targetX - pw / 2, targetY - 22, pw, 44, 12);
       ctx.fillStyle = rgbStr(palette.card, 0.98);
       ctx.fill();
       ctx.strokeStyle = rgbStr(isParatah ? palette.c2 : palette.c4, 0.95);
@@ -13988,7 +14032,7 @@
           ctx.fill();
         }
 
-        roundRectPath(nx - nw / 2, topY - 26, nw, 54, 10);
+        nodeRect(nx - nw / 2, topY - 26, nw, 54, 10);
         ctx.fillStyle = rgbStr(palette.card, 0.97);
         ctx.fill();
         ctx.strokeStyle = rgbStr(col, 0.95);
@@ -14017,7 +14061,7 @@
       // Central K*ₐ Synthesis Hub
       const hw = Math.min(340, cw * 0.68);
       const hubCol = ahe.meetsStakes ? palette.c2 : (ahe.allHold ? palette.warning : palette.error);
-      roundRectPath(targetX - hw / 2, targetY - 28, hw, 56, 12);
+      nodeRect(targetX - hw / 2, targetY - 28, hw, 56, 12);
       ctx.fillStyle = rgbStr(palette.card, 0.98);
       ctx.fill();
       ctx.strokeStyle = rgbStr(hubCol, 0.95);
@@ -14521,21 +14565,111 @@
       { reviewCh: 13, reviewBeat: 2, nudge: 'In the Lottery Paradox, ask which vertex Williamson drops instead of abandoning Consistency or Closure.' }
     ];
 
+    // Allowlist only the information that this view is allowed to consume.
+    function getVisibleState(state, idx = state.chapterIndex) {
+      if (idx === 9) return { valuation: evaluateModalModel(state.modal) };
+      if (idx === 11) {
+        const lab = state.aiLabs;
+        const result = lab.groundingResult;
+        return { auditStatus: result?.query === lab.groundingQuery && !lab.groundingBusy
+          ? result?.grounded?.audit?.status : 'NOT_CHECKED' };
+      }
+      if (idx === 12) {
+        const pick = state.predictions.ch13Recognition;
+        if (!['high', 'hollow', 'solipsism'].includes(pick)) {
+          return { locked: true, prompt: {
+            heading: 'Recognition under pressure (Predict First!)',
+            text: 'A manager demands applause. How much evidence does the applause give you about genuine respect? Choose a prediction before testing.',
+            concepts: []
+          } };
+        }
+        return { locked: false, prediction: pick, recognition: computeOtherRecognitionMetrics(state) };
+      }
+      if (idx === 14) return { counts: masteryCounts(state) };
+      return {};
+    }
+
+    function masteryCounts(state) {
+      let correctCount = 0;
+      let resolvedCount = 0;
+      let unresolvedMissCount = 0;
+      let confSum = 0;
+      let firstTryHits = 0;
+      quizData.forEach((qItem, qIdx) => {
+        const choice = state.quizAnswers[qIdx];
+        const tries = Array.isArray(state.quizAttempts[qIdx]) ? state.quizAttempts[qIdx] : [];
+        const hasResolved = choice !== undefined;
+        const hasPendingFirstMiss = !hasResolved && tries.length > 0;
+        if (!hasResolved && !hasPendingFirstMiss) return;
+        const itemConf = Number.isFinite(Number(state.quizConfidence[qIdx])) ? Number(state.quizConfidence[qIdx]) : 75;
+        confSum += itemConf;
+        if (hasResolved) {
+          resolvedCount++;
+          if (qItem.answer === choice) {
+            correctCount++;
+            if (tries.length === 0) firstTryHits++;
+          }
+        } else {
+          unresolvedMissCount++;
+        }
+      });
+      const calEvaluatedCount = resolvedCount + unresolvedMissCount;
+      const assistedHits = correctCount - firstTryHits;
+      const bridgeAttempts = bridgePracticeData.filter((_,i) => state.bridgeAnswers[i] !== undefined || state.bridgeAttempts[i]?.length).length;
+      const solved = bridgePracticeData.map((q,i) => state.bridgeAnswers[i] === q.answer);
+      const generated = state.aiLabs.generatedCases;
+      return {
+        correctCount, resolvedCount, unresolvedMissCount, confSum, firstTryHits, calEvaluatedCount, assistedHits,
+        bridgeAttempts, bridgeCasesSolved: solved.filter(Boolean).length,
+        bridgeFirstTry: solved.filter((ok,i) => ok && !state.bridgeAttempts[i]?.length).length,
+        aiCaseAttempts: generated.filter(g => g.picked != null || g.attempts?.length).length,
+        aiTransferCasesSolved: generated.filter(g => g.picked != null && g.picked === g.answer).length
+      };
+    }
+
+    function masterySummary(state) {
+      const { counts } = getVisibleState(state, 14);
+      const { calEvaluatedCount, confSum, firstTryHits, assistedHits, unresolvedMissCount } = counts;
+      const firstTryDetails = [];
+      const missedOrAssistedDetails = [];
+      quizData.forEach((q, qIdx) => {
+        const choice = state.quizAnswers[qIdx];
+        const tries = Array.isArray(state.quizAttempts[qIdx]) ? state.quizAttempts[qIdx] : [];
+        const m = quizPracticeMeta[qIdx];
+        if (!m || (choice === undefined && tries.length === 0)) return;
+        const conf = Number.isFinite(Number(state.quizConfidence[qIdx])) ? Number(state.quizConfidence[qIdx]) : 75;
+        const stem = q.q.slice(0, 125);
+        if (choice === q.answer && tries.length === 0) {
+          firstTryDetails.push({ qNum: qIdx + 1, stem, reviewCh: m.reviewCh, reviewBeat: m.reviewBeat, credencePct: conf });
+        } else {
+          missedOrAssistedDetails.push({
+            qNum: qIdx + 1,
+            stem,
+            status: choice === q.answer ? 'solved_2nd_try' : 'missed_1st_try',
+            reviewCh: m.reviewCh,
+            reviewBeat: m.reviewBeat,
+            credencePct: conf
+          });
+        }
+      });
+      return {
+        ...counts, evaluatedQuizCount: calEvaluatedCount, totalQuizItems: quizData.length,
+        firstTryCorrect: firstTryHits, assistedSecondTry: assistedHits,
+        unresolvedFirstTryMisses: unresolvedMissCount,
+        meanConfidencePct: calEvaluatedCount ? Math.round(confSum / calEvaluatedCount) : null,
+        firstTryAccuracyPct: calEvaluatedCount ? Math.round(firstTryHits * 100 / calEvaluatedCount) : null,
+        firstTryDetails, missedOrAssistedDetails
+      };
+    }
+
     function renderQuizAndGlossary() {
+      const { counts } = getVisibleState(state, 14);
       // 1. Render 6-Case Footbridge Diagnostic Lab (Two-Stage Formative + Per-Item Retry + Deep Links)
       const bWrap = document.getElementById('bridgePracticeContainer');
       const bBadge = document.getElementById('bridgeScoreBadge');
       if (bWrap && bBadge) {
         bWrap.innerHTML = '';
-        let bCorrect = 0;
-        let bFirstTry = 0;
-        Object.entries(state.bridgeAnswers).forEach(([idx, ans]) => {
-          if (bridgePracticeData[idx] && bridgePracticeData[idx].answer === ans) {
-            bCorrect++;
-            const tries = Array.isArray(state.bridgeAttempts[idx]) ? state.bridgeAttempts[idx] : [];
-            if (tries.length === 0) bFirstTry++;
-          }
-        });
+        const { bridgeCasesSolved: bCorrect, bridgeFirstTry: bFirstTry } = counts;
         const bAssisted = bCorrect - bFirstTry;
         bBadge.textContent = bAssisted > 0
           ? `Cases Solved: ${bCorrect} / ${bridgePracticeData.length} (${bFirstTry} 1st-try · ${bAssisted} assisted)`
@@ -14785,31 +14919,7 @@
       const filterBar = document.getElementById('quizFilterBar');
       qWrap.innerHTML = '';
 
-      let correctCount = 0;
-      let resolvedCount = 0;
-      let unresolvedMissCount = 0;
-      let confSum = 0;
-      let firstTryHits = 0;
-      quizData.forEach((qItem, qIdx) => {
-        const choice = state.quizAnswers[qIdx];
-        const tries = Array.isArray(state.quizAttempts[qIdx]) ? state.quizAttempts[qIdx] : [];
-        const hasResolved = choice !== undefined;
-        const hasPendingFirstMiss = !hasResolved && tries.length > 0;
-        if (!hasResolved && !hasPendingFirstMiss) return;
-        const itemConf = Number.isFinite(Number(state.quizConfidence[qIdx])) ? Number(state.quizConfidence[qIdx]) : 75;
-        confSum += itemConf;
-        if (hasResolved) {
-          resolvedCount++;
-          if (qItem.answer === choice) {
-            correctCount++;
-            if (tries.length === 0) firstTryHits++;
-          }
-        } else {
-          unresolvedMissCount++;
-        }
-      });
-      const calEvaluatedCount = resolvedCount + unresolvedMissCount;
-      const assistedHits = correctCount - firstTryHits;
+      const { correctCount, resolvedCount, unresolvedMissCount, confSum, firstTryHits, calEvaluatedCount, assistedHits } = counts;
       scoreBadge.textContent = assistedHits > 0
         ? `Score: ${correctCount} / ${quizData.length} (${firstTryHits} 1st-try · ${assistedHits} assisted)`
         : `Score: ${correctCount} / ${quizData.length}`;
@@ -14864,12 +14974,11 @@
       const debriefWrap = document.getElementById('aiDebriefContainer');
       if (debriefWrap) {
         debriefWrap.innerHTML = '';
-        const aiCasesSolvedCount = state.aiLabs.generatedCases.filter(g => g.picked !== null && g.picked !== undefined).length;
-        const bridgeAttemptCount = Object.keys(state.bridgeAnswers).length;
-        const bridgeSolvedCount = Object.entries(state.bridgeAnswers).filter(([i, ans]) => bridgePracticeData[i] && bridgePracticeData[i].answer === ans).length;
-        const totalActivity = calEvaluatedCount + bridgeAttemptCount + aiCasesSolvedCount;
+        const { bridgeAttempts, aiCaseAttempts, bridgeCasesSolved, aiTransferCasesSolved } = counts;
+        const caseAttempts = bridgeAttempts + aiCaseAttempts;
+        const totalActivity = calEvaluatedCount + caseAttempts;
         const lab = state.aiLabs;
-
+        if (lab.debriefResult && lab.debriefResult.snapshot !== JSON.stringify(masterySummary(state))) lab.debriefResult = null;
         const bar = document.createElement('div');
         bar.className = 'p-3 rounded-xl bg-[var(--content)] border border-[var(--primary)]/45 space-y-2';
         bar.innerHTML = `
@@ -14879,7 +14988,7 @@
               <span class="text-[11px] text-[var(--muted-foreground)] ml-1.5">${
                 totalActivity === 0
                   ? 'Answer a few questions or Footbridge cases first to unlock a personalized debrief.'
-                  : `Analyzes ${calEvaluatedCount} quiz attempts, credence calibration, and ${bridgeAttemptCount + aiCasesSolvedCount} case attempt${bridgeAttemptCount + aiCasesSolvedCount === 1 ? '' : 's'} (${bridgeSolvedCount} solved).`
+                  : `Analyzes ${calEvaluatedCount} quiz attempts, credence calibration, and ${caseAttempts} case attempt${caseAttempts === 1 ? '' : 's'} (${bridgeCasesSolved + aiTransferCasesSolved} solved).`
               }</span>
             </div>
             <button type="button" id="runAiDebriefBtn" class="px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition disabled:opacity-45 shrink-0" ${(totalActivity === 0 || lab.debriefBusy) ? 'disabled' : ''}>
@@ -14894,44 +15003,15 @@
           lab.debriefBusy = true;
           renderQuizAndGlossary();
           try {
-            const firstTryDetails = [];
-            const missedOrAssistedDetails = [];
-            quizData.forEach((q, qIdx) => {
-              const choice = state.quizAnswers[qIdx];
-              const tries = Array.isArray(state.quizAttempts[qIdx]) ? state.quizAttempts[qIdx] : [];
-              const m = quizPracticeMeta[qIdx];
-              if (!m || (choice === undefined && tries.length === 0)) return;
-              const conf = Number.isFinite(Number(state.quizConfidence[qIdx])) ? Number(state.quizConfidence[qIdx]) : 75;
-              const stem = q.q.slice(0, 125);
-              if (choice === q.answer && tries.length === 0) {
-                firstTryDetails.push({ qNum: qIdx + 1, stem, reviewCh: m.reviewCh, reviewBeat: m.reviewBeat, credencePct: conf });
-              } else {
-                missedOrAssistedDetails.push({
-                  qNum: qIdx + 1,
-                  stem,
-                  status: choice === q.answer ? 'solved_2nd_try' : 'missed_1st_try',
-                  reviewCh: m.reviewCh,
-                  reviewBeat: m.reviewBeat,
-                  credencePct: conf
-                });
-              }
-            });
-            const summary = {
-              evaluatedQuizCount: calEvaluatedCount,
-              totalQuizItems: quizData.length,
-              firstTryCorrect: firstTryHits,
-              assistedSecondTry: assistedHits,
-              unresolvedFirstTryMisses: unresolvedMissCount,
-              meanConfidencePct: calEvaluatedCount > 0 ? Math.round(confSum / calEvaluatedCount) : null,
-              firstTryAccuracyPct: calEvaluatedCount > 0 ? Math.round((firstTryHits / calEvaluatedCount) * 100) : null,
-              bridgeCasesSolved: Object.keys(state.bridgeAnswers).length,
-              aiTransferCasesSolved: aiCasesSolvedCount,
-              firstTryDetails,
-              missedOrAssistedDetails
-            };
+            const summary = masterySummary(state);
             const out = await callEpistemologyAI('quiz_debrief', { summary });
             if ((state.resetEpoch || 0) !== epochAtStart) return;
-            lab.debriefResult = { ...out.data, provider: out.provider };
+            const snapshot = JSON.stringify(summary);
+            if (snapshot !== JSON.stringify(masterySummary(state))) {
+              lab.debriefError = 'Your results changed. Generate a new debrief for your current answers.';
+              return;
+            }
+            lab.debriefResult = { ...out.data, provider: out.provider, snapshot };
             savePersistedState();
           } catch (err) {
             if ((state.resetEpoch || 0) !== epochAtStart) return;
@@ -14949,19 +15029,20 @@
           bar.appendChild(errEl);
         } else if (lab.debriefResult) {
           const dr = lab.debriefResult;
+          const scoreLine = `Recorded score · ${correctCount} / ${quizData.length} · ${firstTryHits} first try · ${assistedHits} assisted`;
           const card = document.createElement('div');
           card.className = 'p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] space-y-2';
           const strengthsHtml = (dr.strengths || []).map(s => `<li class="text-[var(--foreground)]">&#10003; ${escapeHtml(s)}</li>`).join('');
           const spotsHtml = (dr.blindSpots || []).map(s => `<li class="text-[var(--muted-foreground)]">&#9679; ${escapeHtml(s)}</li>`).join('');
           card.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold text-[var(--foreground)]">${escapeHtml(dr.calibrationHeadline)}</span>
+              <span class="font-bold text-[var(--foreground)]">${scoreLine}</span>
               <div class="flex items-center gap-2">
                 <button type="button" class="expand-debrief-modal-btn text-[11px] font-semibold px-2 py-0.5 rounded bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--link)] transition">Expand Side-by-Side &#10530;</button>
                 <span class="text-[10px] font-mono text-[var(--link)]">${escapeHtml(dr.provider || 'AI')}</span>
               </div>
             </div>
-            <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(dr.calibrationAnalysis)}</p>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">Coach interpretation · ${escapeHtml(dr.calibrationAnalysis)}</p>
             ${strengthsHtml ? `<ul class="space-y-0.5">${strengthsHtml}</ul>` : ''}
             ${spotsHtml ? `<ul class="space-y-0.5">${spotsHtml}</ul>` : ''}
             <div class="ai-debrief-recs flex flex-wrap gap-1.5 pt-0.5"></div>
@@ -14972,12 +15053,12 @@
           card.querySelector('.expand-debrief-modal-btn').addEventListener('click', () => {
             openComparisonModal({
               badge: `Chapter 15 · Personalized Epistemic Calibration (${dr.provider || 'AI'})`,
-              title: dr.calibrationHeadline,
+              title: scoreLine,
               html: `
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-2.5">
                     <div class="text-xs font-bold text-[var(--success)] uppercase tracking-wider">Calibration &amp; Demonstrated Strengths</div>
-                    <p class="text-xs text-[var(--foreground)] leading-relaxed">${escapeHtml(dr.calibrationAnalysis)}</p>
+                    <p class="text-xs text-[var(--foreground)] leading-relaxed">Coach interpretation · ${escapeHtml(dr.calibrationAnalysis)}</p>
                     ${strengthsHtml ? `<ul class="space-y-1 pt-1 border-t border-[var(--card-border)]">${strengthsHtml}</ul>` : ''}
                   </div>
                   <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-2.5">

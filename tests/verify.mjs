@@ -8,6 +8,24 @@ import http from 'node:http';
 import { createEpistemologyServer, VERIFIED_BIBLIOGRAPHY, verifyCitationsAgainstCorpus } from '../server.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const evidenceDir = path.join(root, 'test-results');
+fs.mkdirSync(evidenceDir, {recursive:true});
+const report = {status:'CHECKS_INCOMPLETE',hostVerified:{},notes:['Synthetic exercise. No live AI requests or human learning outcomes measured.']};
+// A killed run must not leave the last successful gate in place.
+fs.writeFileSync(path.join(evidenceDir,'checks.json'),JSON.stringify(report)+'\n');
+let phase = 'state';
+process.on('exit',code=>{
+  if (code || report.status!=='PASS') {
+    report.status='CHECKS_INCOMPLETE';
+    report.failedPhase=phase;
+    process.exitCode=1;
+  }
+  const {browser,snapshots,...summary}=report;
+  const write=(name,data)=>fs.writeFileSync(path.join(evidenceDir,name+'.json'),JSON.stringify(data,null,0)+'\n');
+  write('layout',browser || {status:'NOT_MEASURED'});
+  write('snapshots',snapshots || {status:'NOT_MEASURED'});
+  write('checks',summary);
+});
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const serverSrc = fs.readFileSync(path.join(root, 'server.mjs'), 'utf8');
 
@@ -50,7 +68,23 @@ assert(cartesianCheck.authorYearMismatches.some(x => x.includes('Sosa')), `Expec
 assert(cartesianCheck.authorYearMismatches.some(x => x.includes('Searle')), `Expected Searle (2024) cross-product rejection, got ${cartesianCheck.authorYearMismatches}`);
 assert(cartesianCheck.authorYearMismatches.some(x => x.includes('Kripke')), `Expected Kripke (1962) cross-product rejection, got ${cartesianCheck.authorYearMismatches}`);
 
-const zagOk = verifyCitationsAgainstCorpus('Zagzebski (2003) framed the swamping problem [SRC-SOSA-2007].');
+const rows=VERIFIED_BIBLIOGRAPHY.flatMap(group=>group.works);
+for (const row of rows) {
+  const audit = refs=>verifyCitationsAgainstCorpus('['+row.id+']','',refs);
+  assert.equal(audit([row]).status,'CITATION_RECORDS_MATCHED',row.work);
+  for (const key of ['author','work','year','doi','id']) {
+    assert.equal(audit([{...row,[key]:'mismatch'}]).status,'OUTSIDE_VERIFIED_CORPUS',key);
+  }
+  assert.equal(audit([]).verifiedAnchors.length,0);
+}
+const zag = rows.find(r=>r.id==='SRC-SOSA-2007' && r.year==='2003');
+const zagOk = verifyCitationsAgainstCorpus('Zagzebski (2003) framed the swamping problem [SRC-SOSA-2007].','',[zag]);
+const wrongWork={...zag,work:'A Virtue Epistemology'};
+assert.equal(verifyCitationsAgainstCorpus('Zagzebski (2003) [SRC-SOSA-2007]','',[wrongWork]).status,'OUTSIDE_VERIFIED_CORPUS');
+assert.equal(verifyCitationsAgainstCorpus('Zagzebski (1994) [SRC-SOSA-2007]','',[zag]).status,'OUTSIDE_VERIFIED_CORPUS');
+assert.equal(verifyCitationsAgainstCorpus('Sosa (2003) [SRC-SOSA-2007]','',[zag]).status,'OUTSIDE_VERIFIED_CORPUS');
+assert.equal(verifyCitationsAgainstCorpus('[SRC-SOSA-2007]','',[zag,wrongWork]).verifiedAnchors.length,0);
+report.hostVerified.citationRecords=rows.length;
 assert.equal(zagOk.authorYearMismatches.length, 0, `Expected Zagzebski (2003) to pass, got ${zagOk.authorYearMismatches}`);
 assert.equal(zagOk.verifiedAnchors.length, 1);
 
@@ -77,11 +111,9 @@ const instrumentedJs = appJs.replace(
     selectChapter, setBeat, renderControls, applyTheme, applyWideStageUI,
     savePersistedState, loadPersistedState, saveUiPrefs, loadUiPrefs,
     getSandboxNarrative, computeAgrippaWarrant, computeOtherRecognitionMetrics,
-    computeOtherAssemblageMetrics, computeBankStakesMetrics, computeAheMetrics, pointInZone, drawBadge, frame,
+    computeOtherAssemblageMetrics, computeBankStakesMetrics, computeAheMetrics, toggleAgrippaNodeDefeat,
     foldDiacritics, renderDictionaryGrid, applyModalPreset, evaluateModalModel,
-    getHitTargets: () => hitTargets,
-    getGraphNodes: () => graphNodes,
-    setCanvasDims: (w, h) => { cw = w; ch = h; }
+    getVisibleState, buildAuthoritativeStageContext, masterySummary
   };`
 );
 new vm.Script(instrumentedJs, { filename: 'index.html' });
@@ -235,34 +267,10 @@ assert.equal(T.glossaryItems.length, 15);
 assert(T.CHAPTERS_WITH_EMBEDDED_AI.has(12), 'Ch 13 must be registered in CHAPTERS_WITH_EMBEDDED_AI');
 assert.equal(T.CORE_TRACK_INDICES[T.CORE_TRACK_INDICES.length - 1], 14);
 
-// Rectangular pill hitbox & baseline reset
-mockCtx.textBaseline = 'alphabetic';
-T.setCanvasDims(560, 312);
-T.drawBadge(280, 20, 'Wide Top Banner Pill Test', T.palette.primary, 0.2, 'epistemology');
-assert.equal(mockCtx.textBaseline, 'alphabetic');
-const badgeHit = T.getHitTargets()[T.getHitTargets().length - 1];
-assert.equal(T.pointInZone(280, 20, badgeHit), true);
-assert.equal(T.pointInZone(280, 65, badgeHit), false);
-
-// Coherentism 1-node defeat & BonJour 15% cap
-const stageCanvas = elementsById.get('stageCanvas');
-stageCanvas._rectW = 560; stageCanvas._rectH = 312;
-const conceptModal = elementsById.get('conceptModal');
-conceptModal.classList.add('hidden');
+// Pure scoring checks. Actual hit regions, fonts, and paint run in Chromium.
 T.selectChapter(5, 1);
-T.setCanvasDims(560, 312);
-let ts = 2000;
-for (let f = 1; f <= 12; f++) { ts += 40; T.frame(ts); }
-// Ch 6 Step 2 initial snap (no overlap between Web B6 and Core Belief on frame 1)
-const ch6Core = T.getGraphNodes()[0];
-const ch6B6 = T.getGraphNodes()[6];
-const ch6Dist = Math.hypot(ch6B6.x - ch6Core.x, ch6B6.y - ch6Core.y);
-assert(ch6Dist >= 60, `Expected Ch 6 Web B6 separated from Core Belief on frame 1, got ${ch6Dist.toFixed(1)}px`);
-
-const webB1 = T.getGraphNodes()[1];
-stageCanvas.dispatchEvent({ type: 'click', clientX: webB1.x, clientY: webB1.y });
-assert.equal(conceptModal.classList.contains('hidden'), true);
-assert.equal(T.state.defeatedNodes.has(1), true);
+T.toggleAgrippaNodeDefeat(1);
+assert(T.state.defeatedNodes.has(1));
 const coh1 = T.computeAgrippaWarrant().primaryScore;
 assert(coh1 >= 84 && coh1 <= 90, `Expected Coherentism 1-node defeat ~86%, got ${coh1}%`);
 T.state.defeatedNodes = new Set();
@@ -324,19 +332,18 @@ assert(!/11%|Master–Servant|Hollow|Safety\/Sensitivity/i.test(`${ch13Narr.head
 assert(/id="quizSection"[^>]*scroll-mt-16/.test(html), 'Ch 15 #quizSection missing scroll-mt-16 offset');
 assert(/scroll-margin-top:\s*4rem/.test(html), 'Offline scroll-margin-top rule missing');
 
-// Ch 10 incomplete knowledge banner check (egP === false must not claim Mutual != Common)
-const origFillText = mockCtx.fillText;
-const drawnTexts = [];
-mockCtx.fillText = (txt, ...rest) => { drawnTexts.push(String(txt)); return origFillText.call(mockCtx, txt, ...rest); };
-T.selectChapter(9, 3);
+for (const value of [null, 'unknown', false]) {
+  T.state.predictions.ch13Recognition=value;
+  const context=T.buildAuthoritativeStageContext();
+  assert(context.spoilerLock);
+  assert(!('recognitionMetrics' in context.formalState));
+  assert(!('recognition' in T.getVisibleState(T.state)));
+}
+T.state.predictions.ch13Recognition=null;
+T.selectChapter(9,3);
 T.applyModalPreset('puzzle-mutual');
-T.setCanvasDims(560, 312);
-drawnTexts.length = 0;
-ts += 25; T.frame(ts);
-mockCtx.fillText = origFillText;
-assert.equal(T.evaluateModalModel().egP, false);
-assert(drawnTexts.some(t => t.includes('Incomplete Knowledge')), 'Ch 10 banner should report Incomplete Knowledge when E_ab p is FALSE');
-assert(!drawnTexts.some(t => t.includes('Mutual ≠ Common')), 'Ch 10 banner must not claim Mutual != Common when E_ab p is FALSE');
+assert(!T.evaluateModalModel().mutualOnly);
+assert.throws(()=>{T.state.modal.worlds[1].id='w₃';},TypeError);
 
 // Bonus Ch 16 (AHE) metrics & weakest-link cap checks
 T.selectChapter(15, 0);
@@ -352,6 +359,7 @@ assert.equal(T.computeAheMetrics().eCoh, false, 'Split-horizon leak must fail E_
 T.state.aheLeak = false;
 
 // Quiz & Cases E–F answer balance and option-length symmetry
+const ratios = [];
 const answerCounts = [0, 0, 0, 0];
 T.quizData.forEach((item, idx) => {
   assert(item.answer >= 0 && item.answer <= 3, `Invalid answer index on Q${idx + 1}`);
@@ -360,7 +368,8 @@ T.quizData.forEach((item, idx) => {
   const distLens = item.options.filter((_, i) => i !== item.answer).map(o => o.length);
   const avgDist = distLens.reduce((a, b) => a + b, 0) / distLens.length;
   const ratio = correctLen / avgDist;
-  assert(ratio <= 1.45, `Q${idx + 1} correct option too long relative to distractors (${ratio.toFixed(2)}x)`);
+  ratios.push(ratio);
+  assert(ratio <= 1.30, `Q${idx + 1} correct option too long relative to distractors (${ratio.toFixed(2)}x)`);
 });
 answerCounts.forEach((cnt, idx) => {
   assert(cnt >= 3, `Answer index ${idx} underrepresented in quizData (${cnt})`);
@@ -370,7 +379,8 @@ T.bridgePracticeData.filter(c => Array.isArray(c.options)).forEach((c) => {
   const distLens = c.options.filter((_, i) => i !== c.answer).map(o => o.length);
   const avgDist = distLens.reduce((a, b) => a + b, 0) / distLens.length;
   const ratio = correctLen / avgDist;
-  assert(ratio <= 1.45, `${c.title} correct option too long relative to distractors (${ratio.toFixed(2)}x)`);
+  ratios.push(ratio);
+  assert(ratio <= 1.30, `${c.title} correct option too long relative to distractors (${ratio.toFixed(2)}x)`);
 });
 
 // Diacritic-folded concept search
@@ -390,27 +400,7 @@ assert.equal(T.computeBankStakesMetrics().knowsHolds, false);
 T.state.vspStakesTheory = 'invariantism';
 assert.equal(T.computeBankStakesMetrics().knowsHolds, true);
 
-// Full 15-chapter x 4-step x Dark/Light x 560x312 & 880x440 render sweep
-for (const theme of ['dark', 'light']) {
-  T.applyTheme(theme);
-  for (const [w, h] of [[560, 312], [880, 440]]) {
-    T.setCanvasDims(w, h);
-    for (let c = 0; c < T.chapters.length; c++) {
-      T.selectChapter(c, 0);
-      const beats = T.chapters[c].beats || [];
-      for (let b = 0; b < beats.length; b++) {
-        T.setBeat(b, true);
-        ts += 25;
-        T.frame(ts);
-      }
-    }
-    T.selectChapter(12, 0); T.state.otherStructureCollapsed = true; ts += 25; T.frame(ts);
-    T.selectChapter(12, 1); T.state.otherEncounterLens = 'levinas'; ts += 25; T.frame(ts);
-    T.selectChapter(12, 3); T.state.otherTopology = 'interior'; T.state.otherDetachedAgent = true; ts += 25; T.frame(ts);
-    T.selectChapter(13, 2); T.state.vspParadoxKind = 'preface'; T.state.vspParadoxDrop = 'probability'; ts += 25; T.frame(ts);
-    T.selectChapter(13, 3); T.state.vspPramanaSchool = 'buddhist'; T.state.vspWarrantView = 'svatah'; ts += 25; T.frame(ts);
-  }
-}
+report.hostVerified.quiz = {items:T.quizData.length, caseItems:ratios.length-T.quizData.length, maxRatio:Math.max(...ratios), limit:1.3};
 
 // 5. Companion retrospective-answerability.html syntax & manuscript alignment check
 const raPath = path.join(root, 'retrospective-answerability.html');
@@ -439,6 +429,7 @@ function httpRequest({ port, method = 'GET', reqPath = '/', headers = {}, body =
   });
 }
 
+phase = 'http';
 const testServer = createEpistemologyServer();
 await new Promise((resolve) => testServer.listen(0, '127.0.0.1', resolve));
 try {
@@ -474,14 +465,41 @@ try {
     body: bigBody
   });
   assert.equal(bigRes.status, 413);
+  assert.equal(JSON.parse(bigRes.body).status,'PAYLOAD_TOO_LARGE');
+  const sizes = [];
+  for (const n of [32768,32769,512*1024]) {
+    const body='{"task":"invalid","input":"é"}'.padEnd(n-1,' ');
+    assert.equal(Buffer.byteLength(body),n);
+    const res=await httpRequest({port,method:'POST',reqPath:'/api/ai/epistemology',
+      headers:{'Content-Type':'application/json'},body});
+    if (n>32768) {
+      assert.equal(res.status,413);
+      assert.equal(JSON.parse(res.body).status,'PAYLOAD_TOO_LARGE');
+    } else {
+      assert.equal(res.status,400);
+      assert.match(JSON.parse(res.body).error,/Unsupported AI task/);
+    }
+    sizes.push({bytes:n,http:res.status});
+  }
+  report.hostVerified.payload=sizes;
 
   const dotRes = await httpRequest({ port, reqPath: '/.env' });
   assert.equal(dotRes.status, 404);
 
   const travRes = await httpRequest({ port, reqPath: '/../server.mjs' });
   assert.equal(travRes.status, 404);
+
+  phase='chromium';
+  const {checkBrowser}=await import('./browser.mjs');
+  await checkBrowser(port,report);
+  report.hostVerified.paint={engine:report.browser.engine,css:report.browser.css,frames:report.browser.results.length,
+    nodes:report.browser.results.reduce((n,r)=>n+r.nodes,0),
+    labels:report.browser.results.reduce((n,r)=>n+r.labels,0),
+    failures:report.browser.results.reduce((n,r)=>n+r.failures.length,0)};
+  phase='cleanup';
 } finally {
   await new Promise((resolve) => testServer.close(resolve));
 }
 
-console.log('TEST_SUITE_OK: 16 modules (incl. Ch 16 AHE Bonus), 87 concepts, 6 Footbridge cases, 18 balanced quiz items, 41 bibliography sources, verifier + HTTP + security clean.');
+report.status='PASS';
+console.log('TEST_SUITE_OK: 16 modules (incl. Ch 16 AHE Bonus), 87 concepts, 6 Footbridge cases, 18 balanced quiz items, 41 bibliography sources, state, citations, HTTP and Chromium passed.');

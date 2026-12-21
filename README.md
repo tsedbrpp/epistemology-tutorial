@@ -38,7 +38,7 @@ An interactive, zero-build 16-module philosophy seminar and simulation lab (15 c
 
 ## Quick Start
 
-Requires **Node.js 20+** (zero npm packages required).
+Requires **Node.js 20+**. The server uses only built-in modules. The acceptance suite also uses Playwright and Chromium.
 
 ```bash
 # 1. Optional: configure Grok and/or Gemini API keys for live AI labs
@@ -50,7 +50,9 @@ Copy-Item .env.example .env
 # 2. Start the server (defaults to http://127.0.0.1:5177)
 npm start
 
-# 3. Run the automated verification, verifier, HTTP & security test suite
+# 3. In a second terminal, install test dependencies and run acceptance checks
+npm ci
+npx playwright install chromium
 npm test
 ```
 
@@ -64,3 +66,22 @@ Every module and step supports shareable URL query parameters:
 - `http://localhost:5177/?ch=gettier&step=1`
 - `http://localhost:5177/?ch=modal&step=4`
 - `http://localhost:5177/?ch=quiz`
+
+
+## Verification and scope
+
+Use `CHROMIUM_PATH` for a compatible local Chromium executable. The default browser run blocks external resources and tests the offline styles. For a second run with the utility classes compiled locally, supply a stylesheet path in `TUTORIAL_CSS`. For example, using Tailwind 3 on a POSIX shell:
+
+```sh
+printf '@tailwind base; @tailwind components; @tailwind utilities;' > test-results/base.css
+npx --yes tailwindcss@3.4.17 -i test-results/base.css --content ./index.html -o test-results/stage.css --minify
+TUTORIAL_CSS=test-results/stage.css npm test
+```
+
+Each run replaces three files in `test-results/`. Check `checks.json` for a PASS before using `layout.json` and `snapshots.json`. Browser startup failures fail the suite. Only synthetic records are used. Chapter 15 uses DOM controls and an intercepted request, so no live tutor call or student data is needed.
+
+Chromium exercises the 60 guided canvas steps and additional variants in four viewport profiles. The tests observe native text ink bounds and the actual node paths. Draw new semantic nodes with `nodeArc` or `nodeRect`. A caption inside its own node is allowed. Decorative effects and intentionally intersecting Venn regions are excluded. Negative controls deliberately introduce overlap and clipping. These checks cover sampled frames and fonts. They cannot establish readability or learning outcomes.
+
+Chapter 13 computes recognition feedback only after a valid prediction. Chapter 15 separates attempts, first-try hits, and assisted answers. Model prose is interpretive. The displayed scores come from the same snapshot used for the request, and outdated responses are discarded.
+
+The grounding endpoint checks complete citation records within the source collection. A matched record establishes bibliographic identity only. The verifier does not establish whether prose accurately represents a work. Missing or inconsistent tuples return `OUTSIDE_VERIFIED_CORPUS`. AI request bodies over 32 KiB return HTTP 413 with `PAYLOAD_TOO_LARGE`.
