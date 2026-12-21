@@ -489,6 +489,27 @@ try {
   const travRes = await httpRequest({ port, reqPath: '/../server.mjs' });
   assert.equal(travRes.status, 404);
 
+  phase='hosted';
+  const {default: hosted} = await import('../api/ai/epistemology.js');
+  assert.equal((await import('../api/ai/status.js')).default, hosted);
+  assert.equal((await import('../api/bibliography.js')).default, hosted);
+  const production = http.createServer(hosted);
+  await new Promise(resolve => production.listen(0, '127.0.0.1', resolve));
+  try {
+    const request = (reqPath, opts = {}) => httpRequest({port: production.address().port, reqPath, ...opts});
+    const headers = {Host: 'tutorial.example', Origin: 'https://tutorial.example'};
+    assert.equal((await request('/api/ai/status', {headers})).status, 200);
+    assert.equal((await request('/api/ai/status', {headers:{...headers, Origin:'https://wrong.example'}})).status, 403);
+    assert.equal(JSON.parse((await request('/api/bibliography')).body).count, VERIFIED_BIBLIOGRAPHY.length);
+    assert.equal((await request('/server.mjs')).status, 404);
+    const oversized = await request('/api/ai/epistemology', {method:'POST', headers, body:'x'.repeat(32769)});
+    assert.equal(oversized.status, 413);
+    assert.equal(JSON.parse(oversized.body).status, 'PAYLOAD_TOO_LARGE');
+    report.hostVerified.hosted = {sameOrigin:200, foreignOrigin:403, source:404, oversized:413};
+  } finally {
+    production.close();
+  }
+
   phase='chromium';
   const {checkBrowser}=await import('./browser.mjs');
   await checkBrowser(port,report);

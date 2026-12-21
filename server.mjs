@@ -1186,9 +1186,13 @@ function checkRateLimit(ip, cost = 1) {
   return true;
 }
 
-function isAllowedLocalOrigin(req) {
+function isAllowedOrigin(req, hosted) {
   const origin = req.headers.origin;
-  if (!origin) return true; // Local non-browser CLI clients bound to 127.0.0.1
+  if (hosted) {
+    if (!origin) return req.method === 'GET';
+    return !!req.headers.host && origin === 'https://' + req.headers.host;
+  }
+  if (!origin) return true;
   return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
 }
 
@@ -1235,7 +1239,7 @@ function readJsonBody(req, maxBytes = 32 * 1024) {
   });
 }
 
-export function createEpistemologyServer() {
+export function createEpistemologyServer({ hosted = false } = {}) {
   return http.createServer(async (req, res) => {
     const urlPath = (req.url || '/').split('?')[0];
 
@@ -1257,7 +1261,7 @@ export function createEpistemologyServer() {
     }
 
     if (urlPath.startsWith('/api/ai/')) {
-      if (!isAllowedLocalOrigin(req)) {
+      if (!isAllowedOrigin(req, hosted)) {
         sendJson(res, 403, { ok: false, error: 'Forbidden origin.' });
         return;
       }
@@ -1327,6 +1331,8 @@ export function createEpistemologyServer() {
       return;
     }
 
+    // On Vercel, only the two pages in the build output are public.
+    if (hosted) return sendJson(res, 404, { ok: false, error: 'Unknown API endpoint.' });
     let decodedRel = 'index.html';
     try {
       decodedRel = urlPath === '/' ? 'index.html' : decodeURIComponent(urlPath).replace(/^\/+/, '');
